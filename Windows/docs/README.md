@@ -10,14 +10,14 @@ toolchain and verification fingerprint; set custom values after sourcing the
 development-shell helper, which initializes defaults. It forwards `DOKAN_ROOT` only for
 iiSocietyContainer when provided; otherwise that project's own discovery and
 errors apply. Existing test and installation failure conditions are unchanged.
-LVRS-Svelte uses Node.js on `PATH`; `NPM_CLI_JS` can select an npm CLI outside
-the Node.js installation directory.
+LVRS and LVRS-Svelte are archived under `SDK/.Deprecated/` and excluded from
+the active Windows build procedure. Legacy LVRS view checks are opt-in.
 
 The default build inventory orders iiJson before iiActorObject and
 iiAccountManager, iiJob before iiSocietyContainer, and iiColorManager before
 LVUI and iiGUI. These entries record dependencies already required by their
-current configurations; native LVRS also requires iiJson, iiNetwork and
-iiVisualCodec. Optional features can require additional packages.
+current configurations. iiAccountManager and iiPhotoLibrary require iiSDKCore
+for their presentation components. Optional features can require additional packages.
 `iiSocialPublish` is a compatibility symlink to iiSocialIntegration and is
 built through that canonical project rather than as a duplicate installation.
 

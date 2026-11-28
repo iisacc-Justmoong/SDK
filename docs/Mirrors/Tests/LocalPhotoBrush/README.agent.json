@@ -10,8 +10,8 @@
   },
   "source": {
     "path": "tests/LocalPhotoBrush/README.md",
-    "sha256": "38ed025a404562654082173445d12a8b872edcdfbbd308f71a6e2ac1d4cfb4cb",
-    "bytes": 2579,
+    "sha256": "5a2526c8e8886f43083f3392a3f4c8f3063f4f1693df43002c4dbe84f9bbef0e",
+    "bytes": 2564,
     "line_count": 44,
     "encoding": "utf-8",
     "language": "en"
@@ -98,11 +98,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000011",
       "kind": "paragraph",
       "start_line": 29,
       "end_line": 35,
-      "raw": "An optional source comparison accepts\n`-DPHOTOSHOP_RECONSTRUCTION_ROOT=/Volumes/Storage/Workspace/Engineering/Projects/Adobe/Photoshop`.\nIt builds the workspace's pinned, independently authored Average/Solarize\nreconstruction only into a test executable, and compares every Solarize integer\ninput plus tiled/strided selected Average cases to the installed SDK. This is\nseparate from the previous original-instruction replay. It does not run Adobe\ninstructions or prove Adobe application pixel parity for the new local brush.\n"
+      "raw": "An optional source comparison accepts\n`-DPHOTOSHOP_RECONSTRUCTION_ROOT=/Volumes/Archive/Clones/Projects/Adobe/Photoshop`.\nIt builds the workspace's pinned, independently authored Average/Solarize\nreconstruction only into a test executable, and compares every Solarize integer\ninput plus tiled/strided selected Average cases to the installed SDK. This is\nseparate from the previous original-instruction replay. It does not run Adobe\ninstructions or prove Adobe application pixel parity for the new local brush.\n",
+      "id": "b000011"
     },
     {
       "id": "b000012",
@@ -153,6 +153,13 @@
         "context": "paragraph"
       },
       {
+        "block_id": "b000011",
+        "line": 32,
+        "text": "reconstruction only into a test executable, and compares every Solarize integer",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
         "block_id": "b000013",
         "line": 38,
         "text": "these tests only, so a login shell's older SDK overrides do not replace the",
@@ -179,7 +186,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

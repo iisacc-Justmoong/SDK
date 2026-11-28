@@ -1,6 +1,7 @@
 """Portable checks for Windows build policy; these do not execute MSVC."""
 import ctypes
 import importlib.util
+import json
 import os
 from pathlib import Path
 import sys
@@ -52,6 +53,34 @@ class RuntimeRetirementTests(unittest.TestCase):
         capture = Path(environment["LVRS_STATE_CAPTURE_DIR"])
         self.assertTrue(capture.is_relative_to(self.prefix / "logs"))
         self.assertFalse(capture.is_relative_to(self.prefix / "build"))
+
+    def test_active_inventory_matches_buildable_checkout_without_lvrs(self):
+        verify = load("windows_verify_inventory", ROOT / "Verify.py")
+        projects = json.loads((ROOT / "projects.json").read_bytes())
+        discovered = {p.name for p in ROOT.parent.iterdir()
+                      if p.is_dir() and not p.is_symlink()
+                      and p.name.casefold() not in {"deprecated", "utility"}
+                      and ((p / "CMakeLists.txt").is_file() or (p / "package.json").is_file())}
+        self.assertEqual(set(projects), discovered)
+        self.assertFalse({"LVRS", "LVRS-Svelte"} & set(projects))
+        order = verify.dependency_order(projects)
+        for name in ("iiAccountManager", "iiPhotoLibrary", "iiAgentApplicationInterface"):
+            self.assertIn("iiSDKCore", projects[name]["dependencies"])
+            self.assertLess(order.index("iiSDKCore"), order.index(name))
+
+    def test_active_consumers_do_not_reuse_legacy_lvrs_view_options(self):
+        (self.prefix / ".local/SDK/LVRS/qt").mkdir(parents=True)
+        for name, flag in self.builder.LEGACY_VIEW_OPTIONS.items():
+            key = "SDK/" + name
+            with mock.patch.dict(os.environ, {"CMAKE_PREFIX_PATH": ""}):
+                env = self.builder.environment(key, build=self.prefix / "build")
+            self.assertNotIn("LVRS", env["CMAKE_PREFIX_PATH"])
+            with mock.patch.object(self.builder.shutil, "which", return_value="/toolchain/cl.exe"), \
+                 mock.patch.object(self.builder, "run", return_value={"exit_code": 1}) as run:
+                self.builder.configure(key, [], build=self.prefix / "build", env=env)
+            command = run.call_args.args[2]
+            self.assertIn("-D" + flag + ":BOOL=OFF", command)
+            self.assertFalse(any(arg.startswith("-DLVRS_DIR=") for arg in command))
 
     def test_build_tree_cannot_be_used_as_verification_state(self):
         with mock.patch.dict(os.environ, {"SDK_VERIFICATION_DIR": str(self.prefix / "build" / "logs")}), \

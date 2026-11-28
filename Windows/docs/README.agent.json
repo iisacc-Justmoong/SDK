@@ -10,8 +10,8 @@
   },
   "source": {
     "path": "docs/README.md",
-    "sha256": "f32d3015da5edfa5602ab70d5d65858700580b706cd53e57ea980981f19cb599",
-    "bytes": 4126,
+    "sha256": "835a22eddc594d66a2727dcb3c9291dd452f034d715190d0b6b74e42e8ef18ea",
+    "bytes": 4186,
     "line_count": 61,
     "encoding": "utf-8",
     "language": "en"
@@ -55,11 +55,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000005",
       "kind": "paragraph",
       "start_line": 5,
       "end_line": 14,
-      "raw": "The project inventory includes the independent `ii3DGen` and `iiJob` CMake\nprojects. A user's SDK directory can be absent on a first installation. The\nbuild driver uses the current Python interpreter and retains caller-supplied\nCMake search paths and `Qt6_DIR`. `VCPKG_ROOT` selects the x64 package prefix,\ntoolchain and verification fingerprint; set custom values after sourcing the\ndevelopment-shell helper, which initializes defaults. It forwards `DOKAN_ROOT` only for\niiSocietyContainer when provided; otherwise that project's own discovery and\nerrors apply. Existing test and installation failure conditions are unchanged.\nLVRS-Svelte uses Node.js on `PATH`; `NPM_CLI_JS` can select an npm CLI outside\nthe Node.js installation directory.\n"
+      "raw": "The project inventory includes the independent `ii3DGen` and `iiJob` CMake\nprojects. A user's SDK directory can be absent on a first installation. The\nbuild driver uses the current Python interpreter and retains caller-supplied\nCMake search paths and `Qt6_DIR`. `VCPKG_ROOT` selects the x64 package prefix,\ntoolchain and verification fingerprint; set custom values after sourcing the\ndevelopment-shell helper, which initializes defaults. It forwards `DOKAN_ROOT` only for\niiSocietyContainer when provided; otherwise that project's own discovery and\nerrors apply. Existing test and installation failure conditions are unchanged.\nLVRS and LVRS-Svelte are archived under `SDK/.Deprecated/` and excluded from\nthe active Windows build procedure. Legacy LVRS view checks are opt-in.\n",
+      "id": "b000005"
     },
     {
       "id": "b000006",
@@ -69,11 +69,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000007",
       "kind": "paragraph",
       "start_line": 16,
       "end_line": 22,
-      "raw": "The default build inventory orders iiJson before iiActorObject and\niiAccountManager, iiJob before iiSocietyContainer, and iiColorManager before\nLVUI and iiGUI. These entries record dependencies already required by their\ncurrent configurations; native LVRS also requires iiJson, iiNetwork and\niiVisualCodec. Optional features can require additional packages.\n`iiSocialPublish` is a compatibility symlink to iiSocialIntegration and is\nbuilt through that canonical project rather than as a duplicate installation.\n"
+      "raw": "The default build inventory orders iiJson before iiActorObject and\niiAccountManager, iiJob before iiSocietyContainer, and iiColorManager before\nLVUI and iiGUI. These entries record dependencies already required by their\ncurrent configurations. iiAccountManager and iiPhotoLibrary require iiSDKCore\nfor their presentation components. Optional features can require additional packages.\n`iiSocialPublish` is a compatibility symlink to iiSocialIntegration and is\nbuilt through that canonical project rather than as a duplicate installation.\n",
+      "id": "b000007"
     },
     {
       "id": "b000008",
@@ -262,6 +262,13 @@
   "indexes": {
     "directive_candidates": [
       {
+        "block_id": "b000005",
+        "line": 10,
+        "text": "development-shell helper, which initializes defaults. It forwards `DOKAN_ROOT` only for",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
         "block_id": "b000007",
         "line": 18,
         "text": "LVUI and iiGUI. These entries record dependencies already required by their",
@@ -429,7 +436,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

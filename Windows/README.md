@@ -20,8 +20,9 @@ changes do not establish a Windows build, test, or installation result.
 `VCPKG_ROOT`, when supplied, selects both the x64 package prefix and CMake
 toolchain; the verification receipt fingerprints that installation's status.
 The development-shell helper initializes its own defaults, so set custom
-values after sourcing it. For LVRS-Svelte, Node.js is discovered on `PATH`;
-set `NPM_CLI_JS` to `npm-cli.js` when npm is not installed beside Node.js.
+values after sourcing it. LVRS and LVRS-Svelte are archived under `SDK/.Deprecated/` and excluded from
+the active inventory. The Windows build explicitly defaults legacy LVRS view
+options to OFF, including when reusing an existing CMake cache.
 
 For ii3DGen's test-enabled build, set `II3DGEN_MLX_TEST_SOURCE` to a prepared
 mlx-swift CPU port, or set the same CMake cache path explicitly. Its optional
@@ -72,7 +73,7 @@ Use `BuildProject.py check SDK/<이름>` to run every stage for one SDK. All CMa
 ## Verification scope and results
 
 - CMake SDKs must complete configuration, build, the entire CTest suite and installation. Zero tests, unregistered executions and failed installations are not successes.
-- LVRS-Svelte verifies dependency installation, Node checks, Svelte checks, the Vite build, an actual preview HTTP response and local package installation.
+- LVRS-Svelte is deprecated (`.Deprecated/LVRS-Svelte`) and is not a current Windows verification step.
 - ONNX is retired. Windows builds remove inherited runtime hints and retired SDK search paths, and clear legacy iiDecision cache options. iiDecision verifies its retired learned-model boundary and supported native decision interfaces. Unavailable Metal/MLX/OpenCL accelerator enumeration checks are recorded separately as skips and do not count as successful device execution. Skips outside the allowlist fail verification.
 - Source or prerequisite SDK changes invalidate existing execution results. `all_projects_executed_successfully` and `commit_and_push_allowed` in `verification.json` are true only when the complete scope remains valid.
 - This tool does not run Git commit, push, checkout or pull. Publishing verified changes through Git is a separate task.
@@ -91,8 +92,7 @@ The active SDKs currently do not use C++ module file sets. The shared CMake incl
 <a id="이번-머신의-완료-기록"></a>
 ## Completion records for this machine
 
-The active build list for the sources synchronized on 2026-10-24 contains 37 SDKs. It includes `LVUI` and `iiImageCodec`.
-Native UI configuration follows iiSDKCore → LVUI → iiGUI → LVRS.
+The historical build list for the sources synchronized on 2026-10-24 contained 37 SDKs, including `LVUI` and the former `iiImageCodec`. It included LVRS after iiGUI. This is not the current build inventory.
 The list also records the prerequisites of the native iiSharedCanvas codec.
 Judge the current run using the new `verification.json` and logs. Do not reuse completion counts from
 earlier dates as proof that the current sources pass.
@@ -105,10 +105,7 @@ caused `node` discovery to fail. The system PATH is not modified.
 The related platform restriction is described in [Microsoft's command environment variable length documentation](https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/command-line-string-limitation).
 
 `check` also verifies the additional configurations used by actual consumers. iiFileProvider's
-Compatibility package is installed into its default installation prefix. The default native LVRS configuration
-and its existing Qt compatibility configuration each receive independent builds, complete test runs and installations. The Qt configuration
-is installed in `~/.local/SDK/LVRS/qt`. Existing Qt consumers specify this prefix and LVRS_DIR
-explicitly to avoid mixing native and Qt configurations. Qt state capture checks are also enabled and executed.
+Compatibility package is installed into its default installation prefix. Archived LVRS configurations and their state captures are not part of the active run. A separate opt-in legacy view build must explicitly provide the matching LVRS CMake package.
 The Qt compatibility and Qt-free native iiSharedCanvas configurations are checked separately. The native
 installation uses `~/.local/SDK/iiSharedCanvas/native`. A separate installed consumer discovers this package,
 performs an actual file round trip and confirms that Qt targets are not imported.

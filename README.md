@@ -122,28 +122,28 @@ See [the authoring boundary and delivery contract](docs/Guides/BRUSH_AUTHORING.m
 The [module consolidation guide](docs/Architecture/ModuleConsolidation.md) records component
 ownership, compatibility aliases, remaining overlap and validation boundaries.
 
-Iterate through the SDK in this directory with `./install.sh --qt-prefix /Volumes/Storage/Qt/6.8.3/macos` to update the host installation. Python 3 standard libraries and existing SDK installer, CMake /CTest are reused, and SDK name or installation order arrays are not embedded in code.
+Iterate through the SDK in this directory with `./install.sh --qt-prefix /Volumes/Archive/Qt/6.8.3/macos` to update the host installation. Python 3 standard libraries and existing SDK installer, CMake /CTest are reused, and SDK name or installation order arrays are not embedded in code.
 
-Automatically discover `install.sh` or `CMakeLists.txt` in the directory immediately below. Empty directories, hidden directories, and build outputs are not installation targets. CMake's `project`, `find_package`, `find_dependency`, and namespace targets read local dependencies and perform topological sorting. Dependencies calculated as variables or projects without CMake can declare additional dependency directories for each project one per line in `install-dependencies.txt`. Unknown declarations and circular dependencies are treated as errors before installation.
+Automatically discover `install.sh` or `CMakeLists.txt` in the directory immediately below. Empty directories, hidden directories, and build outputs are not installation targets. The current `LVRS/` directory contains only a `build/` tree and is not an installable source project. Retained LVRS and LVRS-Svelte sources live under `.Deprecated/`, which the batch installer skips because it ignores hidden directories. CMake's `project`, `find_package`, `find_dependency`, and namespace targets read local dependencies and perform topological sorting. Dependencies calculated as variables or projects without CMake can declare additional dependency directories for each project one per line in `install-dependencies.txt`. Unknown declarations and circular dependencies are treated as errors before installation.
 
-If `install.sh` already exists, execute its install·package·verify rules, except that LVRS uses the CMake route to preserve other builds and platforms. Otherwise, process in the order: CMake configuration → build → CTest → install. The installer may skip tests; in such cases, run the full host test. If the installer has already run the full test, do not run it again. Existing `platforms/<host>` profiles are preserved by default: use `--refresh-host-prefix` only after checking their backend and ABI. Preserve the existing build's feature options, and update the CMake path of discovered dependencies to the new installer. Consumers of a failed SDK are not executed, but independent SDKs continue to install. If any step fails or is blocked, the exit code is not 0. Caches pointing to IDE inside Ninja/Make are restored to the same build tool in the current PATH. Generators and existing feature options are not changed, and if no alternative tool is available, the failure is recorded. Failure recovery using already-verified dependencies runs at `--only SDK --no-dependencies`. This option processes only the selected project, and the actual availability of installed dependencies is verified by CMake configuration and the project's tests. The dependency order between selected SDK is preserved.
+If `install.sh` already exists, execute its install·package·verify rules. Otherwise, process in the order: CMake configuration → build → CTest → install. The installer may skip tests; in such cases, run the full host test. If the installer has already run the full test, do not run it again. Existing `platforms/<host>` profiles are preserved by default: use `--refresh-host-prefix` only after checking their backend and ABI. Preserve the existing build's feature options, and update the CMake path of discovered dependencies to the new installer. Consumers of a failed SDK are not executed, but independent SDKs continue to install. If any step fails or is blocked, the exit code is not 0. Caches pointing to IDE inside Ninja/Make are restored to the same build tool in the current PATH. Generators and existing feature options are not changed, and if no alternative tool is available, the failure is recorded. Failure recovery using already-verified dependencies runs at `--only SDK --no-dependencies`. This option processes only the selected project, and the actual availability of installed dependencies is verified by CMake configuration and the project's tests. The dependency order between selected SDK is preserved.
 
 ```sh
 ./install.sh --dry-run
-./install.sh --jobs 2 --qt-prefix /Volumes/Storage/Qt/6.8.3/macos
-./install.sh --only iiSocietyHelper --qt-prefix /Volumes/Storage/Qt/6.8.3/macos
+./install.sh --jobs 2 --qt-prefix /Volumes/Archive/Qt/6.8.3/macos
+./install.sh --only iiSocietyHelper --qt-prefix /Volumes/Archive/Qt/6.8.3/macos
 python3 -B -m unittest discover -s tests -p 'test_install_all.py' -v
 ```
 
-`--cmake SDK` applies the standard CMake procedure instead of the existing installer for a specific SDK. Build concurrency is set to `--jobs` (default 2), and CTest concurrency is set to `--test-jobs` (default 1). Tests run serially by default to avoid resource contention with GUI·local network tests. Individual installers specifying their own `ctest --parallel` take precedence. For example, LVRS's existing CLI removes all platform installers and `build/`, so `--cmake LVRS` is used for host updates that preserve existing platform and task outputs. Additional CMake arguments are specified as `--define SDK=-DKEY=VALUE`, and installer arguments are specified as `--installer-arg SDK=ARGUMENT`. The default install path is `~/.local/SDK/<directory name>`. The existing installer preserves its prefix environment variable and platform selection policy, so it follows the SDK's documentation. `--prefix-root` applies to CMake direct install and dependency paths and does not override the existing installer's dedicated settings.
+`--cmake SDK` applies the standard CMake procedure instead of the existing installer for a specific SDK. Build concurrency is set to `--jobs` (default 2), and CTest concurrency is set to `--test-jobs` (default 1). Tests run serially by default to avoid resource contention with GUI·local network tests. Individual installers specifying their own `ctest --parallel` take precedence. The former `--cmake LVRS` exception applied when LVRS sources lived at `LVRS/`; that tree is no longer an installable source project. Additional CMake arguments are specified as `--define SDK=-DKEY=VALUE`, and installer arguments are specified as `--installer-arg SDK=ARGUMENT`. The default install path is `~/.local/SDK/<directory name>`. The existing installer preserves its prefix environment variable and platform selection policy, so it follows the SDK's documentation. `--prefix-root` applies to CMake direct install and dependency paths and does not override the existing installer's dedicated settings.
 
 If using the existing multi-platform installer during host reinstallation, set environment variables such as `*_INSTALL_PLATFORMS=macos` for the SDK. Other ABIs must be built separately using the platform's toolchain, and host verification success does not imply mobile or Wasm verification.
 
 Each run writes one status report under `resources/.state/install-all/<run timestamp>/`, outside build output. Failed project logs are kept there; successful project logs are removed by default, or retained with `--keep-logs`. The report records install manifests and file existence checks. Tests verify virtual SDK addition, dependency order, failure propagation, empty paths, and actual CMake installation. App and user model and storage data are not deleted.
 
 For a host refresh without starting CTest executables or custom native installers,
-use `./install.sh --no-tests --qt-prefix /Volumes/Storage/Qt/6.8.3/macos`.
-This uses CMake for each native project, including LVRS, disables CMake's
+use `./install.sh --no-tests --qt-prefix /Volumes/Archive/Qt/6.8.3/macos`.
+This uses CMake for each native project, disables CMake's
 test targets and recognized example, benchmark and demo options, and records
 `tests: not_run`; it is build and installation evidence only. Non-CMake
 installers cannot be controlled by this switch and are reported as failures;
@@ -158,8 +158,8 @@ are independent. See [Installation operations](docs/Operations/Installation.md).
 ## 2026-10-19 patch release
 
 The [SDK patch release](PatchRelease-20261019.md) increments all 35 installable
-packages except LVRS by one patch. LVRS-Svelte is included as an independent
-package. The release records host builds, tests, reinstalls and remote commits
+packages except LVRS by one patch. LVRS-Svelte was included as an independent
+package at that time. LVRS-Svelte has since been moved to `.Deprecated/LVRS-Svelte` and is not part of the current install set. The retained LVRS tree is `.Deprecated/LVRS`. The release records host builds, tests, reinstalls and remote commits
 separately; LVRS installer recovery is tracked as a subsequent operation.
 
 <a id="2026-10-20-windows-sdk-검증"></a>
@@ -210,8 +210,8 @@ weights retain their respective licenses.
 ### Child projects
 
 - [`SDK/Flamewall`](Flamewall/README.md)
-- [`SDK/LVRS`](LVRS/README.md)
-- [`SDK/LVRS-Svelte`](LVRS-Svelte/README.md)
+- [`SDK/.Deprecated/LVRS`](.Deprecated/LVRS/README.md)
+- [`SDK/.Deprecated/LVRS-Svelte`](.Deprecated/LVRS-Svelte/README.md)
 - [`SDK/LVUI`](LVUI/README.md)
 - [`SDK/Silentlocked`](Silentlocked/README.md)
 - [`SDK/Windows`](Windows/README.md)
@@ -228,7 +228,6 @@ weights retain their respective licenses.
 - [`SDK/iiComputerUse`](iiComputerUse/README.md)
 - [`SDK/iiDecision`](iiDecision/README.md)
 - [`SDK/iiDeviceMultimedia`](iiDeviceMultimedia/README.md)
-- [`SDK/iiEmailClient`](iiEmailClient/README.md)
 - [`SDK/iiFileProvider`](iiFileProvider/README.md)
 - [`SDK/iiGPU`](iiGPU/README.md)
 - [`SDK/iiGUI`](iiGUI/README.md)
