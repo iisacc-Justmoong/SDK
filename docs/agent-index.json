@@ -70,7 +70,7 @@
       "document_id": "urn:iisacc:document:2f3145c8ff55f33341037a8bb90a6903dc7ba937ab66787a9d95c3d72140e140",
       "source": "docs/Architecture/MaterialExchange.md",
       "agent_json": "docs/Architecture/MaterialExchange.agent.json",
-      "source_sha256": "024cef90b5c7ad85f2612c9c1f251f73a777c7c0525fff1b4dccd49860becda0",
+      "source_sha256": "a1a7bea0509937e1d067880cb9280a73a062239b0ad61d6946dcf7442c557a02",
       "role": "guide"
     },
     {
@@ -236,8 +236,8 @@
     "source_authority": "markdown"
   },
   "provenance": {
-    "generator": "codex-document-projection",
-    "version": "1.0.0",
+    "generator": "workspace-docs",
+    "version": "1.0.0-manual-projection-2026-11-29",
     "profile": "lossless-blocks-v1",
     "derived": true
   }

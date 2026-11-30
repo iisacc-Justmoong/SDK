@@ -2,6 +2,75 @@
 
 작성일: 2026-11-26. 이 문서는 현재 코드에서 확인한 사실, 구현한 재질 교환 범위와 앞으로 필요한 설계를 구분한다. 전체 재질 변환이나 렌더링의 완성을 선언하지 않는다.
 
+## OpenPBR 외부 재질 스키마 설계 — 2026-11-29
+
+사용자 결정에 따라 iiPaintEngine과 `.nscharacter`의 **새 외부 표면 재질 입출력**은 [OpenPBR Surface 1.1.2 파라미터 원문](https://github.com/AcademySoftwareFoundation/OpenPBR/blob/v1.1.2/parametrization.md.html)의 식별자·의미·형식에 일대일 대응한다. [OpenPBR 재질 및 매니페스트 JSON Schema](OpenPBRMaterialExchange.schema.json)는 이 결정의 구조화된 설계이다. 이 문서와 스키마는 아직 구현된 API나 기존 파일 버전이 아니다. OpenPBR 렌더링의 시각적 일치도 주장하지 않는다. 스키마가 정한 레코드의 외피는 iisacc 교환 계약이며 OpenPBR이나 MaterialX 표준 파일 형식 자체라고 주장하지 않는다.
+
+### 파라미터 식별과 값
+
+- `parameters`의 키는 다음 OpenPBR 식별자 41개뿐이다. 철자·대소문자를 바꾸거나 `albedo`, `metallic`, `roughness` 같은 독자 별칭을 추가하지 않는다.
+  - Base: `base_weight`, `base_color`, `base_metalness`, `base_diffuse_roughness`.
+  - Specular: `specular_weight`, `specular_color`, `specular_roughness`, `specular_roughness_anisotropy`, `specular_ior`.
+  - Transmission: `transmission_weight`, `transmission_color`, `transmission_depth`, `transmission_scatter`, `transmission_scatter_anisotropy`, `transmission_dispersion_scale`, `transmission_dispersion_abbe_number`.
+  - Subsurface: `subsurface_weight`, `subsurface_color`, `subsurface_radius`, `subsurface_radius_scale`, `subsurface_scatter_anisotropy`.
+  - Coat: `coat_weight`, `coat_color`, `coat_roughness`, `coat_roughness_anisotropy`, `coat_ior`, `coat_darkening`.
+  - Fuzz: `fuzz_weight`, `fuzz_color`, `fuzz_roughness`.
+  - Emission: `emission_luminance`, `emission_color`.
+  - Thin film: `thin_film_weight`, `thin_film_thickness`, `thin_film_ior`.
+  - Geometry: `geometry_opacity`, `geometry_thin_walled`, `geometry_normal`, `geometry_tangent`, `geometry_coat_normal`, `geometry_coat_tangent`.
+- 각 키의 형식, 상수 범위와 기본값은 스키마의 `x-openpbr-type`, `x-openpbr-default`, `value` 제약에 명시한다. `subsurface_radius`는 `float`, `subsurface_radius_scale`은 `color3`, `geometry_opacity`는 `float`, `geometry_thin_walled`는 `boolean`이다. `specular_weight`는 1보다 클 수 있고 `emission_color`는 HDR을 허용한다. IOR과 Abbe number는 0보다 커야 한다.
+- 입력 하나는 정확히 `value`, `texture`, `graph` 중 하나를 가진다. 상수는 형식에 따라 숫자·3성분 배열·불리언으로 기록한다. 불리언은 상수 또는 그래프 연결만 사용한다. 없는 키는 OpenPBR 1.1.2 기본값을 뜻한다. 네 geometry 벡터가 없으면 상수 벡터가 아니라 각각 원래의 normal 또는 tangent를 뜻한다. 읽고 다시 쓸 때 명시된 기본값과 생략을 구별해 보존한다. 변경하지 않은 숫자의 원문과 정밀도를 보존하고 지원 가능한 표현으로 정확히 변환할 수 없으면 손실을 보고한다.
+- OpenPBR 파라미터와 메타데이터를 구별한다. 이 외피의 `schema`, `model`, `openpbr_version`, `color_space`, `world_length_unit`, `vector_conventions`, `resources`와 슬롯 식별은 전송·해석 정보이며 새로운 표면 셰이더 파라미터가 아니다. 다른 표준의 이름이나 제품별 재질 값은 `parameters`에 들어갈 수 없다.
+- 스키마는 Draft-07 구조 검사이며 지원하지 않는 스키마·OpenPBR 버전과 미지의 필드를 거부한다. 중복 JSON 키와 비유한 숫자는 별도의 엄격한 JSON 판독 단계에서 거부한다. 그래프나 텍스처가 생산하는 실제 값의 유효 범위, 리소스 참조, 해시와 해석 가능성도 별도 의미 검사가 필요하다. 지원하지 못하는 데이터는 원본 바이트와 진단을 보존하며 기본값으로 바꿔 성공한 양 보고하지 않는다.
+
+```json
+{
+  "schema": "iisacc.openpbr.material/1",
+  "model": "OpenPBR_Surface",
+  "openpbr_version": "1.1.2",
+  "color_space": "ACEScg",
+  "world_length_unit": "cm",
+  "parameters": {
+    "base_color": {"value": [0.8, 0.8, 0.8]},
+    "specular_roughness": {"value": 0.3},
+    "geometry_thin_walled": {"value": false}
+  },
+  "vector_conventions": {},
+  "resources": {}
+}
+```
+
+### 색·단위와 입력 연결
+
+- `color_space`는 모든 `color3` 상수와 그래프 출력의 작업 색 공간을 명시한다. OpenPBR의 기본은 ACEScg이지만 이 외피는 생략을 허용하지 않는다. 색 변환이 필요하면 호출자가 공급한 색 관리 구현이 수행하고, 프로필이 없거나 변환이 불가능하면 원본을 보존하고 실패 또는 미지원 진단을 낸다. 숫자나 이미지를 단지 ACEScg라고 재명명하지 않는다.
+- `world_length_unit`은 `transmission_depth`와 `subsurface_radius`의 월드 공간 단위이다. 기본으로 쓸 수 있는 단위는 `cm`이며 객체 변환의 스케일로 값을 다시 곱하지 않는다. `thin_film_thickness`는 언제나 μm이고 `emission_luminance`는 nits이다. 단위를 바꾸면 지원되는 정확한 변환을 적용하고, 알 수 없는 단위는 보존하되 임의로 해석하지 않는다.
+- 직접 `texture` 연결은 리소스 ID, 순서 있는 채널 선택, UV 세트 이름과 원점, 6개 값의 아핀 UV 변환, 원본 색 공간, 알파 결합, 양축 주소 방식과 확대·축소·mipmap 필터를 필수로 가진다. `uv_origin`은 좌표 (0,0)에 대응하는 이미지 모서리이고, UV 세트의 숫자는 그 기준으로 해석한다. `uv_transform`의 `[a,b,c,d,e,f]`는 같은 좌표계에서 `u′=a*u+b*v+c`, `v′=d*u+e*v+f`를 적용한 뒤 주소·필터 처리를 한다. float는 채널 하나, color3·vector3는 세 채널을 선택한다. 하나의 이미지 채널을 서로 다른 OpenPBR 키가 참조할 수 있다.
+- 비색 float·vector3 텍스처는 `source_color_space`를 `raw`로 명시하고 색 변환하지 않는다. color3는 실제 원본 색 공간을 명시하고 작업 색 공간으로 해석한다. premultiplied 입력의 분리와 알파 0인 픽셀, 변환·필터 순서가 보존되지 않거나 지원되지 않으면 해당 텍스처를 직접 연결 가능한 것으로 내보내지 않는다. 베이킹 등으로 바꾸려면 명시적 요청과 손실 진단이 필요하다. 더 복잡한 연산·UV·샘플링은 의미를 보존하는 그래프 출력으로 표현하거나 미지원으로 둔다.
+- `geometry_normal`, `geometry_tangent`, `geometry_coat_normal`, `geometry_coat_tangent`가 명시되면 각각 `vector_conventions`에 좌표 공간, 부호 또는 0–1 인코딩, 축 방향, 탄젠트 프레임과 핸디드니스를 기록한다. 탄젠트 프레임이 적용되지 않으면 그 사실을 문자열로 명시한다. 원시 vector3 상수는 부호 있는 값이며 `signed`로 표시한다. 법선맵의 방향과 복원법을 추측하지 않는다.
+- `graph`는 원본 그래프 리소스 ID, 출력 경로, OpenPBR 입력 형식과 같은 `output_type`, 사용한 노드 정의 라이브러리의 식별자·버전·리소스 ID 목록을 보관한다. 출력은 해당 재질의 색 공간·단위와 입력 의미를 충족해야 한다. 라이브러리가 필요 없는 그래프도 빈 목록을 명시한다. `resource_bindings`는 그래프나 라이브러리가 참조하는 외부 리소스마다 참조를 소유한 리소스 ID, 해당 원문 참조 문자열, 대상 리소스 ID를 기록하며 동일한 소유자·참조의 중복은 거부한다. 참조가 없으면 빈 목록을 명시한다. 그래프 원문, 노드 라이브러리, 이미지 등 각 `resources` 항목에는 MIME 형식, 실제 바이트 길이, SHA-256 및 위치가 필요하다. URI는 호스트가 명시적으로 해결하며 자동 파일·네트워크 접근은 없다.
+- 소재 원본과 텍스처를 교환할 때 실제 바이트의 길이·해시와 참조의 존재를 검증한다. `embedded`의 오프셋은 아래 v2 리소스 블롭의 시작을 기준으로 하며 길이는 `byte_length`와 같아야 한다. 독립 재질 교환의 `embedded`는 호출자가 별도로 제공한 동일 규칙의 블롭을 뜻한다. 범위 밖·정수 오버플로·겹치는 서로 다른 바이트 범위는 거부한다. 같은 범위를 공유할 때 길이와 해시가 같아야 한다. URI 자료가 없으면 원본 참조를 보존하고 미완료를 보고한다.
+
+### iiPaintEngine 경계
+
+- 앱이 브러시 입력과 페인팅 대상 텍스처, 대상 OpenPBR 키, UV·색·채널 계약을 명시적으로 제공한다. 엔진은 페인팅 픽셀과 변경 범위를 반환하고 호스트가 해당 키의 연결 및 리소스 바이트·해시를 갱신한다. 동일 텍스처가 여러 키에서 쓰이면 호스트가 모든 참조와 변경 영향을 확인한다.
+- 비트맵 합성의 straight ARGB32/인코딩 RGB 처리, 색 프로필 미지원과 OpenPBR의 선형 색·수치 의미는 다르다. 변환과 정밀도 보존이 검증되지 않은 채 픽셀을 재질 값으로 해석하지 않는다. HDR·고정밀·다채널·법선 데이터 등 현재 비트맵 엔진이 보존할 수 없는 입력은 거부하거나 원본을 따로 보존하며 명시적인 근사 결과로 표시한다.
+- `BrushMaterial`의 종이결·브러시모·습식 혼합은 획 시뮬레이션 상태이므로 OpenPBR 표면 파라미터로 이름만 바꾸지 않는다. 브러시 프리셋과 2D 레이어 문서는 기존 포맷을 유지한다. 현재 OpenPBR 입력·출력 연결은 구현되지 않았다.
+
+### `.nscharacter` 재질 매니페스트와 v2 외피 설계
+
+- 현재 v1의 36바이트 헤더, 액터와 시트는 그대로 유지한다. v1 시트에 새 의미를 숨기지 않는다. 신규 v2는 아래 형식을 목표로 하며 현재 코덱에는 구현되지 않았다. v1 판독은 계속 v1 계약을 따르고 v1 전용 판독기는 v2를 명시적으로 거부한다.
+- v2의 정수는 부호 없는 little-endian이다. 헤더는 정확히 56바이트이고 순서는 오프셋 0의 8바이트 `NSCHAR\r\n`, 8의 u32 버전 `2`, 12의 u32 액터 인코딩 `1`, 16의 u64 액터 길이, 24의 u64 시트 길이, 32의 u64 재질 매니페스트 길이, 40의 u64 리소스 블롭 길이, 48의 u32 시트 CRC-32/ISO-HDLC, 52의 u32 매니페스트 CRC-32/ISO-HDLC이다. 이어 액터·시트·매니페스트·리소스 블롭이 이 순서로 오며 패딩과 후행 바이트는 없다. 액터 내부 체크섬은 기존 프로젝트 코덱이 검증한다. CRC는 손상 검출이며 인증이 아니다.
+- 매니페스트는 중복 키가 없는 BOM 없는 UTF-8 JSON이며 스키마의 `iisacc.nscharacter.openpbr-materials/1` 객체이다. `actor_sha256`은 정확한 액터 섹션 바이트의 SHA-256이며 매니페스트와 대상의 결합을 검증한다. `materials`의 각 항목은 `target`과 같은 공통 재질 스키마의 `material`을 가진다. 대상은 액터 프로젝트 그래프의 `asset`과 그 `asset_index`·`material_index`, 또는 재질 배열이 있는 `adjustment`와 그 `adjustment_index`·`material_index`이다. 이는 현재 프로젝트가 여러 에셋과 이력·편집 계층을 보유하기 때문이다. 각 에셋의 모든 재질과 각 adjustment의 명시된 모든 재질에 대상이 정확히 하나씩 있어야 한다. 대상의 중복·누락·범위 오류를 거부하고, 실제 메시의 기본 및 삼각형별 재질 인덱스와 UV 집합, 연결된 편집 상태에 대해 검증한다. 이 인덱스는 해시로 결합된 액터 바이트 안에서만 유효하며, 프로젝트를 다시 직렬화해 그래프 순서가 바뀌면 매니페스트와 해시를 원자적으로 다시 만든다. 모든 길이 합·리소스 범위·호출자 지정 자원 한도를 검사한다.
+- v2 재질의 권위 있는 표면 값은 매니페스트이다. 액터의 기존 재질 값은 이전 엔진용 자료일 수 있으며 매니페스트와 다를 수 있다. v2 처리기는 액터 값만으로 재질 왕복을 성공시킬 수 없고, 지원하지 않는 OpenPBR 입력과 원본 리소스를 보존해야 한다. 임의의 원본·매니페스트 불일치를 조용히 덮어쓰지 않는다. 이력·편집 후 둘을 함께 갱신하거나 사용한 근사와 충돌을 보고한다. 레이어 강도·이력의 OpenPBR 재질 평가를 정확히 수행할 수 없으면 해당 동작을 미지원으로 보고하고 원본 매니페스트를 보존한다.
+- v1→v2 이관은 명시적 작업이다. 기존 액터·시트 원본을 보존하고, 알려진 색 공간과 의미가 일치하는 경우에만 RGB를 `base_color`, metallic을 `base_metalness`, roughness를 `specular_roughness`에 대응한다. 텍스처·계수의 결합은 실제 그래프로 보존한다. 색 공간, UV, 법선 디코딩이나 출처가 불분명하면 진단하고 무손실 변환을 중단한다. 알 수 없는 값을 생략하여 OpenPBR 기본값으로 위장하지 않는다. 기존 alpha mode·cutoff·double-sided는 OpenPBR `geometry_opacity` 또는 `geometry_thin_walled`와 자동으로 같다고 취급하지 않는다. 변환할 수 없는 렌더 상태는 원본 액터에 보존하고 손실·차이를 보고한다.
+- v2→v1은 모든 입력과 연결이 v1 내부 재질로 의미 손실 없이 표현될 때만 무손실로 표시한다. 그 밖에는 원본 v2와 리소스를 보존하고 항목별 손실을 보고하며, 명시적으로 요청된 별도 근사 내보내기로만 처리한다. LOD·텍스처 베이킹·외부 앱 렌더링 결과는 별도 검증이 필요하다.
+
+### 구현 인수 조건
+
+- 공식 1.1.2의 41개 식별자·형식·기본값·경계값을 대조하고 상수, 텍스처, 그래프를 각각 왕복한다. 누락 기본값과 명시 기본값, HDR emission, 1 초과 specular weight, geometry 원래 벡터, 단위·색 공간·법선 방향을 검증한다.
+- 여러 에셋과 adjustment 재질·이력, 삼각형·UV와 공유 텍스처, 내장·외부 리소스, 노드 라이브러리와 미지원 그래프를 검증한다. 해시·길이 위조, 잘린 v2, 중복 키·슬롯, 미지 버전·필드, 잘못된 타입·범위, 오버플로와 누락 리소스는 원본을 훼손하지 않고 거부하거나 명시적으로 미완료로 보고한다.
+- 구현 시 C++·Python 및 호스트가 조합할 수 있는 독립 경계를 제공하고 iiSDK 모듈 사이 직접 의존을 추가하지 않는다. 필요한 테스트 입력은 각 프로젝트의 `resources/`에 두고 iiSDKBuilder와 `build/`로 빌드·자동 회귀 검사를 수행한다. 실제 앱과 GUI 실행은 별도 사용자 요청이 있을 때만 한다.
+
 ## 구현한 계약
 
 - 기존 호환 판독 함수의 동작은 보존한다. `inspectMaterialXStrict`와 Python의 `inspect_materialx_strict`는 전달받은 라이브러리 바이트와 SHA-256을 대조하고, 동일 부모의 중복 이름으로 MaterialX가 요소를 건너뛰는 문서를 오류로 반환한다.
@@ -99,7 +168,7 @@ CPU/GPU 비교의 후속 실험은 같은 고정 입력 픽셀, 브러시 설정
 
 후속 포맷 설계는 본체의 형상·골격·스킨·모프와 별도의 재질 참조를 갖게 한다. 재질 참조에는 형식과 스키마 버전, 원본 바이트 해시와 길이, 노드 정의 라이브러리의 ID·버전·해시, 각 텍스처의 해시·버전·색·알파·채널 의미, 슬롯과 UV 세트 연결을 명시한다. 참조 파일의 수명·접근 권한과 무결성 확인은 호스트가 관리한다. 원본 보존이 불가능하거나 파일이 없으면 이를 진단하고 성공한 대체물로 속이지 않는다.
 
-기존 v1을 조용히 재해석하지 않는다. 이 정보를 v1의 별도 확장 시트로 표현할지, 새 외피 버전이나 외부 매니페스트를 정의할지는 기존 소비자·원본·마이그레이션 시험 후 결정한다. 아직 파일 형식이나 코드를 변경하지 않았다. LOD 생성기는 재질 슬롯의 대응과 각 슬롯에서 사용하는 UV 세트·심·삼각형 대응을 검사해야 한다. 텍스처 베이킹 시 절차적·시간 의존·시점 의존·고주파·투명도·변위 등 사라지거나 근사되는 표현을 항목별로 보고하고 원본 그래프를 남긴다. 현재 코드의 기존 메시·UV·재질 필드를 확인했지만 이런 LOD 생성과 손실 보고의 완성은 확인하지 않았다.
+기존 v1을 조용히 재해석하지 않는다. 위의 2026-11-29 설계는 재질 매니페스트를 갖춘 v2를 규정하며, 실제 파일 코덱 변경과 소비자·원본·마이그레이션 시험은 아직 수행하지 않았다. LOD 생성기는 재질 슬롯의 대응과 각 슬롯에서 사용하는 UV 세트·심·삼각형 대응을 검사해야 한다. 텍스처 베이킹 시 절차적·시간 의존·시점 의존·고주파·투명도·변위 등 사라지거나 근사되는 표현을 항목별로 보고하고 원본 그래프를 남긴다. 현재 코드의 기존 메시·UV·재질 필드를 확인했지만 이런 LOD 생성과 손실 보고의 완성은 확인하지 않았다.
 
 ## 제품 조합과 남은 작업
 

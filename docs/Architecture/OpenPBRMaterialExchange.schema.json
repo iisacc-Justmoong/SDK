@@ -1,0 +1,3585 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:iisacc:schema:openpbr-material-exchange:1",
+  "title": "Draft OpenPBR material and nscharacter material manifest",
+  "description": "Structural contract only; semantic, reference, graph and integrity checks in MaterialExchange.md are mandatory.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/material"
+    },
+    {
+      "$ref": "#/$defs/nscharacterManifest"
+    }
+  ],
+  "$defs": {
+    "texture": {
+      "type": "object",
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "channels": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "enum": [
+              "r",
+              "g",
+              "b",
+              "a"
+            ]
+          }
+        },
+        "uv_set": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uv_origin": {
+          "enum": [
+            "lower_left",
+            "upper_left"
+          ]
+        },
+        "uv_transform": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "number"
+          }
+        },
+        "source_color_space": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alpha_association": {
+          "enum": [
+            "none",
+            "straight",
+            "premultiplied"
+          ]
+        },
+        "sampler": {
+          "type": "object",
+          "properties": {
+            "wrap_u": {
+              "enum": [
+                "repeat",
+                "mirror",
+                "clamp"
+              ]
+            },
+            "wrap_v": {
+              "enum": [
+                "repeat",
+                "mirror",
+                "clamp"
+              ]
+            },
+            "min_filter": {
+              "enum": [
+                "nearest",
+                "linear"
+              ]
+            },
+            "mag_filter": {
+              "enum": [
+                "nearest",
+                "linear"
+              ]
+            },
+            "mip_filter": {
+              "enum": [
+                "none",
+                "nearest",
+                "linear"
+              ]
+            }
+          },
+          "required": [
+            "wrap_u",
+            "wrap_v",
+            "min_filter",
+            "mag_filter",
+            "mip_filter"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "resource_id",
+        "channels",
+        "uv_set",
+        "uv_origin",
+        "uv_transform",
+        "source_color_space",
+        "alpha_association",
+        "sampler"
+      ],
+      "additionalProperties": false
+    },
+    "graph": {
+      "type": "object",
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "output": {
+          "type": "string",
+          "minLength": 1
+        },
+        "output_type": {
+          "enum": [
+            "float",
+            "boolean",
+            "color3",
+            "vector3"
+          ]
+        },
+        "node_libraries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "resource_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "identifier": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "resource_id",
+              "identifier",
+              "version"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "resource_bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "owner_resource_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "reference": {
+                "type": "string",
+                "minLength": 1
+              },
+              "resource_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "owner_resource_id",
+              "reference",
+              "resource_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "resource_id",
+        "output",
+        "output_type",
+        "node_libraries",
+        "resource_bindings"
+      ],
+      "additionalProperties": false
+    },
+    "resource": {
+      "type": "object",
+      "properties": {
+        "media_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "location": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "uri"
+                },
+                "uri": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "uri"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "embedded"
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "length": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "kind",
+                "offset",
+                "length"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "media_type",
+        "sha256",
+        "byte_length",
+        "location"
+      ],
+      "additionalProperties": false
+    },
+    "vectorConvention": {
+      "type": "object",
+      "properties": {
+        "space": {
+          "enum": [
+            "object",
+            "world",
+            "tangent"
+          ]
+        },
+        "encoding": {
+          "enum": [
+            "signed",
+            "unorm_0_1"
+          ]
+        },
+        "axis_convention": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tangent_frame": {
+          "type": "string",
+          "minLength": 1
+        },
+        "handedness": {
+          "enum": [
+            "right",
+            "left",
+            "not_applicable"
+          ]
+        }
+      },
+      "required": [
+        "space",
+        "encoding",
+        "axis_convention",
+        "tangent_frame",
+        "handedness"
+      ],
+      "additionalProperties": false
+    },
+    "material": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "iisacc.openpbr.material/1"
+        },
+        "model": {
+          "const": "OpenPBR_Surface"
+        },
+        "openpbr_version": {
+          "const": "1.1.2"
+        },
+        "color_space": {
+          "type": "string",
+          "minLength": 1
+        },
+        "world_length_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "base_weight": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 1,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "base_color": {
+              "x-openpbr-type": "color3",
+              "x-openpbr-default": [
+                0.8,
+                0.8,
+                0.8
+              ],
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 3,
+                              "maxItems": 3
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "color3"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "base_metalness": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "base_diffuse_roughness": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "specular_weight": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 1,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "specular_color": {
+              "x-openpbr-type": "color3",
+              "x-openpbr-default": [
+                1,
+                1,
+                1
+              ],
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 3,
+                              "maxItems": 3
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "color3"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "specular_roughness": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0.3,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "specular_roughness_anisotropy": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "specular_ior": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 1.5,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "transmission_weight": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "transmission_color": {
+              "x-openpbr-type": "color3",
+              "x-openpbr-default": [
+                1,
+                1,
+                1
+              ],
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 3,
+                              "maxItems": 3
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "color3"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "transmission_depth": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "transmission_scatter": {
+              "x-openpbr-type": "color3",
+              "x-openpbr-default": [
+                0,
+                0,
+                0
+              ],
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 3,
+                              "maxItems": 3
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "color3"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "transmission_scatter_anisotropy": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "transmission_dispersion_scale": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "transmission_dispersion_abbe_number": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 20,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "subsurface_weight": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "subsurface_color": {
+              "x-openpbr-type": "color3",
+              "x-openpbr-default": [
+                0.8,
+                0.8,
+                0.8
+              ],
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 3,
+                              "maxItems": 3
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "color3"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "subsurface_radius": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 1,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "subsurface_radius_scale": {
+              "x-openpbr-type": "color3",
+              "x-openpbr-default": [
+                1,
+                0.5,
+                0.25
+              ],
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 3,
+                              "maxItems": 3
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "color3"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "subsurface_scatter_anisotropy": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "coat_weight": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "coat_color": {
+              "x-openpbr-type": "color3",
+              "x-openpbr-default": [
+                1,
+                1,
+                1
+              ],
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 3,
+                              "maxItems": 3
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "color3"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "coat_roughness": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "coat_roughness_anisotropy": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "coat_ior": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 1.6,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "coat_darkening": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 1,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "fuzz_weight": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "fuzz_color": {
+              "x-openpbr-type": "color3",
+              "x-openpbr-default": [
+                1,
+                1,
+                1
+              ],
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 3,
+                              "maxItems": 3
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "color3"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "fuzz_roughness": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0.5,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "emission_luminance": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "emission_color": {
+              "x-openpbr-type": "color3",
+              "x-openpbr-default": [
+                1,
+                1,
+                1
+              ],
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 3,
+                              "maxItems": 3
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "color3"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "thin_film_weight": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "thin_film_thickness": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 0.5,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "thin_film_ior": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 1.4,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "geometry_opacity": {
+              "x-openpbr-type": "float",
+              "x-openpbr-default": 1,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "float"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "geometry_thin_walled": {
+              "x-openpbr-type": "boolean",
+              "x-openpbr-default": false,
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "boolean"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "geometry_normal": {
+              "x-openpbr-type": "vector3",
+              "x-openpbr-default": "unperturbed normal",
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 3,
+                              "maxItems": 3
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "vector3"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "geometry_tangent": {
+              "x-openpbr-type": "vector3",
+              "x-openpbr-default": "unperturbed tangent",
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 3,
+                              "maxItems": 3
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "vector3"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "geometry_coat_normal": {
+              "x-openpbr-type": "vector3",
+              "x-openpbr-default": "unperturbed normal",
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 3,
+                              "maxItems": 3
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "vector3"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "geometry_coat_tangent": {
+              "x-openpbr-type": "vector3",
+              "x-openpbr-default": "unperturbed tangent",
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "texture": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/texture"
+                        },
+                        {
+                          "properties": {
+                            "channels": {
+                              "minItems": 3,
+                              "maxItems": 3
+                            },
+                            "source_color_space": {
+                              "const": "raw"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "texture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "graph": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/graph"
+                        },
+                        {
+                          "properties": {
+                            "output_type": {
+                              "const": "vector3"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "graph"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "vector_conventions": {
+          "type": "object",
+          "properties": {
+            "geometry_normal": {
+              "$ref": "#/$defs/vectorConvention"
+            },
+            "geometry_tangent": {
+              "$ref": "#/$defs/vectorConvention"
+            },
+            "geometry_coat_normal": {
+              "$ref": "#/$defs/vectorConvention"
+            },
+            "geometry_coat_tangent": {
+              "$ref": "#/$defs/vectorConvention"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "resources": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/resource"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "model",
+        "openpbr_version",
+        "color_space",
+        "world_length_unit",
+        "parameters",
+        "vector_conventions",
+        "resources"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "parameters": {
+                "required": [
+                  "geometry_normal"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vector_conventions": {
+                "required": [
+                  "geometry_normal"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "parameters": {
+                "required": [
+                  "geometry_normal"
+                ],
+                "properties": {
+                  "geometry_normal": {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vector_conventions": {
+                "properties": {
+                  "geometry_normal": {
+                    "properties": {
+                      "encoding": {
+                        "const": "signed"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "parameters": {
+                "required": [
+                  "geometry_tangent"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vector_conventions": {
+                "required": [
+                  "geometry_tangent"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "parameters": {
+                "required": [
+                  "geometry_tangent"
+                ],
+                "properties": {
+                  "geometry_tangent": {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vector_conventions": {
+                "properties": {
+                  "geometry_tangent": {
+                    "properties": {
+                      "encoding": {
+                        "const": "signed"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "parameters": {
+                "required": [
+                  "geometry_coat_normal"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vector_conventions": {
+                "required": [
+                  "geometry_coat_normal"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "parameters": {
+                "required": [
+                  "geometry_coat_normal"
+                ],
+                "properties": {
+                  "geometry_coat_normal": {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vector_conventions": {
+                "properties": {
+                  "geometry_coat_normal": {
+                    "properties": {
+                      "encoding": {
+                        "const": "signed"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "parameters": {
+                "required": [
+                  "geometry_coat_tangent"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vector_conventions": {
+                "required": [
+                  "geometry_coat_tangent"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "parameters": {
+                "required": [
+                  "geometry_coat_tangent"
+                ],
+                "properties": {
+                  "geometry_coat_tangent": {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vector_conventions": {
+                "properties": {
+                  "geometry_coat_tangent": {
+                    "properties": {
+                      "encoding": {
+                        "const": "signed"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "materialEntry": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "asset"
+                },
+                "asset_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "material_index": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "kind",
+                "asset_index",
+                "material_index"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "adjustment"
+                },
+                "adjustment_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "material_index": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "kind",
+                "adjustment_index",
+                "material_index"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "material": {
+          "$ref": "#/$defs/material"
+        }
+      },
+      "required": [
+        "target",
+        "material"
+      ],
+      "additionalProperties": false
+    },
+    "nscharacterManifest": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "iisacc.nscharacter.openpbr-materials/1"
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/materialEntry"
+          }
+        },
+        "actor_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "schema",
+        "materials",
+        "actor_sha256"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "x-openpbr-reference": "https://github.com/AcademySoftwareFoundation/OpenPBR/blob/v1.1.2/parametrization.md.html"
+}
