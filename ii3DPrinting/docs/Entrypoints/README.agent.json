@@ -1,0 +1,159 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:f9faf13ebca8a4273a5c08e2d3f748c2c39d18b8d5a118193dedbc08a8533f98",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2Fii3DPrinting",
+    "name": "ii3DPrinting",
+    "root": "SDK/ii3DPrinting",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "README.md",
+    "sha256": "afbdff67e6591ce6c7784a6ca6bdc2a8fb8433634bf85834fb08d0844c4ce991",
+    "bytes": 2050,
+    "line_count": 15,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "ii3DPrinting",
+    "role": "readme",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# ii3DPrinting\n",
+      "level": 1,
+      "title": "ii3DPrinting",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "Prepare one triangle mesh for a specified printer volume. The C++23 API takes an explicit length unit, device dimensions and placement, checks finite geometry, closed manifold edges and vertex fans, orientation and fit, and returns an owned millimetre mesh or a reason for rejection. It does not slice, drive printers, write files or prove every physical printability property; see [the contract and limits](docs/contract.md).\n",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "The `validate_delivery` contract checks an externally encoded bundle, explicit destination, coordinate unit and up axis, safe relative paths and size limits without sending it. The caller may pass the validated mesh to an existing encoder such as iiVisualCodec::Asset3D and publish the entire result through its own delivery adapter. `example/visual_codec.cpp` and its optional automated integration test demonstrate binary STL encoding and the codec's metre/+Y-up output. STL does not encode those units: the receiving adapter must receive and honor the explicit unit and axis contract.\n",
+      "id": "b000005"
+    },
+    {
+      "kind": "blank",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "\n",
+      "id": "b000006"
+    },
+    {
+      "kind": "fenced_code",
+      "start_line": 7,
+      "end_line": 11,
+      "raw": "```sh\nIISDKCORE_ROOT=\"$HOME/.local/SDK/iiSDKCore\" \\\n  \"$HOME/.local/SDK/iiSDKBuilder/bin/iisdk-builder\" build \\\n  --mode library --project . --platform host\n```\n",
+      "language": "sh",
+      "code": "IISDKCORE_ROOT=\"$HOME/.local/SDK/iiSDKCore\" \\\n  \"$HOME/.local/SDK/iiSDKBuilder/bin/iisdk-builder\" build \\\n  --mode library --project . --platform host\n",
+      "closed": true,
+      "id": "b000007"
+    },
+    {
+      "kind": "blank",
+      "start_line": 12,
+      "end_line": 12,
+      "raw": "\n",
+      "id": "b000008"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 13,
+      "end_line": 13,
+      "raw": "`./install.sh` installs to `~/.local/SDK/ii3DPrinting`; `IISDKBUILDER`, `IISDKCORE_ROOT` and `IISDK_INSTALL_PREFIX` can be overridden. CMake consumers find `ii3DPrinting` and link `ii3DPrinting::ii3DPrinting` or call `ii3dprinting_use(target)`. Include `<ii3DPrinting>`. Configurable options include `BUILD_SHARED_LIBS`, `II3DPRINTING_BUILD_EXAMPLES`, `II3DPRINTING_BUILD_PYTHON`, `II3DPRINTING_BUILD_CODEC_EXAMPLE` and `BUILD_TESTING`. The optional codec example links the codec only into the consuming example, never into the module.\n",
+      "id": "b000009"
+    },
+    {
+      "kind": "blank",
+      "start_line": 14,
+      "end_line": 14,
+      "raw": "\n",
+      "id": "b000010"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 15,
+      "end_line": 15,
+      "raw": "Python's `ii3dprinting.prepare(library_path, vertices, triangles, unit=\"mm\", device_mm=(...))` returns owned mesh data and bounds or raises `PreparationError` with a category and reason. `ii3dprinting.validate_delivery` checks the corresponding external bundle. Test with `ctest --test-dir build --output-on-failure`.\n",
+      "id": "b000011"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "ii3DPrinting",
+      "anchor": "ii3dprinting",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000005",
+        "line": 5,
+        "text": "The `validate_delivery` contract checks an externally encoded bundle, explicit destination, coordinate unit and up axis, safe relative paths and size limits without sending it. The caller may pass the validated mesh to an existing encoder such as iiVisualCodec::Asset3D and publish the entire result through its own delivery adapter. `example/visual_codec.cpp` and its optional automated integration test demonstrate binary STL encoding and the codec's metre/+Y-up output. STL does not encode those units: the receiving adapter must receive and honor the explicit unit and axis contract.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000009",
+        "line": 13,
+        "text": "`./install.sh` installs to `~/.local/SDK/ii3DPrinting`; `IISDKBUILDER`, `IISDKCORE_ROOT` and `IISDK_INSTALL_PREFIX` can be overridden. CMake consumers find `ii3DPrinting` and link `ii3DPrinting::ii3DPrinting` or call `ii3dprinting_use(target)`. Include `<ii3DPrinting>`. Configurable options include `BUILD_SHARED_LIBS`, `II3DPRINTING_BUILD_EXAMPLES`, `II3DPRINTING_BUILD_PYTHON`, `II3DPRINTING_BUILD_CODEC_EXAMPLE` and `BUILD_TESTING`. The optional codec example links the codec only into the consuming example, never into the module.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [
+      {
+        "block_id": "b000007",
+        "language": "sh",
+        "code": "IISDKCORE_ROOT=\"$HOME/.local/SDK/iiSDKCore\" \\\n  \"$HOME/.local/SDK/iiSDKBuilder/bin/iisdk-builder\" build \\\n  --mode library --project . --platform host\n"
+      }
+    ],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "the contract and limits",
+        "target": "docs/contract.md",
+        "kind": "relative",
+        "line": 3
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

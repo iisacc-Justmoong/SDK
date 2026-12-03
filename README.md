@@ -35,6 +35,18 @@ snapshot, tetrahedral and surface meshes, weighted material particles, and
 separate solver interfaces without cross-SDK dependencies. Its built-in
 authoring and discretization path currently covers boxes.
 
+[`ii3DScene`](ii3DScene/README.md), [`ii3DRender`](ii3DRender/README.md) and
+[`ii3DPrinting`](ii3DPrinting/README.md) separate editable hierarchy and paint
+targets, single-image rendering, and print-job preparation. Applications
+compose their interfaces and existing codecs. The conditional surface-mesh
+processing boundary is documented in the scene module.
+
+[`iiTextServices`](iiTextServices/README.md), [`iiPresetManager`](iiPresetManager/README.md),
+[`iiDocumentVariables`](iiDocumentVariables/README.md), [`iiPrint`](iiPrint/README.md), and
+[`iiAutomation`](iiAutomation/README.md) provide independent document-oriented
+services. Applications own document edits, preset storage, print adapters, and
+command execution; each module returns explicit plans or results.
+
 Public headers live beside their implementations under each module's `src/`,
 organized by responsibility without repeating the project name. Existing modules
 are being migrated; their installed include names remain stable.
@@ -216,18 +228,26 @@ weights retain their respective licenses.
 - [`SDK/Silentlocked`](Silentlocked/README.md)
 - [`SDK/Windows`](Windows/README.md)
 - [`SDK/ii3DGen`](ii3DGen/README.md)
+- [`SDK/ii3DPrinting`](ii3DPrinting/README.md)
+- [`SDK/ii3DRender`](ii3DRender/README.md)
+- [`SDK/ii3DScene`](ii3DScene/README.md)
 - [`SDK/iiAccountManager`](iiAccountManager/README.md)
 - [`SDK/iiActorObject`](iiActorObject/README.md)
 - [`SDK/iiAudioGen`](iiAudioGen/README.md)
+- [`SDK/iiAudioProcessing`](iiAudioProcessing/README.md)
+- [`SDK/iiAutomation`](iiAutomation/README.md)
 - [`SDK/iiCSMIDI`](iiCSMIDI/README.md)
 - [`SDK/iiCalendarIntegration`](iiCalendarIntegration/README.md)
 - [`SDK/iiCameraIntegration`](iiCameraIntegration/README.md)
 - [`SDK/iiColorManager`](iiColorManager/README.md)
+- [`SDK/iiCommandRegistry`](iiCommandRegistry/README.md)
 - [`SDK/iiCompression`](iiCompression/README.md)
 - [`SDK/iiComputerHistory`](iiComputerHistory/README.md)
 - [`SDK/iiComputerUse`](iiComputerUse/README.md)
 - [`SDK/iiDecision`](iiDecision/README.md)
 - [`SDK/iiDeviceMultimedia`](iiDeviceMultimedia/README.md)
+- [`SDK/iiDocumentSession`](iiDocumentSession/README.md)
+- [`SDK/iiDocumentVariables`](iiDocumentVariables/README.md)
 - [`SDK/iiFileProvider`](iiFileProvider/README.md)
 - [`SDK/iiGPU`](iiGPU/README.md)
 - [`SDK/iiGUI`](iiGUI/README.md)
@@ -243,12 +263,17 @@ weights retain their respective licenses.
 - [`SDK/iiPBRMaterial`](iiPBRMaterial/README.md)
 - [`SDK/iiPaintEngine`](iiPaintEngine/README.md)
 - [`SDK/iiPhotoLibrary`](iiPhotoLibrary/README.md)
+- [`SDK/iiPresetManager`](iiPresetManager/README.md)
+- [`SDK/iiPrint`](iiPrint/README.md)
 - [`SDK/iiSDKBuilder`](iiSDKBuilder/README.md)
 - [`SDK/iiSDKCore`](iiSDKCore/README.md)
 - [`SDK/iiSharedCanvas`](iiSharedCanvas/README.md)
 - [`SDK/iiSocialIntegration`](iiSocialIntegration/README.md)
 - [`SDK/iiSocietyContainer`](iiSocietyContainer/README.md)
 - [`SDK/iiSocietyHelper`](iiSocietyHelper/README.md)
+- [`SDK/iiSpeechRecognition`](iiSpeechRecognition/README.md)
+- [`SDK/iiTextServices`](iiTextServices/README.md)
+- [`SDK/iiTimelineRender`](iiTimelineRender/README.md)
 - [`SDK/iiUpdateManager`](iiUpdateManager/README.md)
 - [`SDK/iiVirtualizer`](iiVirtualizer/README.md)
 - [`SDK/iiVisualCodec`](iiVisualCodec/README.md)

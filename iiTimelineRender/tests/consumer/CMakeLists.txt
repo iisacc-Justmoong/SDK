@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.24)
+project(iiTimelineRenderConsumer LANGUAGES CXX)
+include(CTest)
+find_package(iiTimelineRender CONFIG REQUIRED)
+add_executable(consumer main.cpp)
+iiTimelineRender_use(consumer)
+add_test(NAME installed_consumer COMMAND consumer)

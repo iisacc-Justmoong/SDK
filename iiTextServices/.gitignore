@@ -1,0 +1,4 @@
+build/
+__pycache__/
+resources/*.local.json
+resources/host.local.*

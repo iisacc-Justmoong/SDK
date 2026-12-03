@@ -1,0 +1,96 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:4e66e6e474e92c0037a722eceb73f74390abbd28c55d23c20de33cc42fee925f",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiPrint",
+    "name": "iiPrint",
+    "root": "SDK/iiPrint",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "AGENT.md",
+    "sha256": "193e0845c69c5e6d4cda01fb282781b342184ce86c811c94a0269a6ae41d2072",
+    "bytes": 281,
+    "line_count": 5,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "iiPrint 작업 지침",
+    "role": "instructions",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiPrint 작업 지침\n",
+      "level": 1,
+      "title": "iiPrint 작업 지침",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "list",
+      "start_line": 3,
+      "end_line": 5,
+      "raw": "- 플랫폼 대화상자와 장치 전송은 앱이 제공하는 어댑터 경계에 둔다.\n- Trap 등 프리프레스 기능을 일반 인쇄의 완료 조건에 넣지 않는다.\n- [계약](docs/Contract.md)과 구조화된 JSON을 함께 갱신한다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "플랫폼 대화상자와 장치 전송은 앱이 제공하는 어댑터 경계에 둔다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Trap 등 프리프레스 기능을 일반 인쇄의 완료 조건에 넣지 않는다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "[계약](docs/Contract.md)과 구조화된 JSON을 함께 갱신한다.",
+          "checked": null
+        }
+      ],
+      "id": "b000003"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiPrint 작업 지침",
+      "anchor": "iiprint-작업-지침",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "계약",
+        "target": "docs/Contract.md",
+        "kind": "relative",
+        "line": 5
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

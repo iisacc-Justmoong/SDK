@@ -1,0 +1,96 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:296bc6c3775550edb0cc02014a83fcaac87aa1188ee72a6974f6b3752205655b",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiDocumentVariables",
+    "name": "iiDocumentVariables",
+    "root": "SDK/iiDocumentVariables",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "AGENT.md",
+    "sha256": "4f157f8404bd9436d17f1d48946d012bb323e6a2b1c5f63ab4b9c53e1044a7fd",
+    "bytes": 284,
+    "line_count": 5,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "iiDocumentVariables 작업 지침",
+    "role": "instructions",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiDocumentVariables 작업 지침\n",
+      "level": 1,
+      "title": "iiDocumentVariables 작업 지침",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "list",
+      "start_line": 3,
+      "end_line": 5,
+      "raw": "- 한 문서에 데이터 집합 하나를 적용하는 제안만 다룬다.\n- 반복 출력과 실제 문서 변경은 외부 오케스트레이터와 앱이 담당한다.\n- [계약](docs/Contract.md)과 구조화된 JSON을 함께 갱신한다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "한 문서에 데이터 집합 하나를 적용하는 제안만 다룬다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "반복 출력과 실제 문서 변경은 외부 오케스트레이터와 앱이 담당한다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "[계약](docs/Contract.md)과 구조화된 JSON을 함께 갱신한다.",
+          "checked": null
+        }
+      ],
+      "id": "b000003"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiDocumentVariables 작업 지침",
+      "anchor": "iidocumentvariables-작업-지침",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "계약",
+        "target": "docs/Contract.md",
+        "kind": "relative",
+        "line": 5
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

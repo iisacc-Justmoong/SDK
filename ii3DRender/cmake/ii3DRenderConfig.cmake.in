@@ -1,0 +1,13 @@
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+find_dependency(iiSDKCore 0.20 CONFIG COMPONENTS Contracts)
+include("${CMAKE_CURRENT_LIST_DIR}/ii3DRenderTargets.cmake")
+check_required_components(ii3DRender)
+
+# Attach the installed module to an existing application target.
+function(ii3drender_use target)
+  if(NOT TARGET "${target}")
+    message(FATAL_ERROR "Unknown consumer target: ${target}")
+  endif()
+  target_link_libraries("${target}" PRIVATE ii3DRender::ii3DRender)
+endfunction()

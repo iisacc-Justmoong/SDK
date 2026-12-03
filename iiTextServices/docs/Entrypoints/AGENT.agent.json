@@ -1,0 +1,109 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:beb16d18a471e37b30c1018fca51c7ad34c6be112246b15e1733f710c6bdda9f",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiTextServices",
+    "name": "iiTextServices",
+    "root": "SDK/iiTextServices",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "AGENT.md",
+    "sha256": "c2ea31fa6f758678f9f8cba0d091905159541dede5b39aead6b0b42135fd984f",
+    "bytes": 403,
+    "line_count": 6,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "iiTextServices 작업 지침",
+    "role": "instructions",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiTextServices 작업 지침\n",
+      "level": 1,
+      "title": "iiTextServices 작업 지침",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "list",
+      "start_line": 3,
+      "end_line": 6,
+      "raw": "- 문서 스냅샷 외의 명령 또는 Workspace 검색을 추가하지 않는다.\n- 반환한 치환 계획은 앱이 리비전과 원문을 검사한 뒤 한 실행 취소 단위로 적용한다.\n- ICU와 iiSDKCore는 명시적 의존성이며 텍스트와 사전은 호출자가 제공한다.\n- [계약](docs/Contract.md)과 구조화된 JSON을 함께 갱신한다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "문서 스냅샷 외의 명령 또는 Workspace 검색을 추가하지 않는다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "반환한 치환 계획은 앱이 리비전과 원문을 검사한 뒤 한 실행 취소 단위로 적용한다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "ICU와 iiSDKCore는 명시적 의존성이며 텍스트와 사전은 호출자가 제공한다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "[계약](docs/Contract.md)과 구조화된 JSON을 함께 갱신한다.",
+          "checked": null
+        }
+      ],
+      "id": "b000003"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiTextServices 작업 지침",
+      "anchor": "iitextservices-작업-지침",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000003",
+        "line": 3,
+        "text": "- 문서 스냅샷 외의 명령 또는 Workspace 검색을 추가하지 않는다.",
+        "basis": "lexical_match",
+        "context": "list"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "계약",
+        "target": "docs/Contract.md",
+        "kind": "relative",
+        "line": 6
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

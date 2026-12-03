@@ -1,0 +1,48 @@
+{
+  "format": "iisacc.agent-document-index",
+  "schema_version": 1,
+  "project": {
+    "id": "urn:iisacc:project:SDK%2Fii3DRender",
+    "name": "ii3DRender",
+    "root": "SDK/ii3DRender",
+    "kind": "sdk"
+  },
+  "documentation_root": "docs",
+  "agent_schema": "docs/agent-document.schema.json",
+  "documents": [
+    {
+      "document_id": "urn:iisacc:document:99f7fbd9650935ee3474aa260b58c0d6730fd162690fb0932d7b4af7951ac20c",
+      "source": "AGENT.md",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "source_sha256": "a8e7c9c11f66f278156a9c49392e149831cbea06432bffdd4e6cf2aa2adb1714",
+      "role": "instructions"
+    },
+    {
+      "document_id": "urn:iisacc:document:43f7dd3411ebcb672771a2b8484f1730574bf81415a5ccae4ac5a7de14b6719d",
+      "source": "README.md",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "source_sha256": "9dd70a706f42519000deabe2d68ce3f77c973bd84602651aae82bca7b2e6a785",
+      "role": "readme"
+    },
+    {
+      "document_id": "urn:iisacc:document:5399a89a8b874e721636dd8fce828c7d6701bd4ccd923ddab8b9d8507b80f9f3",
+      "source": "docs/contract.md",
+      "agent_json": "docs/contract.agent.json",
+      "source_sha256": "ccc8246e82f3e496d0b7670c2f61ce77be21ad6af4c2f1a6896aa6d29586ed0d",
+      "role": "contract"
+    }
+  ],
+  "layout": {
+    "human_entry": "README.md",
+    "agent_entry": "AGENT.md",
+    "human_format": "markdown",
+    "agent_format": "structured_json",
+    "source_authority": "markdown"
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

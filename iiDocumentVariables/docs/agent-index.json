@@ -1,0 +1,55 @@
+{
+  "format": "iisacc.agent-document-index",
+  "schema_version": 1,
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiDocumentVariables",
+    "name": "iiDocumentVariables",
+    "root": "SDK/iiDocumentVariables",
+    "kind": "sdk"
+  },
+  "documentation_root": "docs",
+  "agent_schema": "docs/agent-document.schema.json",
+  "documents": [
+    {
+      "document_id": "urn:iisacc:document:e2f3877423ff2d2b91197bf2d6217f336ef46f8203564a43c2bbff64e6a9e521",
+      "source": "README.md",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "source_sha256": "61d81bf2564396d30578f7d4124636c2664b361ff21a5c07c6c002bd333ab13f",
+      "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:296bc6c3775550edb0cc02014a83fcaac87aa1188ee72a6974f6b3752205655b",
+      "source": "AGENT.md",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "source_sha256": "4f157f8404bd9436d17f1d48946d012bb323e6a2b1c5f63ab4b9c53e1044a7fd",
+      "role": "instructions"
+    },
+    {
+      "document_id": "urn:iisacc:document:9002080277dbb3b10776a92bb59b0893ae1f15faca8fe4f7ea9e5479d27d33d3",
+      "source": "docs/README.md",
+      "agent_json": "docs/README.agent.json",
+      "source_sha256": "e15f37bbd86bfc500774b14a8210622ac244b1c37c39cd4826870110b0fb8aad",
+      "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:cbeb72e6584859af1f7369dec1846a4bc77b51dc89bee8a050cc7a3dc8af0697",
+      "source": "docs/Contract.md",
+      "agent_json": "docs/Contract.agent.json",
+      "source_sha256": "ec433641e95be2e899475d6a89c21a645aebe0430d61a154c613ae764a852e66",
+      "role": "guide"
+    }
+  ],
+  "layout": {
+    "human_entry": "README.md",
+    "agent_entry": "AGENT.md",
+    "human_format": "markdown",
+    "agent_format": "structured_json",
+    "source_authority": "markdown"
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

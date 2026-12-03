@@ -1,0 +1,197 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:046a2da08c2914f30cefc525cc104219d3360f89aa21bd6ba984b620323f9a14",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2Fii3DScene",
+    "name": "ii3DScene",
+    "root": "SDK/ii3DScene",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "README.md",
+    "sha256": "95ca31de5e037ad9644e94d981edc25f86c38c8179cef15726913b33aba0321e",
+    "bytes": 1971,
+    "line_count": 25,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "ii3DScene",
+    "role": "readme",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# ii3DScene\n",
+      "level": 1,
+      "title": "ii3DScene",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "A C++23 value-based editing scene for stable object IDs, parent-child relations, affine transforms, grouping, grounding and surface-paint targets. Geometry stays in caller-owned assets; grouping never merges meshes. The application owns the scene, schedules edits, and forwards returned revision and changed IDs to its observers.\n",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "`ii::scene::apply` validates an input scene and returns a new scene or a detailed error without modifying the input. `world_transform` resolves a node's world matrix. See [the contract](docs/contract.md) for bounds, coordinate and lifetime rules and [the mesh-processing decision](docs/mesh-processing-decision.md) for the separate topology boundary.\n",
+      "id": "b000005"
+    },
+    {
+      "kind": "blank",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "\n",
+      "id": "b000006"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 7,
+      "end_line": 7,
+      "raw": "Use iiSDKBuilder and the installed iiSDKCore Contracts component:\n",
+      "id": "b000007"
+    },
+    {
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n",
+      "id": "b000008"
+    },
+    {
+      "kind": "fenced_code",
+      "start_line": 9,
+      "end_line": 13,
+      "raw": "```sh\nIISDKCORE_ROOT=\"$HOME/.local/SDK/iiSDKCore\" \\\n  \"$HOME/.local/SDK/iiSDKBuilder/bin/iisdk-builder\" build \\\n  --mode library --project . --platform host\n```\n",
+      "language": "sh",
+      "code": "IISDKCORE_ROOT=\"$HOME/.local/SDK/iiSDKCore\" \\\n  \"$HOME/.local/SDK/iiSDKBuilder/bin/iisdk-builder\" build \\\n  --mode library --project . --platform host\n",
+      "closed": true,
+      "id": "b000009"
+    },
+    {
+      "kind": "blank",
+      "start_line": 14,
+      "end_line": 14,
+      "raw": "\n",
+      "id": "b000010"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 15,
+      "end_line": 15,
+      "raw": "`./install.sh` builds with iiSDKBuilder and installs to `~/.local/SDK/ii3DScene`. Override `IISDKBUILDER`, `IISDKCORE_ROOT` or `IISDK_INSTALL_PREFIX` explicitly when needed. For CMake consumers, use `find_package(ii3DScene CONFIG REQUIRED)` and link `ii3DScene::ii3DScene` or call `ii3dscene_use(target)`. Include `<ii3DScene>`. `BUILD_SHARED_LIBS`, `II3DSCENE_BUILD_EXAMPLES`, `II3DSCENE_BUILD_PYTHON` and `BUILD_TESTING` are configurable. Python uses the same native implementation through `src/python/ii3dscene.py` and an explicit shared-library path.\n",
+      "id": "b000011"
+    },
+    {
+      "kind": "blank",
+      "start_line": 16,
+      "end_line": 16,
+      "raw": "\n",
+      "id": "b000012"
+    },
+    {
+      "kind": "fenced_code",
+      "start_line": 17,
+      "end_line": 23,
+      "raw": "```python\nfrom ii3dscene import Scene\nwith Scene(library_path) as scene:\n    changes = scene.execute(\"insert\", id=1, geometry=\"asset-1\", bounds=((-1,-1,-1),(1,1,1)))\n    world_matrix = scene.execute(\"world_transform\", id=1)\n    snapshot = scene.execute(\"snapshot\")\n```\n",
+      "language": "python",
+      "code": "from ii3dscene import Scene\nwith Scene(library_path) as scene:\n    changes = scene.execute(\"insert\", id=1, geometry=\"asset-1\", bounds=((-1,-1,-1),(1,1,1)))\n    world_matrix = scene.execute(\"world_transform\", id=1)\n    snapshot = scene.execute(\"snapshot\")\n",
+      "closed": true,
+      "id": "b000013"
+    },
+    {
+      "kind": "blank",
+      "start_line": 24,
+      "end_line": 24,
+      "raw": "\n",
+      "id": "b000014"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 25,
+      "end_line": 25,
+      "raw": "Automated tests use `ctest --test-dir build --output-on-failure`. The library has no file, rendering or mesh-algorithm dependencies. Platform execution beyond the tested host requires its own toolchain and verification.\n",
+      "id": "b000015"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "ii3DScene",
+      "anchor": "ii3dscene",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000003",
+        "line": 3,
+        "text": "A C++23 value-based editing scene for stable object IDs, parent-child relations, affine transforms, grouping, grounding and surface-paint targets. Geometry stays in caller-owned assets; grouping never merges meshes. The application owns the scene, schedules edits, and forwards returned revision and changed IDs to its observers.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000011",
+        "line": 15,
+        "text": "`./install.sh` builds with iiSDKBuilder and installs to `~/.local/SDK/ii3DScene`. Override `IISDKBUILDER`, `IISDKCORE_ROOT` or `IISDK_INSTALL_PREFIX` explicitly when needed. For CMake consumers, use `find_package(ii3DScene CONFIG REQUIRED)` and link `ii3DScene::ii3DScene` or call `ii3dscene_use(target)`. Include `<ii3DScene>`. `BUILD_SHARED_LIBS`, `II3DSCENE_BUILD_EXAMPLES`, `II3DSCENE_BUILD_PYTHON` and `BUILD_TESTING` are configurable. Python uses the same native implementation through `src/python/ii3dscene.py` and an explicit shared-library path.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [
+      {
+        "block_id": "b000009",
+        "language": "sh",
+        "code": "IISDKCORE_ROOT=\"$HOME/.local/SDK/iiSDKCore\" \\\n  \"$HOME/.local/SDK/iiSDKBuilder/bin/iisdk-builder\" build \\\n  --mode library --project . --platform host\n"
+      }
+    ],
+    "links": [
+      {
+        "block_id": "b000005",
+        "label": "the contract",
+        "target": "docs/contract.md",
+        "kind": "relative",
+        "line": 5
+      },
+      {
+        "block_id": "b000005",
+        "label": "the mesh-processing decision",
+        "target": "docs/mesh-processing-decision.md",
+        "kind": "relative",
+        "line": 5
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

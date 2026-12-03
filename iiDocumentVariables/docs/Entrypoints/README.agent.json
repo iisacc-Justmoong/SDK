@@ -1,0 +1,93 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:e2f3877423ff2d2b91197bf2d6217f336ef46f8203564a43c2bbff64e6a9e521",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiDocumentVariables",
+    "name": "iiDocumentVariables",
+    "root": "SDK/iiDocumentVariables",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "README.md",
+    "sha256": "61d81bf2564396d30578f7d4124636c2664b361ff21a5c07c6c002bd333ab13f",
+    "bytes": 740,
+    "line_count": 14,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "iiDocumentVariables",
+    "role": "overview",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiDocumentVariables\n",
+      "level": 1,
+      "title": "iiDocumentVariables",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 7,
+      "raw": "Validate one typed dataset and propose assignments for one document snapshot.\nThe host owns document mutation, revision checks, and undo. Text, visibility,\nand image-reference variables are supported. The C++23 entry point is\n`<iiDocumentVariables>` and the target is `iiDocumentVariables::iiDocumentVariables`.\nSee [the contract](docs/Contract.md).\n",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 9,
+      "end_line": 14,
+      "raw": "The optional Python module is built with pybind11 3 and installed under\n`lib/iiDocumentVariables/python`. `install.sh` uses iiSDKBuilder and accepts\nexplicit `IISDK_BUILDER`, `IISDK_CORE_PREFIX`, `PYBIND11_PREFIX`, and\n`IISDK_PREFIX` paths.\nThe installed package includes its Apache-2.0 license and the pybind11\nBSD-3-Clause notice when Python bindings are enabled.\n",
+      "id": "b000005"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiDocumentVariables",
+      "anchor": "iidocumentvariables",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "the contract",
+        "target": "docs/Contract.md",
+        "kind": "relative",
+        "line": 7
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

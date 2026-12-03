@@ -1,0 +1,149 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:b15e53c6c6a87930fcf633706fb6b788e6fd197460106b444e64697aa987407c",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiAutomation",
+    "name": "iiAutomation",
+    "root": "SDK/iiAutomation",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "docs/Contract.md",
+    "sha256": "c85e00085b92c60e747ffbdaabb0ef3a6139d4678dd4b04361939e932e8612cb",
+    "bytes": 2023,
+    "line_count": 25,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "명령 시퀀스와 실행 결과 계약",
+    "role": "guide",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# 명령 시퀀스와 실행 결과 계약\n",
+      "level": 1,
+      "title": "명령 시퀀스와 실행 결과 계약",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 7,
+      "raw": "호스트가 제공한 명령 등록 정보와 명령 시퀀스 하나를 검증한다. 각 명령에는\n안정적인 ID와 버전, 이름·형식·필수 여부가 있는 인수 명세가 있다. 지원 값은\n불리언, 64비트 정수, 유한 실수와 UTF-8 문자열이다. 등록 정보나 인수 이름의\n중복, 알 수 없는 명령과 인수, 빠진 필수값, 형식 오류, 명령 버전 불일치는 전체\n계획을 거부한다. 빈 시퀀스는 유효한 실행 계획이 아니다.\n",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 9,
+      "end_line": 13,
+      "raw": "성공한 계획은 등록 명세와 인수를 값으로 보존한다. 호스트는 전달 직전 실제 명령\n등록 버전이 계획과 같은지 확인하고, 반환된 단일 dispatch 요청을 한 번 실행한 뒤\n해당 항목 번호의 결과 사건을 돌려준다. 이 모듈은 다른 실행 객체를 참조하거나\n호출하지 않는다. 결과가 오기 전 다음 항목을 전달하지 않으며 이전 항목의 중복\n응답을 거부한다. 실패 정책은 즉시 중단 또는 다음 항목 계속 중 하나이다.\n",
+      "id": "b000005"
+    },
+    {
+      "kind": "blank",
+      "start_line": 14,
+      "end_line": 14,
+      "raw": "\n",
+      "id": "b000006"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 15,
+      "end_line": 19,
+      "raw": "취소는 대기 중일 때 남은 항목을 취소한다. 실행 중에는 취소 요청을 호스트에\n전달하고 실제 완료·실패·취소 응답을 기다린다. 마지막 명령이 취소보다 먼저\n완료되면 실제 완료 결과를 보존한다. 각 항목은 대기, 실행 중, 성공, 실패, 취소,\n건너뜀 중 하나이며 실행 결과에 포함된다. 호스트가 상태와 사건 전달 순서를\n직렬화하고 계획 스냅샷을 변경하지 않아야 한다.\n",
+      "id": "b000007"
+    },
+    {
+      "kind": "blank",
+      "start_line": 20,
+      "end_line": 20,
+      "raw": "\n",
+      "id": "b000008"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 21,
+      "end_line": 25,
+      "raw": "명령 구현, 에이전트 인터페이스, 스크립트 런타임과 영속 작업 저장소는 포함하지\n않는다. 나중에 스크립트 백엔드를 결합하려면 별도로 실행 권한과 입출력 계약을\n정해야 한다. 데이터 집합을 반복 적용하거나 여러 파일로 출력하는 구체적인 배치\n정책은 후속 조합 범위이다.\nPython API도 같은 검증기와 상태 전이 함수를 사용한다.\n",
+      "id": "b000009"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "명령 시퀀스와 실행 결과 계약",
+      "anchor": "명령-시퀀스와-실행-결과-계약",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000003",
+        "line": 3,
+        "text": "호스트가 제공한 명령 등록 정보와 명령 시퀀스 하나를 검증한다. 각 명령에는",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000005",
+        "line": 9,
+        "text": "성공한 계획은 등록 명세와 인수를 값으로 보존한다. 호스트는 전달 직전 실제 명령",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000005",
+        "line": 12,
+        "text": "호출하지 않는다. 결과가 오기 전 다음 항목을 전달하지 않으며 이전 항목의 중복",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000007",
+        "line": 17,
+        "text": "완료되면 실제 완료 결과를 보존한다. 각 항목은 대기, 실행 중, 성공, 실패, 취소,",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000009",
+        "line": 23,
+        "text": "정해야 한다. 데이터 집합을 반복 적용하거나 여러 파일로 출력하는 구체적인 배치",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

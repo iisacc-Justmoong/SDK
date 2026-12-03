@@ -1,0 +1,24 @@
+{
+  "format": "iiDocumentSession.document-index.v1",
+  "project": "SDK/iiDocumentSession",
+  "documents": [
+    {
+      "source": "README.md",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "role": "overview",
+      "sha256": "fcfffa49611da0e204d4f5cfa284465295f9f9d79da38bfd47618f0237807aff"
+    },
+    {
+      "source": "AGENT.md",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "role": "instructions",
+      "sha256": "886d5e62eea7a407d9aa5a628be15e99c73b7973ee1417ec06e9f59a011b8767"
+    },
+    {
+      "source": "docs/Contract.md",
+      "agent_json": "docs/Contract.agent.json",
+      "role": "contract",
+      "sha256": "f6f7633c27126bd1427ba730ed8b0b77b815565cd2e7d85608a1532b7900deb1"
+    }
+  ]
+}

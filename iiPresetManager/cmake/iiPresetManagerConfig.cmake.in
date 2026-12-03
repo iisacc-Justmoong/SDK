@@ -1,0 +1,5 @@
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+find_dependency(iiSDKCore CONFIG COMPONENTS Contracts)
+include("${CMAKE_CURRENT_LIST_DIR}/iiPresetManagerTargets.cmake")
+check_required_components(iiPresetManager)

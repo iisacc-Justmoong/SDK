@@ -1,0 +1,232 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:24094feb1acd7cd09a926dfdaeea4113b3698d17c71f6a32880d79484e35902f",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiAudioProcessing",
+    "name": "iiAudioProcessing",
+    "root": "SDK/iiAudioProcessing",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "README.md",
+    "sha256": "0a79a92c78ff96ce272cafc31576627d4fc341b24e38018b53cc661b5ed002b5",
+    "bytes": 1803,
+    "line_count": 25,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "iiAudioProcessing",
+    "role": "overview",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiAudioProcessing\n",
+      "level": 1,
+      "title": "iiAudioProcessing",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "A C++23 SDK for in-memory PCM mixdown, linear fades, linear crossfades, and peak normalization. It does not read or write files, access audio devices, decode codecs, resample, or modify project documents. [The specification](docs/Specification.md) defines the exact sample, fade, error, and ownership contracts.\n",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "heading",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "## C++\n",
+      "level": 2,
+      "title": "C++",
+      "id": "b000005"
+    },
+    {
+      "kind": "blank",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "\n",
+      "id": "b000006"
+    },
+    {
+      "kind": "fenced_code",
+      "start_line": 7,
+      "end_line": 13,
+      "raw": "```cpp\n#include <iiAudioProcessing>\n\niiAudioProcessing::MixRequest request{3, 1, {{{1.0, 1.0, 1.0}, 0, 0.5, 3, 0}}};\nauto mixed = iiAudioProcessing::mix(request);\nauto normalized = iiAudioProcessing::normalize_peak(mixed.samples, 0.8);\n```\n",
+      "language": "cpp",
+      "code": "#include <iiAudioProcessing>\n\niiAudioProcessing::MixRequest request{3, 1, {{{1.0, 1.0, 1.0}, 0, 0.5, 3, 0}}};\nauto mixed = iiAudioProcessing::mix(request);\nauto normalized = iiAudioProcessing::normalize_peak(mixed.samples, 0.8);\n",
+      "closed": true,
+      "id": "b000007"
+    },
+    {
+      "kind": "blank",
+      "start_line": 14,
+      "end_line": 14,
+      "raw": "\n",
+      "id": "b000008"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 15,
+      "end_line": 15,
+      "raw": "`find_package(iiAudioProcessing CONFIG REQUIRED)` provides `iiAudioProcessing::iiAudioProcessing` and the `iiAudioProcessing_use(target)` helper. All clips use the request's channel count. The application supplies compatible sample rates and handles any conversion before mixing.\n",
+      "id": "b000009"
+    },
+    {
+      "kind": "blank",
+      "start_line": 16,
+      "end_line": 16,
+      "raw": "\n",
+      "id": "b000010"
+    },
+    {
+      "kind": "heading",
+      "start_line": 17,
+      "end_line": 17,
+      "raw": "## Python\n",
+      "level": 2,
+      "title": "Python",
+      "id": "b000011"
+    },
+    {
+      "kind": "blank",
+      "start_line": 18,
+      "end_line": 18,
+      "raw": "\n",
+      "id": "b000012"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 19,
+      "end_line": 19,
+      "raw": "Add the installed `lib/iiAudioProcessing/python` directory to `PYTHONPATH`. The native module exposes `Clip`, `MixRequest`, `mix`, and `normalize_peak`, with the same validation and owned-result semantics as C++.\n",
+      "id": "b000013"
+    },
+    {
+      "kind": "blank",
+      "start_line": 20,
+      "end_line": 20,
+      "raw": "\n",
+      "id": "b000014"
+    },
+    {
+      "kind": "heading",
+      "start_line": 21,
+      "end_line": 21,
+      "raw": "## Build\n",
+      "level": 2,
+      "title": "Build",
+      "id": "b000015"
+    },
+    {
+      "kind": "blank",
+      "start_line": 22,
+      "end_line": 22,
+      "raw": "\n",
+      "id": "b000016"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 23,
+      "end_line": 23,
+      "raw": "Use iiSDKBuilder in library mode with `--project-build-directory --platform host`; build outputs stay in `build/`. The project uses iiSDKCore Contracts. `IIAUDIOPROCESSING_BUILD_PYTHON` controls the Python extension and defaults on for host builds; `IIAUDIOPROCESSING_BUILD_EXAMPLE` enables the example; `BUILD_TESTING` and `BUILD_SHARED_LIBS` are standard CMake options. Run `ctest --test-dir build --output-on-failure` after the build. `install.sh` invokes iiSDKBuilder and installs to `~/.local/SDK/iiAudioProcessing` unless `IISDK_INSTALL_PREFIX` is set.\n",
+      "id": "b000017"
+    },
+    {
+      "kind": "blank",
+      "start_line": 24,
+      "end_line": 24,
+      "raw": "\n",
+      "id": "b000018"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 25,
+      "end_line": 25,
+      "raw": "Run `python3 -B tools/sync_docs.py` after editing Markdown, and `python3 -B tools/sync_docs.py --check` to verify all indexed JSON projections.\n",
+      "id": "b000019"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiAudioProcessing",
+      "anchor": "iiaudioprocessing",
+      "start_line": 1
+    },
+    {
+      "block_id": "b000005",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "C++",
+      "anchor": "c",
+      "start_line": 5
+    },
+    {
+      "block_id": "b000011",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "Python",
+      "anchor": "python",
+      "start_line": 17
+    },
+    {
+      "block_id": "b000015",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "Build",
+      "anchor": "build",
+      "start_line": 21
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000009",
+        "line": 15,
+        "text": "`find_package(iiAudioProcessing CONFIG REQUIRED)` provides `iiAudioProcessing::iiAudioProcessing` and the `iiAudioProcessing_use(target)` helper. All clips use the request's channel count. The application supplies compatible sample rates and handles any conversion before mixing.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "The specification",
+        "target": "docs/Specification.md",
+        "kind": "relative",
+        "line": 3
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

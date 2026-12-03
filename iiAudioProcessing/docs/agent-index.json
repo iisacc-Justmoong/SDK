@@ -1,0 +1,48 @@
+{
+  "format": "iisacc.agent-document-index",
+  "schema_version": 1,
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiAudioProcessing",
+    "name": "iiAudioProcessing",
+    "root": "SDK/iiAudioProcessing",
+    "kind": "sdk"
+  },
+  "documentation_root": "docs",
+  "agent_schema": "docs/agent-document.schema.json",
+  "documents": [
+    {
+      "document_id": "urn:iisacc:document:f009686db2ca6aed0d56fe66fe5176aecd023626b31f4b5925255519f70a8181",
+      "source": "AGENT.md",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "source_sha256": "5c4abe29bd2ed5308952ea38656fda3236099bca21ef92c5240d75718f0d4cc2",
+      "role": "instructions"
+    },
+    {
+      "document_id": "urn:iisacc:document:24094feb1acd7cd09a926dfdaeea4113b3698d17c71f6a32880d79484e35902f",
+      "source": "README.md",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "source_sha256": "0a79a92c78ff96ce272cafc31576627d4fc341b24e38018b53cc661b5ed002b5",
+      "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:7589e7fac7c13750eab928236a4e45bfaaf9b0a9ee54d323c544a3fcdcfa721b",
+      "source": "docs/Specification.md",
+      "agent_json": "docs/Specification.agent.json",
+      "source_sha256": "14c7adcc3a5b2a5b33b9767bd3dc94564ece78a70162af55738a46cfedbe1873",
+      "role": "specification"
+    }
+  ],
+  "layout": {
+    "human_entry": "README.md",
+    "agent_entry": "AGENT.md",
+    "human_format": "markdown",
+    "agent_format": "structured_json",
+    "source_authority": "markdown"
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format": "iiCommandRegistry.document-projection.v1",
+  "role": "instructions",
+  "source": {
+    "path": "AGENT.md",
+    "sha256": "a54b9ac267f33f25623d85d650c3ff28cfc5ced2463d2182ab3e3325ef53021a",
+    "bytes": 351,
+    "line_count": 3,
+    "language": "ko",
+    "encoding": "utf-8"
+  },
+  "headings": [
+    {
+      "line": 1,
+      "level": 1,
+      "title": "iiCommandRegistry 작업 지침"
+    }
+  ],
+  "lines": [
+    {
+      "line": 1,
+      "kind": "heading",
+      "raw": "# iiCommandRegistry 작업 지침\n"
+    },
+    {
+      "line": 2,
+      "kind": "blank",
+      "raw": "\n"
+    },
+    {
+      "line": 3,
+      "kind": "text",
+      "raw": "[계약](docs/Contract.md)과 [에이전트 색인](docs/agent-index.json)을 함께 유지한다. 문서의 JSON 투영은 `python3 -B src/sync_docs.py`로 갱신하고 `--check`로 검사한다. iiSDKBuilder와 프로젝트의 `build/`를 사용한다. 외부 효과와 동시 접근은 호스트가 제어한다.\n"
+    }
+  ]
+}

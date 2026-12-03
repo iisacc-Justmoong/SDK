@@ -1,0 +1,55 @@
+{
+  "format": "iisacc.agent-document-index",
+  "schema_version": 1,
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiAutomation",
+    "name": "iiAutomation",
+    "root": "SDK/iiAutomation",
+    "kind": "sdk"
+  },
+  "documentation_root": "docs",
+  "agent_schema": "docs/agent-document.schema.json",
+  "documents": [
+    {
+      "document_id": "urn:iisacc:document:9826cf2d2d72b35addb758c977b0438fdd472961592e4072e064ef636ccd4771",
+      "source": "README.md",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "source_sha256": "fbca62c90dfba08d2bd45edf7bc01a468dadf5aeac5a50de01955a816adb3181",
+      "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:405c6abe717b025afc4850c5bd560084dd87e932bd26d5c45acf7b755a974e16",
+      "source": "AGENT.md",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "source_sha256": "1bd287d3fe599e36f3851d400979bb3fdbd36a65e8a66a81d1f176154f3c1a1a",
+      "role": "instructions"
+    },
+    {
+      "document_id": "urn:iisacc:document:ec1e9369316956624eab8020907244016b000b8d4b1ff5dfd69ad5677e5d0eec",
+      "source": "docs/README.md",
+      "agent_json": "docs/README.agent.json",
+      "source_sha256": "18189a1443c53facac09483eaac6e66e1c91fe4c5812887ca8692c457ee3ddeb",
+      "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:b15e53c6c6a87930fcf633706fb6b788e6fd197460106b444e64697aa987407c",
+      "source": "docs/Contract.md",
+      "agent_json": "docs/Contract.agent.json",
+      "source_sha256": "c85e00085b92c60e747ffbdaabb0ef3a6139d4678dd4b04361939e932e8612cb",
+      "role": "guide"
+    }
+  ],
+  "layout": {
+    "human_entry": "README.md",
+    "agent_entry": "AGENT.md",
+    "human_format": "markdown",
+    "agent_format": "structured_json",
+    "source_authority": "markdown"
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

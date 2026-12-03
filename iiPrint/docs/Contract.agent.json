@@ -1,0 +1,114 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:2a237b33fac0ba53691fda1006cd2edecbcb5988536f1c4ae6ced9f7608cb561",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiPrint",
+    "name": "iiPrint",
+    "root": "SDK/iiPrint",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "docs/Contract.md",
+    "sha256": "f6beb0c00511bd3796bf7e9ac65eb4ab86fccac5404870716c33631bfa4037aa",
+    "bytes": 1856,
+    "line_count": 22,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "2D 인쇄 작업 계약",
+    "role": "guide",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# 2D 인쇄 작업 계약\n",
+      "level": 1,
+      "title": "2D 인쇄 작업 계약",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 8,
+      "raw": "인쇄 용지 크기, 방향, 밀리미터 단위 여백, 행·열 배치, 셀 간격, 배율과\n페이지 크기로 물리적 용지의 배치 계획을 만든다. 방향은 용지의 짧은 변과 긴\n변을 기준으로 결정한다. 각 페이지는 셀 중앙에 배치되며 맞춤, 실제 크기 또는\n명시적인 백분율 배율을 사용한다. 실제 크기와 사용자 배율이 셀을 넘으면\n클리핑 여부를 명시한다. 사본 수와 정렬 여부는 결과 용지의 순서에 반영한다.\n각 배치에는 어댑터가 적용할 셀 클리핑 사각형도 함께 제공한다.\n",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 9,
+      "end_line": 9,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 10,
+      "end_line": 14,
+      "raw": "크기와 배율은 유한한 양수이고 여백과 간격은 유한한 음이 아닌 값이어야 한다.\n행과 열은 1 이상, 셀은 용지의 인쇄 영역에 들어가야 한다. 페이지는 하나 이상,\n사본은 하나 이상이어야 한다. 셀은 용지당 최대 4096개, 결과 페이지 배치는\n최대 100만 개이다. 제한이나 수치 검사를 통과하지 못하면 부분 계획을 반환하지\n않는다. 장치별 인쇄 불가능 영역은 어댑터가 확인한다.\n",
+      "id": "b000005"
+    },
+    {
+      "kind": "blank",
+      "start_line": 15,
+      "end_line": 15,
+      "raw": "\n",
+      "id": "b000006"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 16,
+      "end_line": 22,
+      "raw": "제출 상태는 준비, 제출 중, 제출됨, 취소 요청, 취소됨, 완료, 실패를 구분한다.\n플랫폼 대화상자와 장치 전송은 외부 어댑터가 수행하고 그 응답을 명시적 사건으로\n전달한다. 제출 완료 신호와 물리적 인쇄 완료 신호를 혼동하지 않는다. 취소를\n요청한 뒤에도 장치가 먼저 완료할 수 있으며 그 경우 완료 결과를 보존한다.\n이 모듈은 플랫폼 자원에 접근하지 않으며 Trap 같은 프리프레스 기능을 요구하지\n않는다. 호출자와 결과는 서로 독립된 값이며 외부에서 실행 순서를 제어한다.\nPython API도 같은 네이티브 배치와 상태 전이 함수를 사용한다.\n",
+      "id": "b000007"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "2D 인쇄 작업 계약",
+      "anchor": "2d-인쇄-작업-계약",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000007",
+        "line": 18,
+        "text": "전달한다. 제출 완료 신호와 물리적 인쇄 완료 신호를 혼동하지 않는다. 취소를",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000007",
+        "line": 19,
+        "text": "요청한 뒤에도 장치가 먼저 완료할 수 있으며 그 경우 완료 결과를 보존한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

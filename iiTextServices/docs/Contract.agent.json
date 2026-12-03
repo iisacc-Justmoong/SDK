@@ -1,0 +1,184 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:fbfedbd9ad1c675e17726ac98b91f808ff536f42e6f0155af0dd326b0169b68c",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiTextServices",
+    "name": "iiTextServices",
+    "root": "SDK/iiTextServices",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "docs/Contract.md",
+    "sha256": "aba32bdb7ff4ce5489ff25a55d08e0eb0c8cb158551703ef2147a63f263deef5",
+    "bytes": 2705,
+    "line_count": 34,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "문서 텍스트 서비스 계약",
+    "role": "guide",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# 문서 텍스트 서비스 계약\n",
+      "level": 1,
+      "title": "문서 텍스트 서비스 계약",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 6,
+      "raw": "이 모듈은 호출자가 제공하는 한 문서의 텍스트 스냅샷을 검색한다. 명령 검색과\n작업 공간 검색을 수행하지 않으며 텍스트 레이어, 실행 취소 이력 또는 파일을\n읽거나 수정하지 않는다. 모든 위치와 범위는 원본 UTF-8 바이트의 반열린 범위이다.\n범위 경계가 문자 중간이거나 입력이 올바른 UTF-8이 아니면 오류를 반환한다.\n",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 7,
+      "end_line": 7,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 8,
+      "end_line": 14,
+      "raw": "검색은 명시적인 BCP 47 언어 태그를 사용하여 ICU collation과 정규화로 비교한다.\n대소문자와 악센트 민감도, 단어 경계 및 결과 수를 독립적으로 선택한다.\n일치 항목은 범위 안에 완전히 포함되어야 하며 겹치지 않고 원본 순서로 반환한다.\n빈 검색어는 오류이다. 결과는 원본 바이트 범위와 정확한 원문을 함께 제공한다.\n언어별 비교는 ICU collation 강도를 따르므로 악센트를 구분하는 비교가 모든\n유니코드 full case folding 확장을 같은 것으로 취급한다는 뜻은 아니다. 예를 들어\n독일어에서 `ß`와 `ss`는 악센트 민감도에 따라 다르게 비교될 수 있다.\n",
+      "id": "b000005"
+    },
+    {
+      "kind": "blank",
+      "start_line": 15,
+      "end_line": 15,
+      "raw": "\n",
+      "id": "b000006"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 16,
+      "end_line": 19,
+      "raw": "치환 계획은 검색과 같은 스냅샷의 원문, 대체 문자열 및 앱이 부여한 리비전을\n반환한다. 앱은 적용 직전에 리비전과 각 원문을 검증하고 전체 편집을 하나의\n실행 취소 트랜잭션으로 적용하거나 전체를 거부해야 한다. 이 모듈은 적용하지\n않으며 사전의 변경과 외부 동기화도 관리하지 않는다.\n",
+      "id": "b000007"
+    },
+    {
+      "kind": "blank",
+      "start_line": 20,
+      "end_line": 20,
+      "raw": "\n",
+      "id": "b000008"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 21,
+      "end_line": 24,
+      "raw": "맞춤법 후보는 호출자가 제공한 단어 사전을 사용한다. 언어별 소문자화, 유니코드\n정규화와 case folding 후 편집 거리로 후보를 정렬한다. 이 기능은 문법 검사나\n자동 교정이 아니며 사전의 완전성을 보장하지 않는다. 잘못된 사전 항목은 전체\n요청의 오류이다. 입력 사전과 텍스트의 소유권은 호출자에게 남는다.\n",
+      "id": "b000009"
+    },
+    {
+      "kind": "blank",
+      "start_line": 25,
+      "end_line": 25,
+      "raw": "\n",
+      "id": "b000010"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 26,
+      "end_line": 29,
+      "raw": "각 함수는 외부 상태나 기본 언어 설정에 접근하지 않는다. 호출자는 사전, 문서\n스냅샷 및 리비전을 명시적으로 제공하며 반환값의 수명을 소유한다. 서로 다른\n호출은 가변 상태를 공유하지 않는다. ICU 데이터와 해당 대상용 라이브러리는\n빌드와 배포 시 명시적으로 제공한다.\n",
+      "id": "b000011"
+    },
+    {
+      "kind": "blank",
+      "start_line": 30,
+      "end_line": 30,
+      "raw": "\n",
+      "id": "b000012"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 31,
+      "end_line": 34,
+      "raw": "Python API는 같은 네이티브 함수를 호출한다. `search`는 일치 목록을,\n`plan_replacements`는 리비전과 편집 목록을, `suggest`는 정확 여부와 후보를\n반환한다. 잘못된 입력은 `ValueError`, ICU 오류는 `RuntimeError`이다. 바이트\n범위와 선택 사항의 의미는 C++ 계약과 같다.\n",
+      "id": "b000013"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "문서 텍스트 서비스 계약",
+      "anchor": "문서-텍스트-서비스-계약",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000003",
+        "line": 5,
+        "text": "읽거나 수정하지 않는다. 모든 위치와 범위는 원본 UTF-8 바이트의 반열린 범위이다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000007",
+        "line": 18,
+        "text": "실행 취소 트랜잭션으로 적용하거나 전체를 거부해야 한다. 이 모듈은 적용하지",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000007",
+        "line": 19,
+        "text": "않으며 사전의 변경과 외부 동기화도 관리하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000009",
+        "line": 23,
+        "text": "자동 교정이 아니며 사전의 완전성을 보장하지 않는다. 잘못된 사전 항목은 전체",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000011",
+        "line": 26,
+        "text": "각 함수는 외부 상태나 기본 언어 설정에 접근하지 않는다. 호출자는 사전, 문서",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000011",
+        "line": 28,
+        "text": "호출은 가변 상태를 공유하지 않는다. ICU 데이터와 해당 대상용 라이브러리는",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:99f7fbd9650935ee3474aa260b58c0d6730fd162690fb0932d7b4af7951ac20c",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2Fii3DRender",
+    "name": "ii3DRender",
+    "root": "SDK/ii3DRender",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "AGENT.md",
+    "sha256": "a8e7c9c11f66f278156a9c49392e149831cbea06432bffdd4e6cf2aa2adb1714",
+    "bytes": 800,
+    "line_count": 6,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "ii3DRender 에이전트 지침",
+    "role": "instructions",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# ii3DRender 에이전트 지침\n",
+      "level": 1,
+      "title": "ii3DRender 에이전트 지침",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "list",
+      "start_line": 3,
+      "end_line": 6,
+      "raw": "- 고정 장면 하나에서 선형 RGBA8 한 장을 생성한다. 스냅샷에 카메라·삼각형·재질·광원·배경이 포함되며 실행 전후 파일·장치나 전역 상태에 접근하지 않는다.\n- 현재 구현은 CPU 참조 렌더러이며 GPU 백엔드가 있다고 주장하지 않는다. GPU 자원·명령은 앱이 iiGPU로 조합한다. 인코딩과 게시, 타임라인과 캐시는 외부 책임이다.\n- [계약](docs/contract.md)과 해당 JSON을 동기화한다. iiSDKBuilder와 iiSDKCore Contracts를 사용하며 기능 SDK 사이에 직접 링크를 추가하지 않는다.\n- 소스 변경 시 `build/`에서 빌드와 자동 테스트를 수행한다. 사용자 요청 없이 앱을 실행하거나 GUI를 조작하지 않는다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "고정 장면 하나에서 선형 RGBA8 한 장을 생성한다. 스냅샷에 카메라·삼각형·재질·광원·배경이 포함되며 실행 전후 파일·장치나 전역 상태에 접근하지 않는다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "현재 구현은 CPU 참조 렌더러이며 GPU 백엔드가 있다고 주장하지 않는다. GPU 자원·명령은 앱이 iiGPU로 조합한다. 인코딩과 게시, 타임라인과 캐시는 외부 책임이다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "[계약](docs/contract.md)과 해당 JSON을 동기화한다. iiSDKBuilder와 iiSDKCore Contracts를 사용하며 기능 SDK 사이에 직접 링크를 추가하지 않는다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "소스 변경 시 `build/`에서 빌드와 자동 테스트를 수행한다. 사용자 요청 없이 앱을 실행하거나 GUI를 조작하지 않는다.",
+          "checked": null
+        }
+      ],
+      "id": "b000003"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "ii3DRender 에이전트 지침",
+      "anchor": "ii3drender-에이전트-지침",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000003",
+        "line": 3,
+        "text": "- 고정 장면 하나에서 선형 RGBA8 한 장을 생성한다. 스냅샷에 카메라·삼각형·재질·광원·배경이 포함되며 실행 전후 파일·장치나 전역 상태에 접근하지 않는다.",
+        "basis": "lexical_match",
+        "context": "list"
+      },
+      {
+        "block_id": "b000003",
+        "line": 4,
+        "text": "- 현재 구현은 CPU 참조 렌더러이며 GPU 백엔드가 있다고 주장하지 않는다. GPU 자원·명령은 앱이 iiGPU로 조합한다. 인코딩과 게시, 타임라인과 캐시는 외부 책임이다.",
+        "basis": "lexical_match",
+        "context": "list"
+      },
+      {
+        "block_id": "b000003",
+        "line": 5,
+        "text": "- [계약](docs/contract.md)과 해당 JSON을 동기화한다. iiSDKBuilder와 iiSDKCore Contracts를 사용하며 기능 SDK 사이에 직접 링크를 추가하지 않는다.",
+        "basis": "lexical_match",
+        "context": "list"
+      },
+      {
+        "block_id": "b000003",
+        "line": 6,
+        "text": "- 소스 변경 시 `build/`에서 빌드와 자동 테스트를 수행한다. 사용자 요청 없이 앱을 실행하거나 GUI를 조작하지 않는다.",
+        "basis": "lexical_match",
+        "context": "list"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "계약",
+        "target": "docs/contract.md",
+        "kind": "relative",
+        "line": 5
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

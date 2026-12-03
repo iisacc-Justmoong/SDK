@@ -1,0 +1,24 @@
+{
+  "format": "iiCommandRegistry.document-index.v1",
+  "project": "SDK/iiCommandRegistry",
+  "documents": [
+    {
+      "source": "README.md",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "role": "overview",
+      "sha256": "f4b4d8779dc7aa343d7622a4b161c5cb83318ac7bc24215d2bd03f3aeabbec2a"
+    },
+    {
+      "source": "AGENT.md",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "role": "instructions",
+      "sha256": "a54b9ac267f33f25623d85d650c3ff28cfc5ced2463d2182ab3e3325ef53021a"
+    },
+    {
+      "source": "docs/Contract.md",
+      "agent_json": "docs/Contract.agent.json",
+      "role": "contract",
+      "sha256": "adc4293e85b7203c533af838b94fe5790e8ad57118b1c62ffc09444b95daae1e"
+    }
+  ]
+}

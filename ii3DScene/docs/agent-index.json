@@ -1,0 +1,55 @@
+{
+  "format": "iisacc.agent-document-index",
+  "schema_version": 1,
+  "project": {
+    "id": "urn:iisacc:project:SDK%2Fii3DScene",
+    "name": "ii3DScene",
+    "root": "SDK/ii3DScene",
+    "kind": "sdk"
+  },
+  "documentation_root": "docs",
+  "agent_schema": "docs/agent-document.schema.json",
+  "documents": [
+    {
+      "document_id": "urn:iisacc:document:d406b662bfede69da4b979683325951a1baadef61531a6c20c3e5b6e02091e95",
+      "source": "AGENT.md",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "source_sha256": "f1efa6b835ca716d16a3d1df09b2b37ce5dc792a912b45136028db0f769f2c64",
+      "role": "instructions"
+    },
+    {
+      "document_id": "urn:iisacc:document:046a2da08c2914f30cefc525cc104219d3360f89aa21bd6ba984b620323f9a14",
+      "source": "README.md",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "source_sha256": "95ca31de5e037ad9644e94d981edc25f86c38c8179cef15726913b33aba0321e",
+      "role": "readme"
+    },
+    {
+      "document_id": "urn:iisacc:document:34bda242e1284d8389c11f8f709cf134b336a18c74a030b135259d784170960f",
+      "source": "docs/contract.md",
+      "agent_json": "docs/contract.agent.json",
+      "source_sha256": "d8209020efba0faafb0e02a9b2483c374c70ef9c9a1457f1efe69596ac56d8d5",
+      "role": "contract"
+    },
+    {
+      "document_id": "urn:iisacc:document:61d5bbbe1f9a6c52c20f1dd865a3b1103a6cbd84a2b583cb6681489642558b83",
+      "source": "docs/mesh-processing-decision.md",
+      "agent_json": "docs/mesh-processing-decision.agent.json",
+      "source_sha256": "f097a8b6d114370805dbf7cd3c5ff6f0ced52253a2d015681a2defe2fdaa821b",
+      "role": "decision"
+    }
+  ],
+  "layout": {
+    "human_entry": "README.md",
+    "agent_entry": "AGENT.md",
+    "human_format": "markdown",
+    "agent_format": "structured_json",
+    "source_authority": "markdown"
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

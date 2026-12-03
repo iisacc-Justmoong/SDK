@@ -1,0 +1,161 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:43f7dd3411ebcb672771a2b8484f1730574bf81415a5ccae4ac5a7de14b6719d",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2Fii3DRender",
+    "name": "ii3DRender",
+    "root": "SDK/ii3DRender",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "README.md",
+    "sha256": "9dd70a706f42519000deabe2d68ce3f77c973bd84602651aae82bca7b2e6a785",
+    "bytes": 1660,
+    "line_count": 21,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "ii3DRender",
+    "role": "readme",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# ii3DRender\n",
+      "level": 1,
+      "title": "ii3DRender",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "Render an immutable static scene snapshot to one tightly packed linear RGBA8 image. The C++23 reference implementation supports a perspective camera, triangle geometry, flat material colors, ambient and directional lighting, one or four samples per pixel, and explicit work limits. It does not open windows, encode images, access files or own GPU resources. An application can coordinate GPU implementations through iiGPU and encode or publish pixels through existing SDK modules.\n",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "fenced_code",
+      "start_line": 5,
+      "end_line": 9,
+      "raw": "```cpp\n#include <ii3DRender>\nii::render3d::Snapshot snapshot;\nauto image = ii::render3d::render(snapshot, {64, 64, 1, 4096});\n```\n",
+      "language": "cpp",
+      "code": "#include <ii3DRender>\nii::render3d::Snapshot snapshot;\nauto image = ii::render3d::render(snapshot, {64, 64, 1, 4096});\n",
+      "closed": true,
+      "id": "b000005"
+    },
+    {
+      "kind": "blank",
+      "start_line": 10,
+      "end_line": 10,
+      "raw": "\n",
+      "id": "b000006"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 11,
+      "end_line": 11,
+      "raw": "The exact camera, pixel and lighting semantics and the current feature limits are in [the contract](docs/contract.md). Animation ranges and caches belong to an external timeline renderer. The caller supplies world-space geometry and manages scene and resource lifetimes.\n",
+      "id": "b000007"
+    },
+    {
+      "kind": "blank",
+      "start_line": 12,
+      "end_line": 12,
+      "raw": "\n",
+      "id": "b000008"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 13,
+      "end_line": 13,
+      "raw": "Build with iiSDKBuilder and iiSDKCore Contracts:\n",
+      "id": "b000009"
+    },
+    {
+      "kind": "blank",
+      "start_line": 14,
+      "end_line": 14,
+      "raw": "\n",
+      "id": "b000010"
+    },
+    {
+      "kind": "fenced_code",
+      "start_line": 15,
+      "end_line": 19,
+      "raw": "```sh\nIISDKCORE_ROOT=\"$HOME/.local/SDK/iiSDKCore\" \\\n  \"$HOME/.local/SDK/iiSDKBuilder/bin/iisdk-builder\" build \\\n  --mode library --project . --platform host\n```\n",
+      "language": "sh",
+      "code": "IISDKCORE_ROOT=\"$HOME/.local/SDK/iiSDKCore\" \\\n  \"$HOME/.local/SDK/iiSDKBuilder/bin/iisdk-builder\" build \\\n  --mode library --project . --platform host\n",
+      "closed": true,
+      "id": "b000011"
+    },
+    {
+      "kind": "blank",
+      "start_line": 20,
+      "end_line": 20,
+      "raw": "\n",
+      "id": "b000012"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 21,
+      "end_line": 21,
+      "raw": "`./install.sh` installs to `~/.local/SDK/ii3DRender`; `IISDKBUILDER`, `IISDKCORE_ROOT` and `IISDK_INSTALL_PREFIX` can be overridden. CMake consumers find `ii3DRender` and link `ii3DRender::ii3DRender` or call `ii3drender_use(target)`. Configurable options include `BUILD_SHARED_LIBS`, `II3DRENDER_BUILD_EXAMPLES`, `II3DRENDER_BUILD_PYTHON` and `BUILD_TESTING`. Python's `ii3drender.render(library_path, snapshot, width=..., height=...)` calls the same native renderer and returns owned bytes. Test with `ctest --test-dir build --output-on-failure`.\n",
+      "id": "b000013"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "ii3DRender",
+      "anchor": "ii3drender",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [],
+    "commands": [
+      {
+        "block_id": "b000011",
+        "language": "sh",
+        "code": "IISDKCORE_ROOT=\"$HOME/.local/SDK/iiSDKCore\" \\\n  \"$HOME/.local/SDK/iiSDKBuilder/bin/iisdk-builder\" build \\\n  --mode library --project . --platform host\n"
+      }
+    ],
+    "links": [
+      {
+        "block_id": "b000007",
+        "label": "the contract",
+        "target": "docs/contract.md",
+        "kind": "relative",
+        "line": 11
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

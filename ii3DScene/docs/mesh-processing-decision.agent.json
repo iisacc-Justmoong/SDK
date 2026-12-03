@@ -1,0 +1,121 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:61d5bbbe1f9a6c52c20f1dd865a3b1103a6cbd84a2b583cb6681489642558b83",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2Fii3DScene",
+    "name": "ii3DScene",
+    "root": "SDK/ii3DScene",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "docs/mesh-processing-decision.md",
+    "sha256": "f097a8b6d114370805dbf7cd3c5ff6f0ced52253a2d015681a2defe2fdaa821b",
+    "bytes": 1534,
+    "line_count": 7,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "편집용 표면 메시 모듈의 분리 판단",
+    "role": "decision",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# 편집용 표면 메시 모듈의 분리 판단\n",
+      "level": 1,
+      "title": "편집용 표면 메시 모듈의 분리 판단",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "2026-12-03 기준 독립 `iiMeshProcessing` 패키지는 만들지 않는다. 사용자는 기존 구성요소로 충족할 수 없는 편집용 표면 토폴로지 계약이 확인될 때만 분리하도록 조건을 지정했다. 현재 요청은 UV 생성, 단순화, 단면과 돌출 분리의 책임 후보를 제시하지만 면·모서리의 안정 ID와 수명, 비다양체 허용 여부, 이음새, 속성 보간, 선택 영역, 오류 및 되돌리기 계약을 정하지 않는다. 위 사항을 추측해 공개 API나 알고리즘을 고정하지 않는다.\n",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "기존 `iiVisualCodec::CAD`는 B-rep 돌출, 불리언과 테셀레이션을 제공한다. `iiVisualCodec::geometry::Mesh`는 위치·인덱스·법선·UV 및 CAD 원본 면 ID를 가진 교환용 스냅샷이다. `iiVolumetricSolidMesh`는 사면체 체적과 그 경계 표면을 제공한다. 세 가지 모두 편집용 표면 인접 관계와 속성 수명 계약을 제공한다고 주장하지 않는다. 장면에서의 그룹화는 기하 병합이 아니고 장면 모듈은 이 알고리즘을 소유하지 않는다.\n",
+      "id": "b000005"
+    },
+    {
+      "kind": "blank",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "\n",
+      "id": "b000006"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 7,
+      "end_line": 7,
+      "raw": "실제 소비 애플리케이션의 편집 사례에서 기존 구성요소로 처리할 수 없는 표면 계약이 검증되면 해당 입력·출력, 속성 보존·보간, 소유권과 실패 조건을 먼저 명세하고 테스트한 뒤 독립 패키지를 결정한다. CAD 및 체적 기능은 앱이 명시적 어댑터로 재사용하고 중복 구현하지 않는다.\n",
+      "id": "b000007"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "편집용 표면 메시 모듈의 분리 판단",
+      "anchor": "편집용-표면-메시-모듈의-분리-판단",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000003",
+        "line": 3,
+        "text": "2026-12-03 기준 독립 `iiMeshProcessing` 패키지는 만들지 않는다. 사용자는 기존 구성요소로 충족할 수 없는 편집용 표면 토폴로지 계약이 확인될 때만 분리하도록 조건을 지정했다. 현재 요청은 UV 생성, 단순화, 단면과 돌출 분리의 책임 후보를 제시하지만 면·모서리의 안정 ID와 수명, 비다양체 허용 여부, 이음새, 속성 보간, 선택 영역, 오류 및 되돌리기 계약을 정하지 않는다. 위 사항을 추측해 공개 API나 알고리즘을 고정하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000005",
+        "line": 5,
+        "text": "기존 `iiVisualCodec::CAD`는 B-rep 돌출, 불리언과 테셀레이션을 제공한다. `iiVisualCodec::geometry::Mesh`는 위치·인덱스·법선·UV 및 CAD 원본 면 ID를 가진 교환용 스냅샷이다. `iiVolumetricSolidMesh`는 사면체 체적과 그 경계 표면을 제공한다. 세 가지 모두 편집용 표면 인접 관계와 속성 수명 계약을 제공한다고 주장하지 않는다. 장면에서의 그룹화는 기하 병합이 아니고 장면 모듈은 이 알고리즘을 소유하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000007",
+        "line": 7,
+        "text": "실제 소비 애플리케이션의 편집 사례에서 기존 구성요소로 처리할 수 없는 표면 계약이 검증되면 해당 입력·출력, 속성 보존·보간, 소유권과 실패 조건을 먼저 명세하고 테스트한 뒤 독립 패키지를 결정한다. CAD 및 체적 기능은 앱이 명시적 어댑터로 재사용하고 중복 구현하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}
