@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "mode": "library",
+  "project": {
+    "name": "iiTextServices",
+    "source": "..",
+    "targets": [
+      "iiTextServices"
+    ],
+    "cache": {
+      "BUILD_SHARED_LIBS": "OFF",
+      "BUILD_TESTING": "OFF",
+      "IITEXTSERVICES_BUILD_PYTHON": "OFF",
+      "IITEXTSERVICES_BUILD_EXAMPLE": "OFF",
+      "iiSDKCore_DIR": "/Volumes/Workspace/SDK/iiSDKCore/build/congregation-linux-cross-e0d7/kits/linux-x64/Release/prefix/iiSDKCore/lib/cmake/iiSDKCore",
+      "ICU_INCLUDE_DIR": "/Volumes/Workspace/SDK/iiSDKBuilder/resources/.congregation-linux-sysroot-e0d7/sysroot/usr/include",
+      "ICU_UC_LIBRARY_RELEASE": "/Volumes/Workspace/SDK/iiSDKBuilder/resources/.congregation-linux-sysroot-e0d7/sysroot/usr/lib/x86_64-linux-gnu/libicuuc.so",
+      "ICU_I18N_LIBRARY_RELEASE": "/Volumes/Workspace/SDK/iiSDKBuilder/resources/.congregation-linux-sysroot-e0d7/sysroot/usr/lib/x86_64-linux-gnu/libicui18n.so",
+      "CMAKE_CXX_FLAGS": "-isystem /Volumes/Workspace/SDK/iiSDKBuilder/resources/.congregation-linux-sysroot-e0d7/sysroot/usr/include/x86_64-linux-gnu"
+    }
+  },
+  "kits": [
+    {
+      "id": "linux-x64",
+      "platform": "linux",
+      "generator": "Ninja",
+      "toolchain": "/Volumes/Workspace/SDK/iiSDKBuilder/resources/.congregation-linux-sysroot-e0d7/linux-wayland-x86_64.cmake",
+      "prefixes": [
+        "/Volumes/Workspace/SDK/iiSDKCore/build/congregation-linux-cross-e0d7/kits/linux-x64/Release/prefix/iiSDKCore"
+      ]
+    }
+  ],
+  "configuration": "Release",
+  "jobs": 1,
+  "parallelKits": 1,
+  "timeoutSeconds": 14400
+}

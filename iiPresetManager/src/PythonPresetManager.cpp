@@ -7,7 +7,8 @@ namespace py = pybind11;
 using namespace ii::preset;
 PYBIND11_MODULE(iiPresetManager, m) {
     m.doc() = "Non-persistent pattern and custom-shape preset metadata";
-    py::enum_<Kind>(m, "Kind").value("pattern", Kind::pattern).value("custom_shape", Kind::custom_shape);
+    py::enum_<Kind>(m, "Kind").value("pattern", Kind::pattern).value("custom_shape", Kind::custom_shape)
+        .value("brush", Kind::brush);
     py::enum_<CollisionPolicy>(m, "CollisionPolicy").value("reject", CollisionPolicy::reject).value("replace", CollisionPolicy::replace);
     py::enum_<Error>(m, "Error").value("none", Error::none).value("invalid_input", Error::invalid_input)
         .value("invalid_catalog", Error::invalid_catalog).value("id_conflict", Error::id_conflict)

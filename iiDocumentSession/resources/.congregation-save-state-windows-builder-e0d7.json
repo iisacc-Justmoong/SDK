@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "mode": "library",
+  "project": {
+    "name": "iiDocumentSession",
+    "source": "/Volumes/Workspace/SDK/iiDocumentSession/build/congregation-save-state-windows-e0d7",
+    "targets": [
+      "iiDocumentSession"
+    ],
+    "cache": {
+      "BUILD_TESTING": "OFF",
+      "BUILD_SHARED_LIBS": "OFF",
+      "IIDOCUMENTSESSION_BUILD_PYTHON": "OFF",
+      "IIDOCUMENTSESSION_BUILD_EXAMPLES": "OFF",
+      "iiSDKCore_DIR": "/Volumes/Workspace/SDK/iiSDKCore/build/process-quote-windows/prefix/lib/cmake/iiSDKCore"
+    }
+  },
+  "kits": [
+    {
+      "id": "windows-x64",
+      "platform": "windows",
+      "generator": "Ninja",
+      "toolchain": "/Volumes/Workspace/SDK/iiFileProvider/resources/test/windows-usn-cross-20261203/mingw-x64.cmake",
+      "prefixes": [
+        "/Volumes/Workspace/SDK/iiSDKCore/build/process-quote-windows/prefix"
+      ]
+    }
+  ],
+  "configuration": "Release",
+  "jobs": 1,
+  "parallelKits": 1,
+  "timeoutSeconds": 3600,
+  "projectBuildDirectory": false
+}

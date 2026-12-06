@@ -37,6 +37,12 @@ For Revert, the host must compare the effect's expected revision and atomically
 replace its data only if it still matches. A successful Save a Copy never
 changes the source path or dirty state.
 
+After a normal save or Save As, the host submits `Operation::mark_saved` with
+the document ID, actual saved path and the session revision captured before
+writing. It keeps the document open, records the new source and recent path,
+and marks it clean only if the revision still matches. An empty or conflicting
+path, a concurrent edit, or another pending operation leaves state unchanged.
+
 Run `./install.sh [prefix]` with an iiSDKBuilder supporting
 `--project-build-directory` and iiSDKCore 0.20 installed. The default prefix is
 `build/install`; `IISDK_BUILDER` selects a builder executable. CMake consumers use

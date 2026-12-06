@@ -8,7 +8,7 @@ namespace ii::document {
 // A host-owned document's identity and session metadata. Empty path means untitled.
 struct Document { std::string id, path; bool dirty = false; std::uint64_t revision = 0; };
 // The one operation performed by a request.
-enum class Operation { open, activate, mark_dirty, snapshot, close, close_all, close_others, decide, complete, save_copy, revert, restore_recent };
+enum class Operation { open, activate, mark_dirty, snapshot, close, close_all, close_others, decide, complete, save_copy, revert, restore_recent, mark_saved };
 // Decisions are provided by the host after a prompt; discard confirms revert.
 enum class Decision { save, discard, cancel };
 // External effect outcomes must reflect the actual write or atomic reload.
@@ -19,7 +19,9 @@ enum class EffectKind { none, decide_close, decide_revert, save, save_copy, reve
 enum class Status { ok, pending, completed, cancelled, failed, invalid, not_found, duplicate, busy, stale, changed };
 // Opaque effect token and inputs. The host retains ownership of actual document data.
 struct Effect { EffectKind kind = EffectKind::none; std::uint64_t token = 0; std::string document_id, path; std::uint64_t revision = 0; };
-// Value input. For successful untitled saves path supplies the newly chosen destination.
+// Value input. For successful untitled saves path supplies the newly chosen
+// destination. mark_saved uses path and document.revision as the saved path
+// and expected session revision reported by the host after successful I/O.
 struct Request {
     Operation operation = Operation::snapshot;
     Document document;

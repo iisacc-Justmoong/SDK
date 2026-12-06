@@ -19,3 +19,5 @@ JSON은 절, 줄 범위, 원문 블록, 명령·링크·표·규칙 후보를 �
 
 원본 Markdown을 수정한 뒤 agent JSON과 색인을 함께 재생성하고 검증한다. 외부 원본과 라이선스는 보존한다. 기존 경로가 필요한 이동 문서는 안내 파일로 연결하며 실제 내용은 하위 문서에 둔다.
 <!-- workspace-docs:blueprint:end -->
+
+문서와 색인의 스키마는 원문 블록을 보존하는 `codex-document-projection` 생성기를 지원한다.

@@ -32,3 +32,20 @@ assert s.execute(q).status == ds.Status.OK
 q.operation, q.token, q.outcome = ds.Operation.COMPLETE, revision_token, ds.Outcome.SUCCESS
 state = s.execute(q)
 assert state.status == ds.Status.CHANGED and state.documents[0].dirty
+
+ordinary = ds.Session(3)
+document = ds.Document()
+document.id, document.path, document.dirty = 'untitled', '', True
+request = ds.Request()
+request.operation, request.document = ds.Operation.OPEN, document
+assert ordinary.execute(request).status == ds.Status.OK
+request.operation, request.id, request.path = ds.Operation.MARK_SAVED, document.id, '/saved'
+request.document.revision = 0
+state = ordinary.execute(request)
+assert state.status == ds.Status.COMPLETED and state.active == document.id and not state.documents[0].dirty
+assert state.documents[0].path == '/saved' and state.recent == ['/saved']
+request.operation, request.document.dirty = ds.Operation.MARK_DIRTY, True
+assert ordinary.execute(request).documents[0].revision == 1
+request.operation, request.path, request.document.revision = ds.Operation.MARK_SAVED, '/stale', 0
+state = ordinary.execute(request)
+assert state.status == ds.Status.CHANGED and state.documents[0].path == '/saved' and state.documents[0].dirty

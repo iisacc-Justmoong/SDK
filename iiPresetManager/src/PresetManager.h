@@ -5,8 +5,9 @@
 #include <vector>
 
 namespace ii::preset {
-// The first supported definition operations. Payload interpretation stays with the host.
-enum class Kind { pattern, custom_shape };
+// Stable kind values identify metadata namespaces; the host owns every payload.
+// Appending brush preserves the existing pattern and custom-shape values.
+enum class Kind { pattern, custom_shape, brush };
 enum class CollisionPolicy { reject, replace };
 enum class Error { none, invalid_input, invalid_catalog, id_conflict, name_conflict, stale_version, overflow };
 

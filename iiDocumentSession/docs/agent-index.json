@@ -6,7 +6,7 @@
       "source": "README.md",
       "agent_json": "docs/Entrypoints/README.agent.json",
       "role": "overview",
-      "sha256": "fcfffa49611da0e204d4f5cfa284465295f9f9d79da38bfd47618f0237807aff"
+      "sha256": "0a73a0ba43cec20309c33fee81a23d2d8d6290e8a85eaba21fcf054fe398abb8"
     },
     {
       "source": "AGENT.md",
@@ -18,7 +18,7 @@
       "source": "docs/Contract.md",
       "agent_json": "docs/Contract.agent.json",
       "role": "contract",
-      "sha256": "f6f7633c27126bd1427ba730ed8b0b77b815565cd2e7d85608a1532b7900deb1"
+      "sha256": "a72898459302137a09fe93bb2a91d93e143b17545ca26bcc7d199191ae448339"
     }
   ]
 }

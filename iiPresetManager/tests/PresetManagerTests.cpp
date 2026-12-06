@@ -29,6 +29,22 @@ int main() {
     request = {"shape-1", Kind::custom_shape, "Grid", "Shapes", "shape:v1"};
     auto shape = define(replaced.catalog, request);
     CHECK(shape.error == Error::none && shape.catalog.size() == 2);
+    // Existing values remain stable for stored and foreign-language metadata.
+    static_assert(static_cast<int>(Kind::pattern) == 0 && static_cast<int>(Kind::custom_shape) == 1);
+    static_assert(static_cast<int>(Kind::brush) == 2);
+    // Brush metadata is independent of image storage, but shares the same version contract.
+    request = {"brush-1", static_cast<Kind>(2), "Grid", "Brushes", "brush:v1"};
+    auto brush = define(shape.catalog, request);
+    CHECK(brush.error == Error::none && brush.preset && brush.preset->version == 1);
+    if (!brush.preset) return 1;
+    CHECK(define(brush.catalog, request).error == Error::name_conflict);
+    request.policy = CollisionPolicy::replace;
+    request.replace_id = "brush-1";
+    request.expected_version = 1;
+    request.payload_ref = "brush:v2";
+    auto changed_brush = define(brush.catalog, request);
+    CHECK(changed_brush.error == Error::none && changed_brush.preset && changed_brush.preset->version == 2);
+    CHECK(define(changed_brush.catalog, request).error == Error::stale_version);
     request = {"pattern-1", Kind::pattern, "Dots", "Geometry", "asset:other"};
     CHECK(define(shape.catalog, request).error == Error::id_conflict);
     auto changed = update(shape.catalog, {"pattern-1", 2, "Dots", "New", "asset:v3"});

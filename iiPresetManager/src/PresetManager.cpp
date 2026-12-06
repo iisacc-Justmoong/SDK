@@ -12,7 +12,10 @@ namespace {
 bool valid_string(const std::string& value) {
     return !value.empty() && value.find('\0') == std::string::npos && ii::core::valid_utf8(value);
 }
-bool valid_kind(Kind value) { return value == Kind::pattern || value == Kind::custom_shape; }
+// Only declared kinds participate in conflict and catalog validation.
+bool valid_kind(Kind value) {
+    return value == Kind::pattern || value == Kind::custom_shape || value == Kind::brush;
+}
 bool valid_catalog(const std::vector<Preset>& catalog) {
     std::set<std::string> ids;
     std::set<std::pair<Kind, std::string>> names;

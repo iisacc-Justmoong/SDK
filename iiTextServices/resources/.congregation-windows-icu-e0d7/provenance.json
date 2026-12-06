@@ -1,0 +1,7 @@
+{
+  "source": "https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-icu-78.3-4-any.pkg.tar.zst",
+  "sha256": "8486a018aca2e56d1fcd2eed2069011f2e1da02e03af72b38916ee06cbe7203f",
+  "package": "mingw-w64-x86_64-icu",
+  "version": "78.3-4",
+  "license": "ICU"
+}

@@ -95,6 +95,37 @@ Result Session::execute(const Request& request) {
             recent_.push_back(path);
         }
         return finish(Status::ok);
+    case Operation::mark_saved: {
+        const auto document = find_document(request.id);
+        if (document == documents_.end()) return finish(Status::not_found);
+        if (request.path.empty()) return finish(Status::invalid);
+        if (document->revision != request.document.revision) return finish(Status::changed);
+        if (std::ranges::any_of(documents_, [&](const Document& other) {
+                return other.id != request.id && other.path == request.path;
+            })) return finish(Status::duplicate);
+
+        // Construct the complete next state and response before committing.
+        // Allocation failure therefore cannot publish only the source path,
+        // dirty flag or recent-list update. The host owns actual file I/O.
+        auto next_documents = documents_;
+        auto next_recent = recent_;
+        auto next = std::ranges::find(next_documents, request.id, &Document::id);
+        next->path = request.path;
+        next->dirty = false;
+        if (recent_limit_) {
+            std::erase(next_recent, request.path);
+            next_recent.insert(next_recent.begin(), request.path);
+            if (next_recent.size() > recent_limit_) next_recent.resize(recent_limit_);
+        }
+        result.status = Status::completed;
+        result.documents = next_documents;
+        result.active = active_;
+        result.recent = next_recent;
+        result.effect = pending_;
+        documents_.swap(next_documents);
+        recent_.swap(next_recent);
+        return result;
+    }
     case Operation::close:
         if (find_document(request.id) == documents_.end()) return finish(Status::not_found);
         close_queue_ = {request.id};

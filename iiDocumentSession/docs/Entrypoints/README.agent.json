@@ -3,9 +3,9 @@
   "role": "overview",
   "source": {
     "path": "README.md",
-    "sha256": "fcfffa49611da0e204d4f5cfa284465295f9f9d79da38bfd47618f0237807aff",
-    "bytes": 2142,
-    "line_count": 48,
+    "sha256": "0a73a0ba43cec20309c33fee81a23d2d8d6290e8a85eaba21fcf054fe398abb8",
+    "bytes": 2531,
+    "line_count": 54,
     "language": "en",
     "encoding": "utf-8"
   },
@@ -215,45 +215,75 @@
     {
       "line": 40,
       "kind": "text",
-      "raw": "Run `./install.sh [prefix]` with an iiSDKBuilder supporting\n"
+      "raw": "After a normal save or Save As, the host submits `Operation::mark_saved` with\n"
     },
     {
       "line": 41,
       "kind": "text",
-      "raw": "`--project-build-directory` and iiSDKCore 0.20 installed. The default prefix is\n"
+      "raw": "the document ID, actual saved path and the session revision captured before\n"
     },
     {
       "line": 42,
       "kind": "text",
-      "raw": "`build/install`; `IISDK_BUILDER` selects a builder executable. CMake consumers use\n"
+      "raw": "writing. It keeps the document open, records the new source and recent path,\n"
     },
     {
       "line": 43,
       "kind": "text",
-      "raw": "`find_package(iiDocumentSession CONFIG REQUIRED)` and either\n"
+      "raw": "and marks it clean only if the revision still matches. An empty or conflicting\n"
     },
     {
       "line": 44,
       "kind": "text",
-      "raw": "`target_link_libraries(app PRIVATE iiDocumentSession::iiDocumentSession)` or\n"
+      "raw": "path, a concurrent edit, or another pending operation leaves state unchanged.\n"
     },
     {
       "line": 45,
-      "kind": "text",
-      "raw": "`iiDocumentSession_use(app)`. The short public include is `<iiDocumentSession>`.\n"
+      "kind": "blank",
+      "raw": "\n"
     },
     {
       "line": 46,
       "kind": "text",
-      "raw": "`IIDOCUMENTSESSION_BUILD_PYTHON` and `IIDOCUMENTSESSION_BUILD_EXAMPLES` control\n"
+      "raw": "Run `./install.sh [prefix]` with an iiSDKBuilder supporting\n"
     },
     {
       "line": 47,
       "kind": "text",
-      "raw": "optional components. Add `<prefix>/share/iiDocumentSession/python` to\n"
+      "raw": "`--project-build-directory` and iiSDKCore 0.20 installed. The default prefix is\n"
     },
     {
       "line": 48,
+      "kind": "text",
+      "raw": "`build/install`; `IISDK_BUILDER` selects a builder executable. CMake consumers use\n"
+    },
+    {
+      "line": 49,
+      "kind": "text",
+      "raw": "`find_package(iiDocumentSession CONFIG REQUIRED)` and either\n"
+    },
+    {
+      "line": 50,
+      "kind": "text",
+      "raw": "`target_link_libraries(app PRIVATE iiDocumentSession::iiDocumentSession)` or\n"
+    },
+    {
+      "line": 51,
+      "kind": "text",
+      "raw": "`iiDocumentSession_use(app)`. The short public include is `<iiDocumentSession>`.\n"
+    },
+    {
+      "line": 52,
+      "kind": "text",
+      "raw": "`IIDOCUMENTSESSION_BUILD_PYTHON` and `IIDOCUMENTSESSION_BUILD_EXAMPLES` control\n"
+    },
+    {
+      "line": 53,
+      "kind": "text",
+      "raw": "optional components. Add `<prefix>/share/iiDocumentSession/python` to\n"
+    },
+    {
+      "line": 54,
       "kind": "text",
       "raw": "`PYTHONPATH` to use the installed Python module.\n"
     }

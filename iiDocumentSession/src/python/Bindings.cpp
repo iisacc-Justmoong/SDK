@@ -8,7 +8,7 @@ PYBIND11_MODULE(ii_document_session, module) {
     py::enum_<Operation>(module,"Operation").value("OPEN",Operation::open).value("ACTIVATE",Operation::activate)
       .value("MARK_DIRTY",Operation::mark_dirty).value("SNAPSHOT",Operation::snapshot).value("CLOSE",Operation::close)
       .value("CLOSE_ALL",Operation::close_all).value("CLOSE_OTHERS",Operation::close_others).value("DECIDE",Operation::decide)
-      .value("COMPLETE",Operation::complete).value("SAVE_COPY",Operation::save_copy).value("REVERT",Operation::revert).value("RESTORE_RECENT",Operation::restore_recent);
+      .value("COMPLETE",Operation::complete).value("SAVE_COPY",Operation::save_copy).value("REVERT",Operation::revert).value("RESTORE_RECENT",Operation::restore_recent).value("MARK_SAVED",Operation::mark_saved);
     py::enum_<Decision>(module,"Decision").value("SAVE",Decision::save).value("DISCARD",Decision::discard).value("CANCEL",Decision::cancel);
     py::enum_<Outcome>(module,"Outcome").value("SUCCESS",Outcome::success).value("FAILURE",Outcome::failure).value("CANCELLED",Outcome::cancelled);
     py::enum_<EffectKind>(module,"EffectKind").value("NONE",EffectKind::none).value("DECIDE_CLOSE",EffectKind::decide_close)

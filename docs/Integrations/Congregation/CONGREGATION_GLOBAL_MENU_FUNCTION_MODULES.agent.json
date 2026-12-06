@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/Integrations/Congregation/CONGREGATION_GLOBAL_MENU_FUNCTION_MODULES.md",
-    "sha256": "f73289ea842f8ec2aaa3a92a2fe89d146ffac95246b3395070f98e35d60bde3e",
-    "bytes": 19169,
-    "line_count": 297,
+    "sha256": "51c4a50786694ef359e2e2e0f064904cdbb9877e895fa41af67337aea53d73e7",
+    "bytes": 30112,
+    "line_count": 365,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -39,11 +39,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000003",
       "kind": "paragraph",
       "start_line": 3,
       "end_line": 3,
-      "raw": "기준일: 2026-11-25. Congregation의 글로벌 메뉴에서 현재 비활성인 명령과 비어 있는 하위 메뉴를 기능별로 나열하고, 각 기능의 주 담당 모듈과 함께 구성할 모듈을 정리한다. [메뉴 정의](../../../../Product/Congregation/App/Application/AppMenu.h)와 [기존 모듈별 배정 문서](../../../../Product/Congregation/docs/GLOBAL_MENU_SDK_ALLOCATION.md)를 기준으로 작성했다.\n"
+      "raw": "기준일: 2026-11-25. Congregation의 글로벌 메뉴에서 당시 비활성인 명령과 비어 있던 하위 메뉴를 기능별로 나열하고, 각 기능의 주 담당 모듈과 함께 구성할 모듈을 정리했다. [메뉴 정의](../../../../Product/Congregation/App/Application/AppMenu.h)와 [기존 모듈별 배정 문서](../../../../Product/Congregation/docs/GLOBAL_MENU_SDK_ALLOCATION.md)를 기준으로 작성했다.\n",
+      "id": "b000003"
     },
     {
       "id": "b000004",
@@ -53,11 +53,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000005",
       "kind": "paragraph",
       "start_line": 5,
       "end_line": 5,
-      "raw": "아래 211행은 비활성 명령 162개와 빈 하위 메뉴 49개이다. **†**는 `No commands available`만 있는 하위 메뉴로, 세부 기능이 정해지지 않았으므로 배정이 잠정적이다. Help의 `Help unavailable`은 상태 행으로 별도 기록한다. 활성 상태이지만 불완전한 경로도 별도 표에 둔다.\n"
+      "raw": "2026-12-03 기준 아래 표는 배정 당시의 기능 목록이며 현재 미구현 목록은 아니다. `Toggle Last State`, `Select > All`·`Reselect`, `View > 100%`·`200%`·`Fit Artboard on Screen`·`Show > Grid`·`Extras`, `Sequence > Zoom In`·`Zoom Out`은 Congregation에 연결됐다. `Image > Auto Tone`·`Auto Contrast`·`Auto Color`·`Reveal All`, `Layer > Flatten Image`·`Merge Layers`·`Merge Visible`·`Copy CSS`·`Copy SVG`, `File > Revert`, `Image > Crop`, `Image > Image Rotation`의 고정 회전·반전, `Layer > Rename Layer`, `Layer > Arrange`의 네 방향과 `Layer > Layer Mask`의 표시·숨김 생성·삭제·활성화도 제품에 연결됐다. 실제 구현·검증은 [제품 런타임 문서](../../../../Product/Congregation/docs/NATIVE_RUNTIME.md), 이번 목표에서 상세 조작 화면 때문에 제외한 항목은 [보류 목록](../../../../Product/Congregation/docs/GLOBAL_MENU_UI_DEFERRALS.md)을 따른다. 별표는 배정 당시의 신규 제안 표기이며 현재 소스 현황은 아래 기록을 따른다.\n",
+      "id": "b000005"
     },
     {
       "id": "b000006",
@@ -67,11 +67,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000007",
       "kind": "paragraph",
       "start_line": 7,
       "end_line": 7,
-      "raw": "**`*`는 신규 제안 모듈이다.** 별표가 없는 모듈은 현재 SDK 작업 공간에 있다. 기존 모듈이 해당 메뉴 기능을 이미 구현했거나 앱에 연결했다는 뜻은 아니다. 신규 이름은 책임 배정 제안이며 실제 모듈을 만든 것은 아니다.\n"
+      "raw": "아래 211행은 당시 비활성 명령 162개와 빈 하위 메뉴 49개이다. **†**는 당시 `No commands available`만 있던 하위 메뉴로, 세부 기능이 정해지지 않았으므로 배정이 잠정적이다. Help의 `Help unavailable`은 상태 행으로 별도 기록한다. 당시 활성 상태이지만 불완전했던 경로도 별도 표에 둔다.\n",
+      "id": "b000007"
     },
     {
       "id": "b000008",
@@ -85,7 +85,7 @@
       "kind": "paragraph",
       "start_line": 9,
       "end_line": 9,
-      "raw": "주 담당은 기능의 핵심 계약을 맡는 제안이다. 협력 모듈은 해당 문서 작업·파일 입출력·계산 등의 경계를 함께 구성할 후보이며, 실제 파일 입출력이나 해당 백엔드를 쓰지 않는 구현에서는 생략할 수 있다. 모듈 간 직접 링크나 공개 타입 의존성을 뜻하지 않는다. Congregation이 독립 인터페이스를 조합하고 제품 명령·이력·오류를 연결한다. 파일 생성은 iiFileProvider가 담당한다. [SDK 독립성 지침](../../../AGENT.md)\n"
+      "raw": "**`*`는 2026-11-25 당시 신규 제안 표기이다.** 별표가 없는 모듈은 당시 SDK 작업 공간에 있었다. 모듈 소스가 해당 메뉴 기능의 완성이나 앱 연결을 뜻하지는 않는다. 현재 소스 현황은 아래 기록을 따른다.\n"
     },
     {
       "id": "b000010",
@@ -99,7 +99,7 @@
       "kind": "paragraph",
       "start_line": 11,
       "end_line": 11,
-      "raw": "메뉴 화면과 설정 화면에는 LVUI와 iiGUI를 공통으로 사용한다. 표의 iiGUI는 그 공통 표시 외에 클립보드·파일 선택·플랫폼 기능처럼 별도 경계가 필요한 경우에만 적는다. 생성형 기능에는 폐기된 ONNX 및 ONNX Runtime을 다시 도입하지 않는다.\n"
+      "raw": "주 담당은 기능의 핵심 계약을 맡는 제안이다. 협력 모듈은 해당 문서 작업·파일 입출력·계산 등의 경계를 함께 구성할 후보이며, 실제 파일 입출력이나 해당 백엔드를 쓰지 않는 구현에서는 생략할 수 있다. 모듈 간 직접 링크나 공개 타입 의존성을 뜻하지 않는다. Congregation이 독립 인터페이스를 조합하고 제품 명령·이력·오류를 연결한다. 파일 생성은 iiFileProvider가 담당한다. [SDK 독립성 지침](../../../AGENT.md)\n"
     },
     {
       "id": "b000012",
@@ -113,7 +113,7 @@
       "kind": "paragraph",
       "start_line": 13,
       "end_line": 13,
-      "raw": "구현 시 각 SDK는 C++ API와 독립적인 연동 인터페이스, Python API를 제공한다. Congregation은 동일한 제품 명령을 AI 에이전트가 호출할 수 있도록 CLI 또는 이에 준하는 인터페이스와 MCP를 구성한다. `iiAgentApplicationInterface`를 앱의 명령 등록과 연동할 수 있지만, 현재 제품에서 이 통합이 완성되었다고 가정하지 않는다.\n"
+      "raw": "메뉴 화면과 설정 화면에는 LVUI와 iiGUI를 공통으로 사용한다. 표의 iiGUI는 그 공통 표시 외에 클립보드·파일 선택·플랫폼 기능처럼 별도 경계가 필요한 경우에만 적는다. 생성형 기능에는 폐기된 ONNX 및 ONNX Runtime을 다시 도입하지 않는다.\n"
     },
     {
       "id": "b000014",
@@ -124,12 +124,10 @@
     },
     {
       "id": "b000015",
-      "kind": "heading",
+      "kind": "paragraph",
       "start_line": 15,
       "end_line": 15,
-      "raw": "## File\n",
-      "level": 2,
-      "title": "File"
+      "raw": "구현 시 각 SDK는 C++ API와 독립적인 연동 인터페이스, Python API를 제공한다. Congregation은 동일한 제품 명령을 AI 에이전트가 호출할 수 있도록 CLI 또는 이에 준하는 인터페이스와 MCP를 구성한다. `iiAgentApplicationInterface`를 앱의 명령 등록과 연동할 수 있지만, 현재 제품에서 이 통합이 완성되었다고 가정하지 않는다.\n"
     },
     {
       "id": "b000016",
@@ -139,10 +137,68 @@
       "raw": "\n"
     },
     {
-      "id": "b000017",
-      "kind": "table",
+      "kind": "paragraph",
       "start_line": 17,
-      "end_line": 32,
+      "end_line": 17,
+      "raw": "2026-12-04 작업 소스의 `Edit > Cut`·`Clear`는 `iiPaintEngine`의 래스터 패치, `iiSharedCanvas`의 프레임·이력, `iiGUI`의 클립보드를 연결한다. 조밀·청크 래스터와 선택은 헤드리스 검사를 통과했으며 마스크 편집과 모든 데스크톱 실행 검증은 아직 남았다. 자세한 경계는 제품 런타임 문서에 있다.\n",
+      "id": "b000017"
+    },
+    {
+      "id": "b000018",
+      "kind": "blank",
+      "start_line": 18,
+      "end_line": 18,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 19,
+      "end_line": 19,
+      "raw": "`View > Fit Layer on Screen`은 현재 제품의 캔버스 뷰가 `iiSharedCanvas`의 선택 레이어 렌더·래스터화·알파 경계 조회를 조합한다. 64메가픽셀 초과 영역과 배경 의존 합성은 아직 지원하지 않는다. 별표의 `iiViewport`는 이 동작을 제공하는 구현된 SDK가 아니라 향후 배정 제안이다.\n",
+      "id": "b000019"
+    },
+    {
+      "id": "b000020",
+      "kind": "blank",
+      "start_line": 20,
+      "end_line": 20,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 21,
+      "end_line": 21,
+      "raw": "`Select > Grow`·`Similar`는 `iiPaintEngine` 0.5.5의 색상 확장 계산과 `iiSharedCanvas` 표본·선택 이력을 제품에서 조합한다. 독립 에이전트의 C++·Python·MCP 경로도 제공한다. 현재는 64메가픽셀 또는 한 변 16384픽셀을 넘는 선택 영역을 거부한다. 실제 운영체제별 메뉴 실행은 아직 검증하지 않았다.\n",
+      "id": "b000021"
+    },
+    {
+      "id": "b000022",
+      "kind": "blank",
+      "start_line": 22,
+      "end_line": 22,
+      "raw": "\n"
+    },
+    {
+      "id": "b000023",
+      "kind": "heading",
+      "start_line": 23,
+      "end_line": 23,
+      "raw": "## File\n",
+      "level": 2,
+      "title": "File"
+    },
+    {
+      "id": "b000024",
+      "kind": "blank",
+      "start_line": 24,
+      "end_line": 24,
+      "raw": "\n"
+    },
+    {
+      "id": "b000025",
+      "kind": "table",
+      "start_line": 25,
+      "end_line": 40,
       "raw": "| 기능 | 주 담당 | 협력 모듈 |\n| --- | --- | --- |\n| Open As… | `iiDocumentSession`* | `iiSharedCanvas`, `iiFileProvider`, `iiVisualCodec`, `iiGUI` |\n| Open Recent † | `iiDocumentSession`* | `iiSharedCanvas`, `iiFileProvider` |\n| Close | `iiDocumentSession`* | `iiSharedCanvas` |\n| Close All | `iiDocumentSession`* | `iiSharedCanvas` |\n| Close Others | `iiDocumentSession`* | `iiSharedCanvas` |\n| Save a Copy… | `iiDocumentSession`* | `iiSharedCanvas`, `iiFileProvider` |\n| Revert | `iiDocumentSession`* | `iiSharedCanvas`, `iiFileProvider` |\n| Place Linked… | `iiSharedCanvas` | `iiResource`, `iiFileProvider`, `iiVisualCodec::Image` |\n| Automate † | `iiAutomation`* | `iiAgentApplicationInterface` |\n| Scripts † | `iiAutomation`* | `iiAgentApplicationInterface` |\n| Import † | `iiVisualCodec` | `iiSharedCanvas`, `iiFileProvider` |\n| File Info… | `iiSharedCanvas` | `iiFileProvider`, `iiVisualCodec::Image` |\n| Print… | `iiPrint`* | `iiSharedCanvas`, `iiColorManager` |\n| Print One Copy | `iiPrint`* | `iiSharedCanvas`, `iiColorManager` |\n",
       "columns": [
         "기능",
@@ -223,33 +279,33 @@
       ]
     },
     {
-      "id": "b000018",
+      "id": "b000026",
       "kind": "blank",
-      "start_line": 33,
-      "end_line": 33,
+      "start_line": 41,
+      "end_line": 41,
       "raw": "\n"
     },
     {
-      "id": "b000019",
+      "id": "b000027",
       "kind": "heading",
-      "start_line": 34,
-      "end_line": 34,
+      "start_line": 42,
+      "end_line": 42,
       "raw": "## Edit\n",
       "level": 2,
       "title": "Edit"
     },
     {
-      "id": "b000020",
+      "id": "b000028",
       "kind": "blank",
-      "start_line": 35,
-      "end_line": 35,
+      "start_line": 43,
+      "end_line": 43,
       "raw": "\n"
     },
     {
-      "id": "b000021",
+      "id": "b000029",
       "kind": "table",
-      "start_line": 36,
-      "end_line": 67,
+      "start_line": 44,
+      "end_line": 75,
       "raw": "| 기능 | 주 담당 | 협력 모듈 |\n| --- | --- | --- |\n| Toggle Last State | `iiSharedCanvas` | — |\n| Fade… | `iiPaintEngine` | `iiSharedCanvas` |\n| Cut | `iiPaintEngine` | `iiSharedCanvas`, `iiGUI` |\n| Paste Special † | `iiPaintEngine` | `iiSharedCanvas`, `iiGUI` |\n| Clear | `iiPaintEngine` | `iiSharedCanvas` |\n| Search (명령 검색으로 잠정 해석) | `iiCommandRegistry`* | — |\n| Check Spelling… | `iiTextServices`* | `iiSharedCanvas` |\n| Find and Replace Text… | `iiTextServices`* | `iiSharedCanvas` |\n| Fill… | `iiPaintEngine` | `iiSharedCanvas` |\n| Stroke… | `iiPaintEngine` | `iiSharedCanvas` |\n| Content-Aware Fill… | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Content-Aware Scale | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Puppet Warp | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Perspective Warp | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Free Transform | `iiPaintEngine` | `iiSharedCanvas`, `iiGraphicAdjust` |\n| Transform † | `iiPaintEngine` | `iiSharedCanvas`, `iiGraphicAdjust` |\n| Auto-Align Layers… | `iiGraphicAdjust` | `iiSharedCanvas`, `iiVisualCodec::OpenCV` |\n| Auto-Blend Layers… | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Sky Replacement… | `iiGraphicAdjust` | `iiSharedCanvas`, `iiVisualCodec::Vision` |\n| Define Brush Preset… | `iiPaintEngine` | `iiSharedCanvas`, `iiPresetManager`*, `iiFileProvider` |\n| Define Pattern… | `iiPresetManager`* | `iiFileProvider`, `iiSharedCanvas` |\n| Define Custom Shape… | `iiPresetManager`* | `iiFileProvider`, `iiSharedCanvas` |\n| Purge † | `iiResource` | — |\n| Presets † | `iiPresetManager`* | `iiFileProvider`, `iiSharedCanvas` |\n| Color Settings… | `iiColorManager` | `iiSharedCanvas` |\n| Assign Profile… | `iiColorManager` | `iiSharedCanvas` |\n| Convert to Profile… | `iiColorManager` | `iiSharedCanvas` |\n| Keyboard Shortcuts… | `iiCommandRegistry`* | `iiGUI`, `iiFileProvider` |\n| Menus… | `iiCommandRegistry`* | `iiGUI`, `iiFileProvider` |\n| Toolbar… | `iiCommandRegistry`* | `iiGUI`, `iiFileProvider` |\n",
       "columns": [
         "기능",
@@ -410,33 +466,33 @@
       ]
     },
     {
-      "id": "b000022",
+      "id": "b000030",
       "kind": "blank",
-      "start_line": 68,
-      "end_line": 68,
+      "start_line": 76,
+      "end_line": 76,
       "raw": "\n"
     },
     {
-      "id": "b000023",
+      "id": "b000031",
       "kind": "heading",
-      "start_line": 69,
-      "end_line": 69,
+      "start_line": 77,
+      "end_line": 77,
       "raw": "## Select\n",
       "level": 2,
       "title": "Select"
     },
     {
-      "id": "b000024",
+      "id": "b000032",
       "kind": "blank",
-      "start_line": 70,
-      "end_line": 70,
+      "start_line": 78,
+      "end_line": 78,
       "raw": "\n"
     },
     {
-      "id": "b000025",
+      "id": "b000033",
       "kind": "table",
-      "start_line": 71,
-      "end_line": 90,
+      "start_line": 79,
+      "end_line": 98,
       "raw": "| 기능 | 주 담당 | 협력 모듈 |\n| --- | --- | --- |\n| All | `iiPaintEngine` | `iiSharedCanvas` |\n| Reselect | `iiPaintEngine` | `iiSharedCanvas` |\n| All Layers | `iiSharedCanvas` | — |\n| Deselect Layers | `iiSharedCanvas` | — |\n| Find Layers | `iiSharedCanvas` | — |\n| Isolate Layers | `iiSharedCanvas` | — |\n| Color Range… | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Focus Area… | `iiVisualCodec::OpenCV` | `iiSharedCanvas`, `iiPaintEngine` |\n| Subject | `iiVisualCodec::Vision` | `iiSharedCanvas`, `iiPaintEngine` |\n| Sky | `iiVisualCodec::Vision` | `iiSharedCanvas`, `iiPaintEngine` |\n| Select and Mask… | `iiPaintEngine` | `iiSharedCanvas` |\n| Modify † | `iiPaintEngine` | `iiSharedCanvas` |\n| Grow | `iiPaintEngine` | `iiSharedCanvas` |\n| Similar | `iiPaintEngine` | `iiSharedCanvas` |\n| Transform Selection | `iiPaintEngine` | `iiSharedCanvas` |\n| Load Selection… | `iiSharedCanvas` | — |\n| Save Selection… | `iiSharedCanvas` | — |\n| New 3D Extrusion | `iiVisualCodec::CAD` | `iiSharedCanvas`, `ii3DScene`* |\n",
       "columns": [
         "기능",
@@ -537,33 +593,33 @@
       ]
     },
     {
-      "id": "b000026",
+      "id": "b000034",
       "kind": "blank",
-      "start_line": 91,
-      "end_line": 91,
+      "start_line": 99,
+      "end_line": 99,
       "raw": "\n"
     },
     {
-      "id": "b000027",
+      "id": "b000035",
       "kind": "heading",
-      "start_line": 92,
-      "end_line": 92,
+      "start_line": 100,
+      "end_line": 100,
       "raw": "## View\n",
       "level": 2,
       "title": "View"
     },
     {
-      "id": "b000028",
+      "id": "b000036",
       "kind": "blank",
-      "start_line": 93,
-      "end_line": 93,
+      "start_line": 101,
+      "end_line": 101,
       "raw": "\n"
     },
     {
-      "id": "b000029",
+      "id": "b000037",
       "kind": "table",
-      "start_line": 94,
-      "end_line": 116,
+      "start_line": 102,
+      "end_line": 124,
       "raw": "| 기능 | 주 담당 | 협력 모듈 |\n| --- | --- | --- |\n| Proof Setup † | `iiColorManager` | `iiSharedCanvas` |\n| Proof Colors | `iiColorManager` | `iiSharedCanvas` |\n| Gamut Warning | `iiColorManager` | `iiSharedCanvas` |\n| Pixel Aspect Ratio † | `iiSharedCanvas` | — |\n| Pixel Aspect Ratio Correction | `iiViewport`* | `iiSharedCanvas` |\n| 32-bit Preview Options… | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Fit Layer on Screen | `iiViewport`* | `iiSharedCanvas` |\n| Fit Artboard on Screen | `iiViewport`* | `iiSharedCanvas` |\n| 100% | `iiViewport`* | `iiSharedCanvas` |\n| 200% | `iiViewport`* | `iiSharedCanvas` |\n| Print Size | `iiViewport`* | `iiSharedCanvas`, `iiGUI` |\n| Actual Size | `iiViewport`* | `iiSharedCanvas`, `iiGUI` |\n| Flip Horizontal | `iiViewport`* | `iiSharedCanvas` |\n| Pattern Preview | `iiViewport`* | `iiSharedCanvas` |\n| Extras | `iiViewport`* | `iiSharedCanvas` |\n| Show † | `iiViewport`* | `iiSharedCanvas` |\n| Snap | `iiViewport`* | `iiSharedCanvas` |\n| Snap To † | `iiViewport`* | `iiSharedCanvas` |\n| Guides † | `iiViewport`* | `iiSharedCanvas` |\n| Lock Slices | `iiViewport`* | `iiSharedCanvas` |\n| Clear Slices | `iiViewport`* | `iiSharedCanvas` |\n",
       "columns": [
         "기능",
@@ -679,33 +735,33 @@
       ]
     },
     {
-      "id": "b000030",
+      "id": "b000038",
       "kind": "blank",
-      "start_line": 117,
-      "end_line": 117,
+      "start_line": 125,
+      "end_line": 125,
       "raw": "\n"
     },
     {
-      "id": "b000031",
+      "id": "b000039",
       "kind": "heading",
-      "start_line": 118,
-      "end_line": 118,
+      "start_line": 126,
+      "end_line": 126,
       "raw": "## Layer\n",
       "level": 2,
       "title": "Layer"
     },
     {
-      "id": "b000032",
+      "id": "b000040",
       "kind": "blank",
-      "start_line": 119,
-      "end_line": 119,
+      "start_line": 127,
+      "end_line": 127,
       "raw": "\n"
     },
     {
-      "id": "b000033",
+      "id": "b000041",
       "kind": "table",
-      "start_line": 120,
-      "end_line": 149,
+      "start_line": 128,
+      "end_line": 157,
       "raw": "| 기능 | 주 담당 | 협력 모듈 |\n| --- | --- | --- |\n| Copy CSS | `iiSharedCanvas` | `iiGUI` |\n| Copy SVG | `iiSharedCanvas` | `iiGUI` |\n| Quick Export as JPG | `iiVisualCodec::Image` | `iiSharedCanvas`, `iiFileProvider` |\n| Export As… | `iiVisualCodec::Image` | `iiSharedCanvas`, `iiFileProvider`, `iiGUI` |\n| Rename Layer… | `iiSharedCanvas` | — |\n| Layer Style † | `iiSharedCanvas` | `iiGraphicAdjust` |\n| New Fill Layer † | `iiSharedCanvas` | `iiGraphicAdjust` |\n| New Adjustment Layer † | `iiSharedCanvas` | `iiGraphicAdjust` |\n| Layer Content Options… | `iiSharedCanvas` | `iiGraphicAdjust` |\n| Layer Mask † | `iiSharedCanvas` | `iiPaintEngine` |\n| Vector Mask † | `iiSharedCanvas` | `iiPaintEngine` |\n| Mask All Objects | `iiVisualCodec::Vision` | `iiSharedCanvas`, `iiPaintEngine` |\n| Video Layers † | `iiSharedCanvas` | `iiVisualCodec::Video` |\n| Rasterize † | `iiSharedCanvas` | `iiPaintEngine` |\n| New Layer-Based Slice | `iiSharedCanvas` | `iiViewport`* |\n| Group Layers | `iiSharedCanvas` | — |\n| Ungroup Layers | `iiSharedCanvas` | — |\n| Arrange † | `iiSharedCanvas` | — |\n| Combine Shapes † | `iiSharedCanvas` | — |\n| Align † | `iiSharedCanvas` | — |\n| Distribute † | `iiSharedCanvas` | — |\n| Lock Layers… | `iiSharedCanvas` | — |\n| Link Layers | `iiSharedCanvas` | — |\n| Select Linked Layers | `iiSharedCanvas` | — |\n| Merge Layers | `iiSharedCanvas` | `iiPaintEngine` |\n| Merge Visible | `iiSharedCanvas` | `iiPaintEngine` |\n| Flatten Image | `iiSharedCanvas` | `iiPaintEngine` |\n| Matting † | `iiGraphicAdjust` | `iiSharedCanvas` |\n",
       "columns": [
         "기능",
@@ -856,33 +912,33 @@
       ]
     },
     {
-      "id": "b000034",
+      "id": "b000042",
       "kind": "blank",
-      "start_line": 150,
-      "end_line": 150,
+      "start_line": 158,
+      "end_line": 158,
       "raw": "\n"
     },
     {
-      "id": "b000035",
+      "id": "b000043",
       "kind": "heading",
-      "start_line": 151,
-      "end_line": 151,
+      "start_line": 159,
+      "end_line": 159,
       "raw": "## Image\n",
       "level": 2,
       "title": "Image"
     },
     {
-      "id": "b000036",
+      "id": "b000044",
       "kind": "blank",
-      "start_line": 152,
-      "end_line": 152,
+      "start_line": 160,
+      "end_line": 160,
       "raw": "\n"
     },
     {
-      "id": "b000037",
+      "id": "b000045",
       "kind": "table",
-      "start_line": 153,
-      "end_line": 172,
+      "start_line": 161,
+      "end_line": 180,
       "raw": "| 기능 | 주 담당 | 협력 모듈 |\n| --- | --- | --- |\n| Mode † | `iiColorManager` | `iiSharedCanvas` |\n| Adjustments † | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Auto Tone | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Auto Contrast | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Auto Color | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Image Size… | `iiSharedCanvas` | `iiGraphicAdjust` |\n| Canvas Size… | `iiSharedCanvas` | — |\n| Image Rotation † | `iiSharedCanvas` | `iiGraphicAdjust` |\n| Crop | `iiSharedCanvas` | `iiGraphicAdjust` |\n| Trim… | `iiSharedCanvas` | `iiGraphicAdjust` |\n| Reveal All | `iiSharedCanvas` | — |\n| Duplicate… | `iiSharedCanvas` | — |\n| Apply Image… | `iiSharedCanvas` | `iiGraphicAdjust` |\n| Calculations… | `iiSharedCanvas` | `iiGraphicAdjust` |\n| Variables † | `iiDocumentVariables`* | `iiSharedCanvas` |\n| Apply Data Set… | `iiDocumentVariables`* | `iiSharedCanvas` |\n| Trap… | `iiPrint`* | `iiColorManager`, `iiSharedCanvas` |\n| Analysis † | `iiGraphicAdjust` | `iiSharedCanvas` |\n",
       "columns": [
         "기능",
@@ -983,33 +1039,33 @@
       ]
     },
     {
-      "id": "b000038",
+      "id": "b000046",
       "kind": "blank",
-      "start_line": 173,
-      "end_line": 173,
+      "start_line": 181,
+      "end_line": 181,
       "raw": "\n"
     },
     {
-      "id": "b000039",
+      "id": "b000047",
       "kind": "heading",
-      "start_line": 174,
-      "end_line": 174,
+      "start_line": 182,
+      "end_line": 182,
       "raw": "## Sequence\n",
       "level": 2,
       "title": "Sequence"
     },
     {
-      "id": "b000040",
+      "id": "b000048",
       "kind": "blank",
-      "start_line": 175,
-      "end_line": 175,
+      "start_line": 183,
+      "end_line": 183,
       "raw": "\n"
     },
     {
-      "id": "b000041",
+      "id": "b000049",
       "kind": "table",
-      "start_line": 176,
-      "end_line": 211,
+      "start_line": 184,
+      "end_line": 219,
       "raw": "| 기능 | 주 담당 | 협력 모듈 |\n| --- | --- | --- |\n| Sequence Settings… | `iiSharedCanvas` | — |\n| Render Effects in Work Area | `iiTimelineRender`* | `iiSharedCanvas`, `iiGraphicAdjust`, `iiFileProvider` |\n| Render Entire Work Area | `iiTimelineRender`* | `iiSharedCanvas`, `iiFileProvider` |\n| Render Selection | `iiTimelineRender`* | `iiSharedCanvas`, `iiFileProvider` |\n| Render Audio | `iiAudioProcessing`* | `iiSharedCanvas` |\n| Delete Render Files | `iiTimelineRender`* | `iiFileProvider` |\n| Delete Work Area Render Files | `iiTimelineRender`* | `iiFileProvider` |\n| Match Frame | `iiSharedCanvas` | — |\n| Reverse Match Frame | `iiSharedCanvas` | — |\n| Add Edit | `iiSharedCanvas` | — |\n| Add Edit to All Tracks | `iiSharedCanvas` | — |\n| Trim Edit | `iiSharedCanvas` | — |\n| Extend Selected Edit to Playhead | `iiSharedCanvas` | — |\n| Apply Video Transition | `iiSharedCanvas` | `iiTimelineRender`* |\n| Apply Audio Transition | `iiSharedCanvas` | `iiAudioProcessing`* |\n| Apply Default Transitions to Selection | `iiSharedCanvas` | `iiTimelineRender`*, `iiAudioProcessing`* |\n| Lift | `iiSharedCanvas` | — |\n| Extract | `iiSharedCanvas` | — |\n| Zoom In | `iiViewport`* | `iiSharedCanvas` |\n| Zoom Out | `iiViewport`* | `iiSharedCanvas` |\n| Close Gap | `iiSharedCanvas` | — |\n| Go to Gap † | `iiSharedCanvas` | — |\n| Snap in Timeline | `iiViewport`* | `iiSharedCanvas` |\n| Linked Selection | `iiSharedCanvas` | — |\n| Selection Follows Playhead | `iiSharedCanvas` | — |\n| Show Through Edits | `iiSharedCanvas` | — |\n| Normalize Mix Track… | `iiAudioProcessing`* | `iiSharedCanvas` |\n| Make Subsequence | `iiSharedCanvas` | — |\n| Auto Reframe Sequence… | `iiVisualCodec::Vision` | `iiSharedCanvas` |\n| Transcribe Sequence… | `iiSpeechRecognition`* | `iiSharedCanvas` |\n| Simplify Sequence… | `iiSharedCanvas` | — |\n| Add Tracks… | `iiSharedCanvas` | — |\n| Delete Tracks… | `iiSharedCanvas` | — |\n| Captions † | `iiSharedCanvas` | — |\n",
       "columns": [
         "기능",
@@ -1190,33 +1246,33 @@
       ]
     },
     {
-      "id": "b000042",
+      "id": "b000050",
       "kind": "blank",
-      "start_line": 212,
-      "end_line": 212,
+      "start_line": 220,
+      "end_line": 220,
       "raw": "\n"
     },
     {
-      "id": "b000043",
+      "id": "b000051",
       "kind": "heading",
-      "start_line": 213,
-      "end_line": 213,
+      "start_line": 221,
+      "end_line": 221,
       "raw": "## Filter\n",
       "level": 2,
       "title": "Filter"
     },
     {
-      "id": "b000044",
+      "id": "b000052",
       "kind": "blank",
-      "start_line": 214,
-      "end_line": 214,
+      "start_line": 222,
+      "end_line": 222,
       "raw": "\n"
     },
     {
-      "id": "b000045",
+      "id": "b000053",
       "kind": "table",
-      "start_line": 215,
-      "end_line": 234,
+      "start_line": 223,
+      "end_line": 242,
       "raw": "| 기능 | 주 담당 | 협력 모듈 |\n| --- | --- | --- |\n| Gaussian Blur | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Generative filter | `iiLocalDiffusion` | `iiSharedCanvas` |\n| Filter Gallery… | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Adaptive Wide Angle… | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Lens Correction… | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Liquify… | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Vanishing Point… | `iiGraphicAdjust` | `iiSharedCanvas` |\n| 3D † | `ii3DRender`* | — |\n| Noise † | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Render † | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Video † | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Sharpen † | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Stylize † | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Distort † | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Pixelate † | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Blur † | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Blur Gallery † | `iiGraphicAdjust` | `iiSharedCanvas` |\n| Other † | `iiGraphicAdjust` | `iiSharedCanvas` |\n",
       "columns": [
         "기능",
@@ -1317,33 +1373,33 @@
       ]
     },
     {
-      "id": "b000046",
+      "id": "b000054",
       "kind": "blank",
-      "start_line": 235,
-      "end_line": 235,
+      "start_line": 243,
+      "end_line": 243,
       "raw": "\n"
     },
     {
-      "id": "b000047",
+      "id": "b000055",
       "kind": "heading",
-      "start_line": 236,
-      "end_line": 236,
+      "start_line": 244,
+      "end_line": 244,
       "raw": "## 3D\n",
       "level": 2,
       "title": "3D"
     },
     {
-      "id": "b000048",
+      "id": "b000056",
       "kind": "blank",
-      "start_line": 237,
-      "end_line": 237,
+      "start_line": 245,
+      "end_line": 245,
       "raw": "\n"
     },
     {
-      "id": "b000049",
+      "id": "b000057",
       "kind": "table",
-      "start_line": 238,
-      "end_line": 269,
+      "start_line": 246,
+      "end_line": 277,
       "raw": "| 기능 | 주 담당 | 협력 모듈 |\n| --- | --- | --- |\n| New 3D Layer from File… | `iiVisualCodec::Asset3D` | `ii3DScene`*, `iiSharedCanvas`, `iiFileProvider` |\n| Merge 3D Layers | `ii3DScene`* | `iiSharedCanvas` |\n| Export 3D Layer… | `iiVisualCodec::Asset3D` | `ii3DScene`*, `iiSharedCanvas`, `iiFileProvider` |\n| Spherical Panorama † | `iiVisualCodec::Spatial` | — |\n| Download Content… | `iiNetwork` | `iiFileProvider` |\n| New 3D Extrusion from Selected Layer | `iiVisualCodec::CAD` | `ii3DScene`*, `iiSharedCanvas` |\n| New 3D Extrusion from Selected Path | `iiVisualCodec::CAD` | `ii3DScene`*, `iiSharedCanvas` |\n| New 3D Extrusion from Current Selection | `iiVisualCodec::CAD` | `ii3DScene`*, `iiSharedCanvas` |\n| New Mesh from Layer † | `iiMeshProcessing`* | `ii3DScene`*, `iiSharedCanvas` |\n| Group Objects | `ii3DScene`* | `iiSharedCanvas` |\n| Group All Objects in Scene | `ii3DScene`* | `iiSharedCanvas` |\n| Move Objects to Ground Plane | `ii3DScene`* | `iiSharedCanvas` |\n| Pack Objects on Ground Plane | `ii3DScene`* | `iiSharedCanvas` |\n| New Tiled Painting from Layer | `ii3DScene`* | `iiSharedCanvas`, `iiPaintEngine` |\n| Generate UVs… | `iiMeshProcessing`* | `ii3DScene`*, `iiSharedCanvas` |\n| Paint Falloff… | `ii3DScene`* | `iiSharedCanvas`, `iiPaintEngine` |\n| Paint System † | `ii3DScene`* | `iiSharedCanvas`, `iiPaintEngine` |\n| Paint on Target Texture † | `ii3DScene`* | `iiSharedCanvas`, `iiPaintEngine` |\n| Select Paintable Areas | `ii3DScene`* | `iiSharedCanvas` |\n| Create Painting Overlay † | `ii3DScene`* | `iiSharedCanvas`, `iiPaintEngine` |\n| Split Extrusion | `iiMeshProcessing`* | `ii3DScene`*, `iiSharedCanvas` |\n| Apply Cross Section to Scene | `iiMeshProcessing`* | `ii3DScene`*, `iiSharedCanvas` |\n| Unify Scene for 3D Printing | `iiMeshProcessing`* | `ii3DScene`*, `iiSharedCanvas` |\n| Simplify Mesh… | `iiMeshProcessing`* | `ii3DScene`*, `iiSharedCanvas` |\n| Make Work Path from 3D Layer | `iiMeshProcessing`* | `ii3DScene`*, `iiSharedCanvas` |\n| Render 3D Layer | `ii3DRender`* | `ii3DScene`*, `iiSharedCanvas` |\n| Render Document to File… | `ii3DRender`* | `ii3DScene`*, `iiSharedCanvas`, `iiVisualCodec::Image`, `iiFileProvider` |\n| Sketch with Current Brush | `ii3DScene`* | `iiSharedCanvas`, `iiPaintEngine` |\n| 3D Print Settings… | `ii3DPrinting`* | `ii3DScene`*, `iiMeshProcessing`* |\n| 3D Print… | `ii3DPrinting`* | `ii3DScene`*, `iiMeshProcessing`* |\n",
       "columns": [
         "기능",
@@ -1504,33 +1560,33 @@
       ]
     },
     {
-      "id": "b000050",
+      "id": "b000058",
       "kind": "blank",
-      "start_line": 270,
-      "end_line": 270,
+      "start_line": 278,
+      "end_line": 278,
       "raw": "\n"
     },
     {
-      "id": "b000051",
+      "id": "b000059",
       "kind": "heading",
-      "start_line": 271,
-      "end_line": 271,
+      "start_line": 279,
+      "end_line": 279,
       "raw": "## Help\n",
       "level": 2,
       "title": "Help"
     },
     {
-      "id": "b000052",
+      "id": "b000060",
       "kind": "blank",
-      "start_line": 272,
-      "end_line": 272,
+      "start_line": 280,
+      "end_line": 280,
       "raw": "\n"
     },
     {
-      "id": "b000053",
+      "id": "b000061",
       "kind": "table",
-      "start_line": 273,
-      "end_line": 275,
+      "start_line": 281,
+      "end_line": 283,
       "raw": "| 기능 | 주 담당 | 협력 모듈 |\n| --- | --- | --- |\n| 도움말: 현재 `Help unavailable` 상태만 표시 | `iiHelp`* | — |\n",
       "columns": [
         "기능",
@@ -1546,33 +1602,33 @@
       ]
     },
     {
-      "id": "b000054",
+      "id": "b000062",
       "kind": "blank",
-      "start_line": 276,
-      "end_line": 276,
+      "start_line": 284,
+      "end_line": 284,
       "raw": "\n"
     },
     {
-      "id": "b000055",
+      "id": "b000063",
       "kind": "heading",
-      "start_line": 277,
-      "end_line": 277,
+      "start_line": 285,
+      "end_line": 285,
       "raw": "## 활성화되어 있지만 불완전한 기능\n",
       "level": 2,
       "title": "활성화되어 있지만 불완전한 기능"
     },
     {
-      "id": "b000056",
+      "id": "b000064",
       "kind": "blank",
-      "start_line": 278,
-      "end_line": 278,
+      "start_line": 286,
+      "end_line": 286,
       "raw": "\n"
     },
     {
-      "id": "b000057",
+      "id": "b000065",
       "kind": "table",
-      "start_line": 279,
-      "end_line": 287,
+      "start_line": 287,
+      "end_line": 295,
       "raw": "| 기능과 현재 제한 | 주 담당 | 협력 모듈 |\n| --- | --- | --- |\n| Edit > Copy / Copy Merged: 둘 다 선택 영역·선택 레이어가 아닌 프레임 0의 합성 이미지를 복사 | `iiSharedCanvas` | `iiGUI` |\n| 텍스트 입력이 포커스를 유지할 때 Edit > Undo / Redo / Copy / Copy Merged / Paste 메뉴 명령이 입력 대상으로 전달되지 않음 | `iiGUI` | `iiSharedCanvas` (캔버스 명령 대상과의 구분) |\n| File > Export > Export…: 비트맵 내보내기가 현재 프레임 대신 프레임 0 사용 | `iiSharedCanvas` | `iiVisualCodec::Image`, `iiFileProvider` |\n| iPad의 File > Save As… 및 첫 Save: 명시적 파일명 저장 경로 미지원 | `iiGUI` | `iiFileProvider`, `iiSharedCanvas` |\n| iPad의 File > Export > Export…: 폴더 선택 후 파일명이 `Canvas.png`로 고정 | `iiGUI` | `iiVisualCodec::Image`, `iiFileProvider` |\n| iPad·Android의 View > Screen Mode > Presentation 및 Window > Presentation: 호스트 전체 화면 전환 미지원 | `iiGUI` | — |\n| Android의 New document…, Add canvas…, Open…, Save As…, 첫 Save, Export…, Place Embedded…, Image > Place image…, Edit > Preferences > Preferences…: 보조 창 또는 파일 선택기 미지원 | `iiGUI` | `iiFileProvider`, `iiSharedCanvas` (파일·문서 처리 시) |\n",
       "columns": [
         "기능과 현재 제한",
@@ -1618,38 +1674,38 @@
       ]
     },
     {
-      "id": "b000058",
+      "id": "b000066",
       "kind": "blank",
-      "start_line": 288,
-      "end_line": 288,
+      "start_line": 296,
+      "end_line": 296,
       "raw": "\n"
     },
     {
-      "id": "b000059",
+      "id": "b000067",
       "kind": "heading",
-      "start_line": 289,
-      "end_line": 289,
+      "start_line": 297,
+      "end_line": 297,
       "raw": "## 경계와 현재 제공 범위\n",
       "level": 2,
       "title": "경계와 현재 제공 범위"
     },
     {
-      "id": "b000060",
+      "id": "b000068",
       "kind": "blank",
-      "start_line": 290,
-      "end_line": 290,
+      "start_line": 298,
+      "end_line": 298,
       "raw": "\n"
     },
     {
-      "id": "b000061",
+      "id": "b000069",
       "kind": "list",
-      "start_line": 291,
-      "end_line": 297,
-      "raw": "- [iiSharedCanvas](../../../iiSharedCanvas/README.md)의 `TimelineProject`는 영상 편집 모델이며, 그 자체는 시퀀스 렌더러나 오디오 믹서가 아니다. 해당 모델의 `.iisc` 영속화도 별도이다.\n- [iiGraphicAdjust](../../../iiGraphicAdjust/README.md)는 다수의 이미지 필터와 변형 계산을 제공한다. 각 메뉴에 필요한 옵션, 결과 적용과 이력 연결은 추가 확인이 필요하다.\n- [iiVisualCodec](../../../iiVisualCodec/README.md)은 Image·Video·Vision·OpenCV·Geometry·Asset3D·CAD 등의 구성요소를 가진다. Vision 객체의 추적 ID는 호출자가 제공하며 자동 추적기가 있는 것으로 전제하지 않는다. 모델과 백엔드도 별도로 필요하다. [Vision 인터페이스](../../../iiVisualCodec/src/Vision/Vision.h)\n- [iiColorManager](../../../iiColorManager/README.md)는 임의 문서의 ICC 프로파일 변환 전체를 지원한다고 주장하지 않는다. 프로파일 변환·교정과 플랫폼별 지원은 확장이 필요하다.\n- 브러시 작성은 [iiPaintEngine::BrushTools](../../../iiPaintEngine/README.md)를 기준으로 한다. `iiBrushTools`는 기존 호환 패키지이며 별도 신규 모듈로 배정하지 않는다.\n- [Congregation의 Layer Mask 계약](../../../../Product/Congregation/docs/MASK_WORKFLOW.md)처럼 글로벌 메뉴가 비어 있어도 앱의 다른 경로에 기능이 있을 수 있다.\n- 이 문서는 소스 기반의 배정 제안이다. 앱을 실행하여 메뉴를 조작하거나 각 플랫폼에서 실제 동작을 검증한 결과는 아니다.\n",
+      "start_line": 299,
+      "end_line": 305,
+      "raw": "- [iiSharedCanvas](../../../iiSharedCanvas/README.md)의 `TimelineProject`는 영상 편집 모델이며, 그 자체는 시퀀스 렌더러나 오디오 믹서가 아니다. 프로젝트와 문서 소유 미디어는 `.iisc`에 저장할 수 있다.\n- [iiGraphicAdjust](../../../iiGraphicAdjust/README.md)는 다수의 이미지 필터와 변형 계산을 제공한다. 각 메뉴에 필요한 옵션, 결과 적용과 이력 연결은 추가 확인이 필요하다.\n- [iiVisualCodec](../../../iiVisualCodec/README.md)은 Image·Video·Vision·OpenCV·Geometry·Asset3D·CAD 등의 구성요소를 가진다. Vision 객체의 추적 ID는 호출자가 제공하며 자동 추적기가 있는 것으로 전제하지 않는다. 모델과 백엔드도 별도로 필요하다. [Vision 인터페이스](../../../iiVisualCodec/src/Vision/Vision.h)\n- [iiColorManager](../../../iiColorManager/README.md)는 임의 문서의 ICC 프로파일 변환 전체를 지원한다고 주장하지 않는다. 프로파일 변환·교정과 플랫폼별 지원은 확장이 필요하다.\n- 브러시 작성은 [iiPaintEngine::BrushTools](../../../iiPaintEngine/README.md)를 기준으로 한다. `iiBrushTools`는 기존 호환 패키지이며 별도 신규 모듈로 배정하지 않는다.\n- [Congregation의 Layer Mask 계약](../../../../Product/Congregation/docs/MASK_WORKFLOW.md)처럼 글로벌 메뉴가 비어 있어도 앱의 다른 경로에 기능이 있을 수 있다.\n- 이 문서는 소스 기반의 배정 제안이다. 앱을 실행하여 메뉴를 조작하거나 각 플랫폼에서 실제 동작을 검증한 결과는 아니다.\n",
       "items": [
         {
           "marker": "-",
-          "text": "[iiSharedCanvas](../../../iiSharedCanvas/README.md)의 `TimelineProject`는 영상 편집 모델이며, 그 자체는 시퀀스 렌더러나 오디오 믹서가 아니다. 해당 모델의 `.iisc` 영속화도 별도이다.",
+          "text": "[iiSharedCanvas](../../../iiSharedCanvas/README.md)의 `TimelineProject`는 영상 편집 모델이며, 그 자체는 시퀀스 렌더러나 오디오 믹서가 아니다. 프로젝트와 문서 소유 미디어는 `.iisc`에 저장할 수 있다.",
           "checked": null
         },
         {
@@ -1683,6 +1739,426 @@
           "checked": null
         }
       ]
+    },
+    {
+      "id": "b000070",
+      "kind": "blank",
+      "start_line": 306,
+      "end_line": 306,
+      "raw": "\n"
+    },
+    {
+      "id": "b000071",
+      "kind": "paragraph",
+      "start_line": 307,
+      "end_line": 307,
+      "raw": "Congregation의 `Layer > Vector Mask` 전체 표시·숨김·제거·활성 전환은 iiSharedCanvas 벡터 자산과 마스크를 사용하며 공유 자산을 보존하고 실행 취소할 수 있다. 경로 선택에 필요한 Current Path는 미구현이다. 제품의 헤드리스 검사 결과와 플랫폼별 검증은 Congregation 계약 문서를 따른다.\n"
+    },
+    {
+      "id": "b000072",
+      "kind": "blank",
+      "start_line": 308,
+      "end_line": 308,
+      "raw": "\n"
+    },
+    {
+      "id": "b000073",
+      "kind": "paragraph",
+      "start_line": 309,
+      "end_line": 309,
+      "raw": "Congregation의 `Edit > Purge > Histories`는 앱 소유 실행 이력을 정리하며 문서와 파일을 변경하지 않는다. 여러 열린 문서의 이력을 일괄 정리하며 나머지 Purge 항목은 별도 작업이다.\n"
+    },
+    {
+      "id": "b000074",
+      "kind": "blank",
+      "start_line": 310,
+      "end_line": 310,
+      "raw": "\n"
+    },
+    {
+      "id": "b000075",
+      "kind": "paragraph",
+      "start_line": 311,
+      "end_line": 311,
+      "raw": "2026-12-04 현재 당시 별표로 제안된 모듈 중 `ii3DPrinting`, `ii3DRender`, `ii3DScene`, `iiAudioProcessing`, `iiAutomation`, `iiCommandRegistry`, `iiDocumentSession`, `iiDocumentVariables`, `iiPresetManager`, `iiPrint`, `iiSpeechRecognition`, `iiTextServices`, `iiTimelineRender`의 SDK 소스와 CMake 프로젝트가 존재한다. `iiHelp`, `iiMeshProcessing`, `iiViewport`는 같은 위치에서 프로젝트를 확인하지 못했다. 소스의 존재만으로 설치, 플랫폼별 검증 또는 Congregation 메뉴 연결을 뜻하지 않는다.\n"
+    },
+    {
+      "id": "b000076",
+      "kind": "blank",
+      "start_line": 312,
+      "end_line": 312,
+      "raw": "\n"
+    },
+    {
+      "id": "b000077",
+      "kind": "paragraph",
+      "start_line": 313,
+      "end_line": 313,
+      "raw": "Congregation의 `Select > Isolate Layers`는 문서 가시성을 바꾸지 않는 선택 레이어 목록 필터다. 여러 시각 행 선택을 지원하며 그룹 자체 선택은 아직 지원하지 않는다.\n"
+    },
+    {
+      "id": "b000078",
+      "kind": "blank",
+      "start_line": 314,
+      "end_line": 314,
+      "raw": "\n"
+    },
+    {
+      "id": "b000079",
+      "kind": "paragraph",
+      "start_line": 315,
+      "end_line": 315,
+      "raw": "Congregation의 `Select > Deselect Layers`는 선택 집합과 활성 레이어 및 마스크 편집 대상을 해제하며 픽셀 선택·문서·Undo/Redo 이력을 보존한다.\n"
+    },
+    {
+      "id": "b000080",
+      "kind": "blank",
+      "start_line": 316,
+      "end_line": 316,
+      "raw": "\n"
+    },
+    {
+      "id": "b000081",
+      "kind": "paragraph",
+      "start_line": 317,
+      "end_line": 317,
+      "raw": "Congregation의 `Select > Find Layers` 이름 필터는 데스크톱 `iiTextServices` Unicode 검색을 사용하고 문서나 이력은 변경하지 않는다. 다른 레이어 검색 조건은 아직 구현 범위에 포함하지 않는다.\n"
+    },
+    {
+      "id": "b000082",
+      "kind": "blank",
+      "start_line": 318,
+      "end_line": 318,
+      "raw": "\n"
+    },
+    {
+      "id": "b000083",
+      "kind": "paragraph",
+      "start_line": 319,
+      "end_line": 319,
+      "raw": "Congregation의 `View > Show > Selection Edges`는 캔버스 선택 오버레이의 창별 표시 선호를 사용한다. 기존 픽셀 선택 및 문서 이력을 보존하며 새 선택에서는 경계 표시를 복원한다.\n"
+    },
+    {
+      "id": "b000084",
+      "kind": "blank",
+      "start_line": 320,
+      "end_line": 320,
+      "raw": "\n"
+    },
+    {
+      "id": "b000085",
+      "kind": "paragraph",
+      "start_line": 321,
+      "end_line": 321,
+      "raw": "Congregation `Select > All Layers`는 세션 선택 집합으로 구현되어 일괄 이동·검증된 병합과 Isolate Layers에 전달된다. 임의의 다중 행·그룹 선택과 일부 다중 대상 명령은 아직 지원하지 않는다.\n"
+    },
+    {
+      "id": "b000086",
+      "kind": "blank",
+      "start_line": 322,
+      "end_line": 322,
+      "raw": "\n"
+    },
+    {
+      "id": "b000087",
+      "kind": "paragraph",
+      "start_line": 323,
+      "end_line": 323,
+      "raw": "Congregation의 `Edit > Transform` 고정 회전·반전은 선택된 지원 정적 레이어를 앱의 경계 계획과 `iiSharedCanvas` 편집 트랜잭션으로 처리한다. 픽셀 선택·마스크 및 일부 특수 레이어 대상은 아직 미구현이다.\n"
+    },
+    {
+      "id": "b000088",
+      "kind": "blank",
+      "start_line": 324,
+      "end_line": 324,
+      "raw": "\n"
+    },
+    {
+      "id": "b000089",
+      "kind": "paragraph",
+      "start_line": 325,
+      "end_line": 325,
+      "raw": "`View > Flip Horizontal`은 현재 Congregation의 창별 캔버스 표시·입력 및 독립 에이전트 세션에 구현되어 있다. `iiViewport`는 향후 책임 배정이며 별도의 구현된 SDK 모듈을 뜻하지 않는다.\n"
+    },
+    {
+      "id": "b000090",
+      "kind": "blank",
+      "start_line": 326,
+      "end_line": 326,
+      "raw": "\n"
+    },
+    {
+      "id": "b000091",
+      "kind": "paragraph",
+      "start_line": 327,
+      "end_line": 327,
+      "raw": "`Layer > Layer Mask > Apply`의 제한된 정적 비트맵 경로는 Congregation에서 구현했으며, 범용 래스터·애니메이션 마스크 처리의 iiSharedCanvas 배정은 계속 남아 있다.\n"
+    },
+    {
+      "id": "b000092",
+      "kind": "blank",
+      "start_line": 328,
+      "end_line": 328,
+      "raw": "\n"
+    },
+    {
+      "id": "b000093",
+      "kind": "paragraph",
+      "start_line": 329,
+      "end_line": 329,
+      "raw": "`Layer > Layer Mask > From Transparency`의 제한된 정적 비트맵 경로는 Congregation에서 구현했다. 애니메이션이나 효과가 있는 레이어를 포함한 범용 변환은 남아 있다.\n"
+    },
+    {
+      "id": "b000094",
+      "kind": "blank",
+      "start_line": 330,
+      "end_line": 330,
+      "raw": "\n"
+    },
+    {
+      "id": "b000095",
+      "kind": "paragraph",
+      "start_line": 331,
+      "end_line": 331,
+      "raw": "`View > Pixel Aspect Ratio` 기본 프리셋의 문서 메타데이터는 iiSharedCanvas를 사용하며 창별 `Pixel Aspect Ratio Correction`은 현재 Congregation 구현이다. iiViewport는 제안 모듈이며 구현된 SDK로 간주하지 않는다. 사용자 프리셋 생성·삭제·초기화는 구현했고 자석 올가미의 두 축 보정은 남아 있다.\n"
+    },
+    {
+      "id": "b000096",
+      "kind": "blank",
+      "start_line": 332,
+      "end_line": 332,
+      "raw": "\n"
+    },
+    {
+      "id": "b000097",
+      "kind": "paragraph",
+      "start_line": 333,
+      "end_line": 333,
+      "raw": "Congregation의 `Layer > Link Layers`와 `Select Linked Layers`는 iiSharedCanvas의 레이어 연결 관계를 사용해 시각 레이어에 연결됐다. 그룹 자체 연결과 다중 대상 대화형 변형은 아직 남아 있다. 제품별 검증 범위는 Congregation의 `docs/LAYER_LINK_COMMANDS.md`를 따른다.\n"
+    },
+    {
+      "id": "b000098",
+      "kind": "blank",
+      "start_line": 334,
+      "end_line": 334,
+      "raw": "\n"
+    },
+    {
+      "id": "b000099",
+      "kind": "paragraph",
+      "start_line": 335,
+      "end_line": 335,
+      "raw": "Congregation의 `Layer > Align` 및 `Distribute` 정적 레이어 경로는 iiSharedCanvas의 정렬·분포 계산과 제품의 내용 경계 측정을 조합한다. 그룹·애니메이션·효과와 마스크 가시 경계는 미지원이며 제품별 계약은 `docs/LAYER_ALIGNMENT.md`를 따른다.\n"
+    },
+    {
+      "id": "b000100",
+      "kind": "blank",
+      "start_line": 336,
+      "end_line": 336,
+      "raw": "\n"
+    },
+    {
+      "id": "b000101",
+      "kind": "paragraph",
+      "start_line": 337,
+      "end_line": 337,
+      "raw": "2026-12-04 제품의 `File > Save a Copy…`는 `.iisc`, 지원 래스터 형식과 PSD 사본을 메뉴 및 독립 에이전트에 연결했다. 형식·손실 경고는 제품의 [사본 저장 계약](../../../../Product/Congregation/docs/FILE_SAVE_COPY.md)과 [검증 범위](../../../../Product/Congregation/docs/NATIVE_VERIFICATION.md)를 따른다.\n"
+    },
+    {
+      "id": "b000102",
+      "kind": "blank",
+      "start_line": 338,
+      "end_line": 338,
+      "raw": "\n"
+    },
+    {
+      "id": "b000103",
+      "kind": "paragraph",
+      "start_line": 339,
+      "end_line": 339,
+      "raw": "2026-12-04 제품의 `Image > Image Rotation > Arbitrary…`는 iiSharedCanvas 회전 계획을 사용하는 각도·방향 입력과 독립 에이전트를 연결했다. 지원 범위 및 검증은 제품의 [이미지 회전 계약](../../../../Product/Congregation/docs/IMAGE_ORIENTATION_MENU.md)을 따른다.\n"
+    },
+    {
+      "id": "b000104",
+      "kind": "blank",
+      "start_line": 340,
+      "end_line": 340,
+      "raw": "\n"
+    },
+    {
+      "id": "b000105",
+      "kind": "paragraph",
+      "start_line": 341,
+      "end_line": 341,
+      "raw": "2026-12-04 제품의 레이어 그룹 메뉴와 패널은 iiSharedCanvas 그룹 관계 및 이력에 연결되었다. 현재 지원 범위와 계속 구현할 제한은 제품의 [레이어 그룹 계약](../../../../Product/Congregation/docs/LAYER_GROUP_COMMANDS.md)을 따른다.\n"
+    },
+    {
+      "id": "b000106",
+      "kind": "blank",
+      "start_line": 342,
+      "end_line": 342,
+      "raw": "\n"
+    },
+    {
+      "id": "b000107",
+      "kind": "paragraph",
+      "start_line": 343,
+      "end_line": 343,
+      "raw": "2026-12-04 제품의 `Select > Modify > Feather…`는 iiSharedCanvas의 밀집·타일 마스크 페더와 선택 이력을 메뉴 및 독립 에이전트에 연결했다. 지원 범위와 알고리즘 차이는 제품의 [선택 영역 페더 계약](../../../../Product/Congregation/docs/SELECT_MODIFY_FEATHER.md)을 따른다.\n"
+    },
+    {
+      "id": "b000108",
+      "kind": "blank",
+      "start_line": 344,
+      "end_line": 344,
+      "raw": "\n"
+    },
+    {
+      "id": "b000109",
+      "kind": "paragraph",
+      "start_line": 345,
+      "end_line": 345,
+      "raw": "2026-12-04 제품의 `Select > Modify > Expand…`와 `Contract…`는 iiPaintEngine 형태학과 선택 이력을 연결했다. 정사각형 커널, 입력 범위 및 검증 제한은 제품의 [확장·축소 계약](../../../../Product/Congregation/docs/SELECT_MODIFY_EXPAND_CONTRACT.md)을 따른다.\n"
+    },
+    {
+      "id": "b000110",
+      "kind": "blank",
+      "start_line": 346,
+      "end_line": 346,
+      "raw": "\n"
+    },
+    {
+      "id": "b000111",
+      "kind": "paragraph",
+      "start_line": 347,
+      "end_line": 347,
+      "raw": "2026-12-04 `Select > Modify > Border…`와 `Smooth…`는 iiPaintEngine의 중앙 테두리·중앙값 선택 연산을 제품 메뉴 및 독립 에이전트에 연결했다. [선택 영역 계약](../../../../Product/Congregation/docs/SELECT_MODIFY_BORDER_SMOOTH.md)에 경계와 예산을 기록한다.\n"
+    },
+    {
+      "id": "b000112",
+      "kind": "blank",
+      "start_line": 348,
+      "end_line": 348,
+      "raw": "\n"
+    },
+    {
+      "id": "b000113",
+      "kind": "paragraph",
+      "start_line": 349,
+      "end_line": 349,
+      "raw": "2026-12-04 iiGraphicAdjust의 즉시 필터 일부를 Congregation 메뉴와 독립 에이전트에 연결했다. [제품 필터 계약](../../../../Product/Congregation/docs/FILTER_IMMEDIATE.md)에서 선택·알파·지원 범위와 검증 경계를 확인한다.\n"
+    },
+    {
+      "id": "b000114",
+      "kind": "blank",
+      "start_line": 350,
+      "end_line": 350,
+      "raw": "\n"
+    },
+    {
+      "id": "b000115",
+      "kind": "paragraph",
+      "start_line": 351,
+      "end_line": 351,
+      "raw": "2026-12-04 Congregation에서 선택 레이어·그룹의 JPG 빠른 내보내기를 연결했다. [제품 계약](../../../../Product/Congregation/docs/LAYER_QUICK_EXPORT_JPG.md)은 설정과 보존·오류 경계를 기록한다.\n"
+    },
+    {
+      "id": "b000116",
+      "kind": "blank",
+      "start_line": 352,
+      "end_line": 352,
+      "raw": "\n"
+    },
+    {
+      "id": "b000117",
+      "kind": "paragraph",
+      "start_line": 353,
+      "end_line": 353,
+      "raw": "2026-12-05 `iiDocumentSession` 0.1.1을 Congregation의 데스크톱 다중 문서 세션에 연결했다. 실제 연결된 명령과 형식·저장·실행 검증 범위는 [제품 문서 세션 계약](../../../../Product/Congregation/docs/FILE_DOCUMENT_SESSIONS.md)을 따른다.\n"
+    },
+    {
+      "id": "b000118",
+      "kind": "blank",
+      "start_line": 354,
+      "end_line": 354,
+      "raw": "\n"
+    },
+    {
+      "id": "b000119",
+      "kind": "paragraph",
+      "start_line": 355,
+      "end_line": 355,
+      "raw": "`Image > Duplicate…`는 iiSharedCanvas와 iiDocumentSession을 통해 독립 미저장 문서를 만든다. 지원 범위와 병합 제한은 [제품 문서 세션 계약](../../../../Product/Congregation/docs/FILE_DOCUMENT_SESSIONS.md)을 따른다.\n"
+    },
+    {
+      "id": "b000120",
+      "kind": "blank",
+      "start_line": 356,
+      "end_line": 356,
+      "raw": "\n"
+    },
+    {
+      "id": "b000121",
+      "kind": "paragraph",
+      "start_line": 357,
+      "end_line": 357,
+      "raw": "사용자 픽셀 비율은 Congregation 설정과 iiSharedCanvas 메타데이터를 사용한다. `Render > Clouds`와 `Difference Clouds`는 iiGraphicAdjust와 iiSharedCanvas를 조합한다. 메뉴 용량은 iiGUI가 제공하며 세부 제한은 [제품 계약](../../../../Product/Congregation/docs/VIEW_PIXEL_ASPECT.md)과 [구름 필터 계약](../../../../Product/Congregation/docs/FILTER_RENDER_CLOUDS.md)을 따른다.\n"
+    },
+    {
+      "id": "b000122",
+      "kind": "blank",
+      "start_line": 358,
+      "end_line": 358,
+      "raw": "\n"
+    },
+    {
+      "id": "b000123",
+      "kind": "paragraph",
+      "start_line": 359,
+      "end_line": 359,
+      "raw": "`View > Snap`의 격자·문서 경계는 현재 Congregation의 독립 좌표 계산으로 구현했다. 안내선·레이어·슬라이스 및 별도 `iiViewport` 모듈은 아직 구현 상태로 표시하지 않는다. [제품 맞춤 계약](../../../../Product/Congregation/docs/VIEW_SNAP.md)을 따른다.\n"
+    },
+    {
+      "id": "b000124",
+      "kind": "blank",
+      "start_line": 360,
+      "end_line": 360,
+      "raw": "\n"
+    },
+    {
+      "id": "b000125",
+      "kind": "paragraph",
+      "start_line": 361,
+      "end_line": 361,
+      "raw": "`File > Print One Copy`는 현재 iiPrint 배치와 문서 사본을 사용하여 Congregation의 CUPS·Windows 어댑터에 연결했다. 상세 인쇄 화면과 실제 장치 출력 검증을 뜻하지 않는다. [제품 인쇄 계약](../../../../Product/Congregation/docs/FILE_PRINT_ONE_COPY.md)을 따른다.\n"
+    },
+    {
+      "id": "b000126",
+      "kind": "blank",
+      "start_line": 362,
+      "end_line": 362,
+      "raw": "\n"
+    },
+    {
+      "id": "b000127",
+      "kind": "paragraph",
+      "start_line": 363,
+      "end_line": 363,
+      "raw": "`View > Snap To > Layers`는 현재 iiSharedCanvas의 레이어와 투명 경계 데이터를 사용해 Congregation에 연결했다. 지원하는 콘텐츠와 실패 조건은 [제품 맞춤 계약](../../../../Product/Congregation/docs/VIEW_SNAP.md)을 따른다.\n"
+    },
+    {
+      "id": "b000128",
+      "kind": "blank",
+      "start_line": 364,
+      "end_line": 364,
+      "raw": "\n"
+    },
+    {
+      "id": "b000129",
+      "kind": "paragraph",
+      "start_line": 365,
+      "end_line": 365,
+      "raw": "`Edit > Define Brush Preset…`의 구현은 iiSharedCanvas, iiPaintEngine 및 iiPresetManager를 연결하며, 상세 동작과 아직 구현하지 않은 명령은 [제품 계약](../../../../Product/Congregation/docs/EDIT_DEFINE_BRUSH_PRESET.md)과 보류 목록을 따른다.\n"
     }
   ],
   "outline": [
@@ -1695,142 +2171,149 @@
       "start_line": 1
     },
     {
-      "block_id": "b000015",
+      "block_id": "b000023",
       "parent_id": "b000001",
       "level": 2,
       "title": "File",
       "anchor": "file",
-      "start_line": 15
-    },
-    {
-      "block_id": "b000019",
-      "parent_id": "b000001",
-      "level": 2,
-      "title": "Edit",
-      "anchor": "edit",
-      "start_line": 34
-    },
-    {
-      "block_id": "b000023",
-      "parent_id": "b000001",
-      "level": 2,
-      "title": "Select",
-      "anchor": "select",
-      "start_line": 69
+      "start_line": 23
     },
     {
       "block_id": "b000027",
       "parent_id": "b000001",
       "level": 2,
-      "title": "View",
-      "anchor": "view",
-      "start_line": 92
+      "title": "Edit",
+      "anchor": "edit",
+      "start_line": 42
     },
     {
       "block_id": "b000031",
       "parent_id": "b000001",
       "level": 2,
-      "title": "Layer",
-      "anchor": "layer",
-      "start_line": 118
+      "title": "Select",
+      "anchor": "select",
+      "start_line": 77
     },
     {
       "block_id": "b000035",
       "parent_id": "b000001",
       "level": 2,
-      "title": "Image",
-      "anchor": "image",
-      "start_line": 151
+      "title": "View",
+      "anchor": "view",
+      "start_line": 100
     },
     {
       "block_id": "b000039",
       "parent_id": "b000001",
       "level": 2,
-      "title": "Sequence",
-      "anchor": "sequence",
-      "start_line": 174
+      "title": "Layer",
+      "anchor": "layer",
+      "start_line": 126
     },
     {
       "block_id": "b000043",
       "parent_id": "b000001",
       "level": 2,
-      "title": "Filter",
-      "anchor": "filter",
-      "start_line": 213
+      "title": "Image",
+      "anchor": "image",
+      "start_line": 159
     },
     {
       "block_id": "b000047",
       "parent_id": "b000001",
       "level": 2,
-      "title": "3D",
-      "anchor": "3d",
-      "start_line": 236
+      "title": "Sequence",
+      "anchor": "sequence",
+      "start_line": 182
     },
     {
       "block_id": "b000051",
       "parent_id": "b000001",
       "level": 2,
-      "title": "Help",
-      "anchor": "help",
-      "start_line": 271
+      "title": "Filter",
+      "anchor": "filter",
+      "start_line": 221
     },
     {
       "block_id": "b000055",
       "parent_id": "b000001",
       "level": 2,
-      "title": "활성화되어 있지만 불완전한 기능",
-      "anchor": "활성화되어-있지만-불완전한-기능",
-      "start_line": 277
+      "title": "3D",
+      "anchor": "3d",
+      "start_line": 244
     },
     {
       "block_id": "b000059",
       "parent_id": "b000001",
       "level": 2,
+      "title": "Help",
+      "anchor": "help",
+      "start_line": 279
+    },
+    {
+      "block_id": "b000063",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "활성화되어 있지만 불완전한 기능",
+      "anchor": "활성화되어-있지만-불완전한-기능",
+      "start_line": 285
+    },
+    {
+      "block_id": "b000067",
+      "parent_id": "b000001",
+      "level": 2,
       "title": "경계와 현재 제공 범위",
       "anchor": "경계와-현재-제공-범위",
-      "start_line": 289
+      "start_line": 297
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
-        "block_id": "b000009",
-        "line": 9,
-        "text": "주 담당은 기능의 핵심 계약을 맡는 제안이다. 협력 모듈은 해당 문서 작업·파일 입출력·계산 등의 경계를 함께 구성할 후보이며, 실제 파일 입출력이나 해당 백엔드를 쓰지 않는 구현에서는 생략할 수 있다. 모듈 간 직접 링크나 공개 타입 의존성을 뜻하지 않는다. Congregation이 독립 인터페이스를 조합하고 제품 명령·이력·오류를 연결한다. 파일 생성은 iiFileProvider가 담당한다. [SDK 독립성 지침](../../../AGENT.md)",
-        "basis": "lexical_match",
-        "context": "paragraph"
-      },
-      {
         "block_id": "b000011",
         "line": 11,
-        "text": "메뉴 화면과 설정 화면에는 LVUI와 iiGUI를 공통으로 사용한다. 표의 iiGUI는 그 공통 표시 외에 클립보드·파일 선택·플랫폼 기능처럼 별도 경계가 필요한 경우에만 적는다. 생성형 기능에는 폐기된 ONNX 및 ONNX Runtime을 다시 도입하지 않는다.",
+        "text": "주 담당은 기능의 핵심 계약을 맡는 제안이다. 협력 모듈은 해당 문서 작업·파일 입출력·계산 등의 경계를 함께 구성할 후보이며, 실제 파일 입출력이나 해당 백엔드를 쓰지 않는 구현에서는 생략할 수 있다. 모듈 간 직접 링크나 공개 타입 의존성을 뜻하지 않는다. Congregation이 독립 인터페이스를 조합하고 제품 명령·이력·오류를 연결한다. 파일 생성은 iiFileProvider가 담당한다. [SDK 독립성 지침](../../../AGENT.md)",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000013",
         "line": 13,
+        "text": "메뉴 화면과 설정 화면에는 LVUI와 iiGUI를 공통으로 사용한다. 표의 iiGUI는 그 공통 표시 외에 클립보드·파일 선택·플랫폼 기능처럼 별도 경계가 필요한 경우에만 적는다. 생성형 기능에는 폐기된 ONNX 및 ONNX Runtime을 다시 도입하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000015",
+        "line": 15,
         "text": "구현 시 각 SDK는 C++ API와 독립적인 연동 인터페이스, Python API를 제공한다. Congregation은 동일한 제품 명령을 AI 에이전트가 호출할 수 있도록 CLI 또는 이에 준하는 인터페이스와 MCP를 구성한다. `iiAgentApplicationInterface`를 앱의 명령 등록과 연동할 수 있지만, 현재 제품에서 이 통합이 완성되었다고 가정하지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000061",
-        "line": 293,
+        "block_id": "b000019",
+        "line": 19,
+        "text": "`View > Fit Layer on Screen`은 현재 제품의 캔버스 뷰가 `iiSharedCanvas`의 선택 레이어 렌더·래스터화·알파 경계 조회를 조합한다. 64메가픽셀 초과 영역과 배경 의존 합성은 아직 지원하지 않는다. 별표의 `iiViewport`는 이 동작을 제공하는 구현된 SDK가 아니라 향후 배정 제안이다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000069",
+        "line": 301,
         "text": "- [iiVisualCodec](../../../iiVisualCodec/README.md)은 Image·Video·Vision·OpenCV·Geometry·Asset3D·CAD 등의 구성요소를 가진다. Vision 객체의 추적 ID는 호출자가 제공하며 자동 추적기가 있는 것으로 전제하지 않는다. 모델과 백엔드도 별도로 필요하다. [Vision 인터페이스](../../../iiVisualCodec/src/Vision/Vision.h)",
         "basis": "lexical_match",
         "context": "list"
       },
       {
-        "block_id": "b000061",
-        "line": 294,
+        "block_id": "b000069",
+        "line": 302,
         "text": "- [iiColorManager](../../../iiColorManager/README.md)는 임의 문서의 ICC 프로파일 변환 전체를 지원한다고 주장하지 않는다. 프로파일 변환·교정과 플랫폼별 지원은 확장이 필요하다.",
         "basis": "lexical_match",
         "context": "list"
       },
       {
-        "block_id": "b000061",
-        "line": 295,
+        "block_id": "b000069",
+        "line": 303,
         "text": "- 브러시 작성은 [iiPaintEngine::BrushTools](../../../iiPaintEngine/README.md)를 기준으로 한다. `iiBrushTools`는 기존 호환 패키지이며 별도 신규 모듈로 배정하지 않는다.",
         "basis": "lexical_match",
         "context": "list"
@@ -1853,65 +2336,79 @@
         "line": 3
       },
       {
-        "block_id": "b000009",
+        "block_id": "b000005",
+        "label": "제품 런타임 문서",
+        "target": "../../../../Product/Congregation/docs/NATIVE_RUNTIME.md",
+        "kind": "relative",
+        "line": 5
+      },
+      {
+        "block_id": "b000005",
+        "label": "보류 목록",
+        "target": "../../../../Product/Congregation/docs/GLOBAL_MENU_UI_DEFERRALS.md",
+        "kind": "relative",
+        "line": 5
+      },
+      {
+        "block_id": "b000011",
         "label": "SDK 독립성 지침",
         "target": "../../../AGENT.md",
         "kind": "relative",
-        "line": 9
+        "line": 11
       },
       {
-        "block_id": "b000061",
+        "block_id": "b000069",
         "label": "iiSharedCanvas",
         "target": "../../../iiSharedCanvas/README.md",
         "kind": "relative",
-        "line": 291
+        "line": 299
       },
       {
-        "block_id": "b000061",
+        "block_id": "b000069",
         "label": "iiGraphicAdjust",
         "target": "../../../iiGraphicAdjust/README.md",
         "kind": "relative",
-        "line": 292
+        "line": 300
       },
       {
-        "block_id": "b000061",
+        "block_id": "b000069",
         "label": "iiVisualCodec",
         "target": "../../../iiVisualCodec/README.md",
         "kind": "relative",
-        "line": 293
+        "line": 301
       },
       {
-        "block_id": "b000061",
+        "block_id": "b000069",
         "label": "Vision 인터페이스",
         "target": "../../../iiVisualCodec/src/Vision/Vision.h",
         "kind": "relative",
-        "line": 293
+        "line": 301
       },
       {
-        "block_id": "b000061",
+        "block_id": "b000069",
         "label": "iiColorManager",
         "target": "../../../iiColorManager/README.md",
         "kind": "relative",
-        "line": 294
+        "line": 302
       },
       {
-        "block_id": "b000061",
+        "block_id": "b000069",
         "label": "iiPaintEngine::BrushTools",
         "target": "../../../iiPaintEngine/README.md",
         "kind": "relative",
-        "line": 295
+        "line": 303
       },
       {
-        "block_id": "b000061",
+        "block_id": "b000069",
         "label": "Congregation의 Layer Mask 계약",
         "target": "../../../../Product/Congregation/docs/MASK_WORKFLOW.md",
         "kind": "relative",
-        "line": 296
+        "line": 304
       }
     ],
     "tables": [
       {
-        "block_id": "b000017",
+        "block_id": "b000025",
         "columns": [
           "기능",
           "주 담당",
@@ -1991,7 +2488,7 @@
         ]
       },
       {
-        "block_id": "b000021",
+        "block_id": "b000029",
         "columns": [
           "기능",
           "주 담당",
@@ -2151,7 +2648,7 @@
         ]
       },
       {
-        "block_id": "b000025",
+        "block_id": "b000033",
         "columns": [
           "기능",
           "주 담당",
@@ -2251,7 +2748,7 @@
         ]
       },
       {
-        "block_id": "b000029",
+        "block_id": "b000037",
         "columns": [
           "기능",
           "주 담당",
@@ -2366,7 +2863,7 @@
         ]
       },
       {
-        "block_id": "b000033",
+        "block_id": "b000041",
         "columns": [
           "기능",
           "주 담당",
@@ -2516,7 +3013,7 @@
         ]
       },
       {
-        "block_id": "b000037",
+        "block_id": "b000045",
         "columns": [
           "기능",
           "주 담당",
@@ -2616,7 +3113,7 @@
         ]
       },
       {
-        "block_id": "b000041",
+        "block_id": "b000049",
         "columns": [
           "기능",
           "주 담당",
@@ -2796,7 +3293,7 @@
         ]
       },
       {
-        "block_id": "b000045",
+        "block_id": "b000053",
         "columns": [
           "기능",
           "주 담당",
@@ -2896,7 +3393,7 @@
         ]
       },
       {
-        "block_id": "b000049",
+        "block_id": "b000057",
         "columns": [
           "기능",
           "주 담당",
@@ -3056,7 +3553,7 @@
         ]
       },
       {
-        "block_id": "b000053",
+        "block_id": "b000061",
         "columns": [
           "기능",
           "주 담당",
@@ -3071,7 +3568,7 @@
         ]
       },
       {
-        "block_id": "b000057",
+        "block_id": "b000065",
         "columns": [
           "기능과 현재 제한",
           "주 담당",
@@ -3118,7 +3615,7 @@
     ]
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

@@ -70,4 +70,31 @@ int main(){
     x=decide(restored,token,Decision::discard);
     check(x.status==Status::completed && x.closed==std::vector<std::string>({"untitled"}),"explicit discard closes dirty document");
     check(complete(restored,token,Outcome::success,"/late").status==Status::stale,"old success cannot close a later session state");
+    Session saves(3);
+    check(open(saves,"first","",true).status==Status::ok,"open untitled for ordinary save");
+    Request saved; saved.operation=Operation::mark_saved; saved.id="first";
+    check(saves.execute(saved).status==Status::invalid,"ordinary save requires an explicit saved path");
+    saved.path="/first"; saved.document.revision=0;
+    x=saves.execute(saved);
+    check(x.status==Status::completed && x.documents.size()==1 && x.active=="first" &&
+          x.documents[0].path=="/first" && !x.documents[0].dirty && x.recent==std::vector<std::string>({"/first"}),
+          "ordinary save must retain the document and update its path and recent list");
+    Request changed; changed.operation=Operation::mark_dirty; changed.id="first"; changed.document.dirty=true;
+    check(saves.execute(changed).documents[0].revision==1,"an edit advances the saved document revision");
+    saved.path="/stale"; x=saves.execute(saved);
+    check(x.status==Status::changed && x.documents[0].dirty && x.documents[0].path=="/first" &&
+          x.recent==std::vector<std::string>({"/first"}), "stale save must not clear an edit or change its source");
+    saved.document.revision=1; saved.path="/renamed"; x=saves.execute(saved);
+    check(x.status==Status::completed && !x.documents[0].dirty && x.documents[0].path=="/renamed" &&
+          x.recent==std::vector<std::string>({"/renamed","/first"}), "Save As records the new source and recent order");
+    check(open(saves,"other","/taken",false).status==Status::ok,"open a separate document");
+    saved.path="/taken"; x=saves.execute(saved);
+    check(x.status==Status::duplicate && x.documents[0].path=="/renamed" && x.recent.front()=="/taken",
+          "Save As must not alias another open document");
+    saved.id="missing"; check(saves.execute(saved).status==Status::not_found,"ordinary save requires an existing identity");
+    saved.id="first"; saved.path="/again";
+    check(saves.execute(changed).status==Status::ok,"prepare a pending close decision");
+    x=call(saves,Operation::close,"first"); check(x.status==Status::pending,"dirty close waits for a decision");
+    saved.document.revision=2; check(saves.execute(saved).status==Status::busy,"ordinary save cannot bypass a pending close");
+    check(decide(saves,x.effect.token,Decision::cancel).status==Status::cancelled,"cancel preserves the pending document");
 }

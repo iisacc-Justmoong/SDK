@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "mode": "library",
+  "project": {
+    "name": "iiPresetManager",
+    "source": "/Volumes/Workspace/SDK/iiPresetManager/build/congregation-brush-kind-work-e0d7",
+    "targets": [
+      "iiPresetManager",
+      "iiPresetManagerTests"
+    ],
+    "cache": {
+      "BUILD_TESTING": "ON",
+      "BUILD_SHARED_LIBS": "OFF",
+      "IIPRESETMANAGER_BUILD_PYTHON": "OFF",
+      "IIPRESETMANAGER_BUILD_EXAMPLE": "OFF",
+      "iiSDKCore_DIR": "/Volumes/Workspace/SDK/iiSDKCore/build/process-quote-windows/prefix/lib/cmake/iiSDKCore"
+    }
+  },
+  "kits": [
+    {
+      "id": "windows-x64",
+      "platform": "windows",
+      "generator": "Ninja",
+      "toolchain": "/Volumes/Workspace/SDK/iiFileProvider/resources/test/windows-usn-cross-20261203/mingw-x64.cmake",
+      "prefixes": [
+        "/Volumes/Workspace/SDK/iiSDKCore/build/process-quote-windows/prefix"
+      ]
+    }
+  ],
+  "configuration": "Release",
+  "jobs": 1,
+  "parallelKits": 1,
+  "timeoutSeconds": 3600,
+  "projectBuildDirectory": false
+}
