@@ -21,6 +21,8 @@ int ii3dprinting_validate_delivery(const ii3dprinting_delivery*,ii3dprinting_del
    normalized vertices in input order and bounds receives min,max. Triangles
    retain their indices. No output is modified on failure; no pointer retained. */
 int ii3dprinting_prepare(const ii3dprinting_request*,ii3dprinting_vec3*,size_t,ii3dprinting_vec3 bounds[2],int* error_code,char* error,size_t error_capacity);
+/* As above, with an explicit bound on shell nesting comparisons and face tests. */
+int ii3dprinting_prepare_with_work_limit(const ii3dprinting_request*,size_t max_shell_tests,ii3dprinting_vec3*,size_t,ii3dprinting_vec3 bounds[2],int* error_code,char* error,size_t error_capacity);
 #ifdef __cplusplus
 }
 #endif

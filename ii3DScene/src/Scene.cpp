@@ -7,7 +7,7 @@
 #include <tuple>
 #include <type_traits>
 
-namespace ii::scene {
+namespace ii::scene3d {
 namespace {
 using Result = std::expected<void,Error>;
 Result fail(ErrorCode code, const char* why) { return std::unexpected(Error{code,why}); }
@@ -162,6 +162,190 @@ Result change(Scene& s,const Ground& x,std::vector<Id>& touched,std::vector<Id>&
     target->local=multiply(*inv,*current); if(!valid(target->local)) return fail(ErrorCode::invalid_argument,"ground transform overflow");
     touched.push_back(x.id); return {};
 }
+
+// A conservative world enclosure. The scene and geometry remain caller-owned;
+// all coordinates are copied values and never refer to a mesh allocation.
+struct WorldBox {
+    std::array<double,3> minimum{}, maximum{};
+};
+
+// A finite affine maps each axis-aligned box extremum to one of its corners.
+// This helper only reads a validated, immutable object and world transform.
+std::expected<WorldBox,Error> world_box(const Object& object,const Transform& transform) {
+    if(!object.bounds) return std::unexpected(Error{ErrorCode::missing_bounds,"all geometry requires bounds"});
+    WorldBox result;
+    for(int axis=0;axis<3;++axis) {
+        double low=transform.matrix[4*axis+3], high=low;
+        for(int component=0;component<3;++component) {
+            const double coefficient=transform.matrix[4*axis+component];
+            const double a=coefficient*object.bounds->minimum[component];
+            const double b=coefficient*object.bounds->maximum[component];
+            low+=std::min(a,b); high+=std::max(a,b);
+        }
+        if(!finite(low)||!finite(high))
+            return std::unexpected(Error{ErrorCode::invalid_argument,"world bounds overflow"});
+        result.minimum[axis]=low; result.maximum[axis]=high;
+    }
+    return result;
+}
+
+// Bounds belong to independent selected subtrees or an unselected obstacle.
+// X/Z separation is conservative: it may reject a geometrically valid layout
+// but can never publish a collision hidden by an optimistic mesh estimate.
+bool separated_on_ground(const WorldBox& a,const WorldBox& b,double clearance) {
+    const auto apart=[&](double start,double previous_end) {
+        return start>=previous_end && start-previous_end>=clearance;
+    };
+    return apart(a.minimum[0],b.maximum[0]) || apart(b.minimum[0],a.maximum[0]) ||
+           apart(a.minimum[2],b.maximum[2]) || apart(b.minimum[2],a.maximum[2]);
+}
+
+// A bounded deterministic placement on the caller's finite plate. This
+// transaction owns its temporary boxes and transforms; it never accesses a
+// file, printer, renderer or process-wide state. apply() publishes the copied
+// scene only after this entire operation and normal validation succeed.
+Result change(Scene& s,const PackOnGround& request,std::vector<Id>& touched,std::vector<Id>&) {
+    const auto& plate=request.plate;
+    if(request.members.empty() || !request.maximum_nodes || !request.maximum_comparisons ||
+       s.objects.size()>request.maximum_nodes || request.members.size()>request.maximum_nodes)
+        return fail(ErrorCode::limit_exceeded,"invalid selection or packing work allowance");
+    if(!finite(plate.minimum_x)||!finite(plate.maximum_x)||!finite(plate.minimum_z)||!finite(plate.maximum_z)||
+       !finite(plate.maximum_x-plate.minimum_x)||!finite(plate.maximum_z-plate.minimum_z)||
+       plate.minimum_x>=plate.maximum_x || plate.minimum_z>=plate.maximum_z ||
+       !finite(request.height)||!finite(request.clearance)||request.clearance<0)
+        return fail(ErrorCode::invalid_argument,"invalid ground plate, height or clearance");
+    auto remaining=request.maximum_comparisons;
+    const auto charge=[&]() { if(!remaining) return false; --remaining; return true; };
+    std::set<Id> unique;
+    for(Id id:request.members) {
+        if(!charge()) return fail(ErrorCode::limit_exceeded,"packing work budget exceeded");
+        if(!id || !unique.insert(id).second) return fail(ErrorCode::invalid_argument,"selected objects must be distinct");
+        if(!find(s,id)) return fail(ErrorCode::missing_object,"selected object does not exist");
+    }
+    for(std::size_t i=0;i<request.members.size();++i) for(std::size_t j=0;j<i;++j) {
+        if(!charge()) return fail(ErrorCode::limit_exceeded,"packing work budget exceeded");
+        if(is_descendant(s,request.members[i],request.members[j]) ||
+           is_descendant(s,request.members[j],request.members[i]))
+            return fail(ErrorCode::invalid_argument,"selected subtrees overlap");
+    }
+    std::vector<std::optional<WorldBox>> selected(request.members.size());
+    std::vector<WorldBox> occupied;
+    occupied.reserve(s.objects.size());
+    for(const auto& object:s.objects) {
+        if(!charge()) return fail(ErrorCode::limit_exceeded,"packing work budget exceeded");
+        if(object.geometry.empty()) continue;
+        auto matrix=world(s,object.id); if(!matrix) return std::unexpected(matrix.error());
+        auto bounds=world_box(object,*matrix); if(!bounds) return std::unexpected(bounds.error());
+        std::optional<std::size_t> owner;
+        for(std::size_t i=0;i<request.members.size();++i) {
+            if(!charge()) return fail(ErrorCode::limit_exceeded,"packing work budget exceeded");
+            if(is_descendant(s,object.id,request.members[i])) { owner=i; break; }
+        }
+        if(!owner) { occupied.push_back(*bounds); continue; }
+        auto& aggregate=selected[*owner];
+        if(!aggregate) aggregate=*bounds;
+        else for(int axis=0;axis<3;++axis) {
+            aggregate->minimum[axis]=std::min(aggregate->minimum[axis],bounds->minimum[axis]);
+            aggregate->maximum[axis]=std::max(aggregate->maximum[axis],bounds->maximum[axis]);
+        }
+    }
+    // The original obstacles stay fixed. Proposed boxes are appended below;
+    // they must not be mistaken for verified final geometry.
+    const std::size_t obstacle_count=occupied.size();
+    std::vector<Transform> replacements;
+    replacements.reserve(request.members.size());
+    for(std::size_t i=0;i<request.members.size();++i) {
+        if(!selected[i]) return fail(ErrorCode::missing_bounds,"selected subtree contains no geometry");
+        const auto& source=*selected[i];
+        const double width=source.maximum[0]-source.minimum[0], depth=source.maximum[2]-source.minimum[2];
+        if(!finite(width)||!finite(depth)) return fail(ErrorCode::invalid_argument,"object dimensions overflow");
+        std::vector<double> xs{plate.minimum_x}, zs{plate.minimum_z};
+        xs.reserve(occupied.size()+1); zs.reserve(occupied.size()+1);
+        for(const auto& other:occupied) {
+            if(!charge()) return fail(ErrorCode::limit_exceeded,"packing work budget exceeded");
+            const double x=other.maximum[0]+request.clearance, z=other.maximum[2]+request.clearance;
+            if(finite(x) && x>=plate.minimum_x && x<=plate.maximum_x) xs.push_back(x);
+            if(finite(z) && z>=plate.minimum_z && z<=plate.maximum_z) zs.push_back(z);
+        }
+        std::sort(xs.begin(),xs.end()); xs.erase(std::unique(xs.begin(),xs.end()),xs.end());
+        std::sort(zs.begin(),zs.end()); zs.erase(std::unique(zs.begin(),zs.end()),zs.end());
+        std::optional<WorldBox> placed;
+        for(double z:zs) {
+            if(placed) break;
+            for(double x:xs) {
+                if(!charge()) return fail(ErrorCode::limit_exceeded,"packing work budget exceeded");
+                const double right=x+width, bottom=z+depth;
+                if(!finite(right)||!finite(bottom)||right>plate.maximum_x||bottom>plate.maximum_z) continue;
+                WorldBox candidate=source;
+                candidate.minimum[0]=x; candidate.maximum[0]=right;
+                candidate.minimum[2]=z; candidate.maximum[2]=bottom;
+                bool available=true;
+                for(const auto& other:occupied) {
+                    if(!charge()) return fail(ErrorCode::limit_exceeded,"packing work budget exceeded");
+                    if(!separated_on_ground(candidate,other,request.clearance)) { available=false; break; }
+                }
+                if(available) { placed=candidate; break; }
+            }
+        }
+        if(!placed) return fail(ErrorCode::invalid_argument,"no safe placement found on the plate");
+        auto current=world(s,request.members[i]); if(!current) return std::unexpected(current.error());
+        current->matrix[3]+=placed->minimum[0]-source.minimum[0];
+        current->matrix[7]+=request.height-source.minimum[1];
+        current->matrix[11]+=placed->minimum[2]-source.minimum[2];
+        const auto* node=find(s,request.members[i]);
+        auto parent=world(s,node->parent); if(!parent) return std::unexpected(parent.error());
+        auto inv=inverse(*parent); if(!inv) return std::unexpected(inv.error());
+        auto local=multiply(*inv,*current);
+        if(!valid(local)) return fail(ErrorCode::invalid_argument,"packed transform overflow");
+        replacements.push_back(local);
+        occupied.push_back(*placed);
+    }
+    for(std::size_t i=0;i<request.members.size();++i) {
+        find(s,request.members[i])->local=replacements[i];
+        touched.push_back(request.members[i]);
+    }
+
+    // Converting a distant world position to a local translation can lose
+    // significant digits. Recompute the actual detached scene before commit:
+    // a plausible proposal is never sufficient evidence of a safe placement.
+    std::vector<std::optional<WorldBox>> actual(request.members.size());
+    for(const auto& object:s.objects) {
+        if(!charge()) return fail(ErrorCode::limit_exceeded,"packing verification budget exceeded");
+        if(object.geometry.empty()) continue;
+        std::optional<std::size_t> owner;
+        for(std::size_t i=0;i<request.members.size();++i) {
+            if(!charge()) return fail(ErrorCode::limit_exceeded,"packing verification budget exceeded");
+            if(is_descendant(s,object.id,request.members[i])) { owner=i; break; }
+        }
+        if(!owner) continue;
+        auto matrix=world(s,object.id); if(!matrix) return std::unexpected(matrix.error());
+        auto bounds=world_box(object,*matrix); if(!bounds) return std::unexpected(bounds.error());
+        auto& aggregate=actual[*owner];
+        if(!aggregate) aggregate=*bounds;
+        else for(int axis=0;axis<3;++axis) {
+            aggregate->minimum[axis]=std::min(aggregate->minimum[axis],bounds->minimum[axis]);
+            aggregate->maximum[axis]=std::max(aggregate->maximum[axis],bounds->maximum[axis]);
+        }
+    }
+    occupied.resize(obstacle_count);
+    for(const auto& item:actual) {
+        if(!item) return fail(ErrorCode::missing_bounds,"packed subtree contains no geometry");
+        const auto& box=*item;
+        const double height_error=std::abs(box.minimum[1]-request.height);
+        const double height_scale=std::max({1.0,std::abs(box.minimum[1]),std::abs(request.height)});
+        if(box.minimum[0]<plate.minimum_x || box.maximum[0]>plate.maximum_x ||
+           box.minimum[2]<plate.minimum_z || box.maximum[2]>plate.maximum_z ||
+           !finite(height_error) || height_error>64*std::numeric_limits<double>::epsilon()*height_scale)
+            return fail(ErrorCode::invalid_argument,"packed bounds cannot be represented safely");
+        for(const auto& other:occupied) {
+            if(!charge()) return fail(ErrorCode::limit_exceeded,"packing verification budget exceeded");
+            if(!separated_on_ground(box,other,request.clearance))
+                return fail(ErrorCode::invalid_argument,"packed bounds overlap after rounding");
+        }
+        occupied.push_back(box);
+    }
+    return {};
+}
 Result change(Scene& s,const SetPaintTargets& x,std::vector<Id>& touched,std::vector<Id>&) {
     for(const auto& t:s.paint_targets) touched.push_back(t.object);
     s.paint_targets=x.targets; for(const auto& t:x.targets) touched.push_back(t.object); return {};
@@ -173,6 +357,11 @@ std::expected<Transform,Error> world_transform(const Scene& scene,Id id) {
     return world(scene,id);
 }
 std::expected<Change,Error> apply(const Scene& input,const Command& command) {
+    // Check the caller's scene-size authority before the existing hierarchy
+    // validator allocates or traverses the scene for a packing request.
+    if(const auto* pack=std::get_if<PackOnGround>(&command);
+       pack && (!pack->maximum_nodes || input.objects.size()>pack->maximum_nodes))
+        return std::unexpected(Error{ErrorCode::limit_exceeded,"packing scene-size budget exceeded"});
     if(auto valid_input=validate(input); !valid_input) return std::unexpected(valid_input.error());
     if(input.revision==std::numeric_limits<std::uint64_t>::max()) return std::unexpected(Error{ErrorCode::limit_exceeded,"revision exhausted"});
     Change out{input,{},{}};

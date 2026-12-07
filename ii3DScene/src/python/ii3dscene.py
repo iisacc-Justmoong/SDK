@@ -9,6 +9,14 @@ class _Command(C.Structure):
     """One borrowed C command; arrays must outlive the synchronous native call."""
     _fields_ = [("operation", C.c_uint32), ("id", C.c_uint64), ("parent", C.c_uint64), ("flag", C.c_int), ("has_bounds", C.c_int), ("matrix", C.c_double*16), ("minimum", C.c_double*3), ("maximum", C.c_double*3), ("height", C.c_double), ("geometry", C.c_char_p), ("ids", C.POINTER(C.c_uint64)), ("id_count", C.c_size_t), ("targets", C.POINTER(_Target)), ("target_count", C.c_size_t)]
 
+class _GroundPack(C.Structure):
+    """Packing values and borrowed IDs, retained by Python for the call."""
+    _fields_ = [("ids", C.POINTER(C.c_uint64)), ("id_count", C.c_size_t),
+                ("minimum_x", C.c_double), ("maximum_x", C.c_double),
+                ("minimum_z", C.c_double), ("maximum_z", C.c_double),
+                ("height", C.c_double), ("clearance", C.c_double),
+                ("maximum_nodes", C.c_size_t), ("maximum_comparisons", C.c_size_t)]
+
 class _Object(C.Structure):
     """Snapshot row whose geometry pointer is copied before scene mutation."""
     _fields_ = [("id", C.c_uint64), ("parent", C.c_uint64), ("kind", C.c_int), ("has_bounds", C.c_int), ("matrix", C.c_double*16), ("minimum", C.c_double*3), ("maximum", C.c_double*3), ("geometry", C.c_char_p)]
@@ -37,6 +45,8 @@ class Scene:
         lib.ii3dscene_destroy.argtypes = [C.c_void_p]
         lib.ii3dscene_apply.argtypes = [C.c_void_p, C.POINTER(_Command), C.POINTER(C.c_char_p)]
         lib.ii3dscene_apply.restype = C.c_int
+        lib.ii3dscene_pack.argtypes = [C.c_void_p, C.POINTER(_GroundPack), C.POINTER(C.c_char_p)]
+        lib.ii3dscene_pack.restype = C.c_int
         lib.ii3dscene_revision.argtypes = [C.c_void_p]; lib.ii3dscene_revision.restype = C.c_uint64
         lib.ii3dscene_object_count.argtypes = [C.c_void_p]; lib.ii3dscene_object_count.restype = C.c_size_t
         lib.ii3dscene_object_at.argtypes = [C.c_void_p,C.c_size_t,C.POINTER(_Object)]; lib.ii3dscene_object_at.restype = C.c_int
@@ -59,7 +69,7 @@ class Scene:
     def __del__(self):
         if getattr(self,"_handle",None): self.close()
 
-    def execute(self, operation, *, id=0, parent=0, group=False, preserve_world=True, matrix=_IDENTITY, geometry="", bounds=None, members=(), height=0, targets=()):
+    def execute(self, operation, *, id=0, parent=0, group=False, preserve_world=True, matrix=_IDENTITY, geometry="", bounds=None, members=(), height=0, targets=(), plate=None, clearance=0, maximum_nodes=0, maximum_comparisons=0):
         """Execute one edit or read-only query; failures preserve the scene.
 
         ``snapshot`` returns Python-owned state, ``world_transform`` resolves an
@@ -81,6 +91,18 @@ class Scene:
                 t=_Target(); lib.ii3dscene_target_at(self._handle,i,C.byref(t))
                 selected.append(dict(object=t.object,geometry=t.geometry.decode("utf-8"),surface=t.surface.decode("utf-8"),material_slot=t.material_slot,uv_set=t.uv_set))
             return dict(revision=lib.ii3dscene_revision(self._handle),objects=objects,paint_targets=selected)
+        if operation=="pack_on_ground":
+            if plate is None or len(plate)!=4: raise ValueError("plate must contain minimum and maximum X and Z")
+            size_bits=C.sizeof(C.c_size_t)*8
+            _integer(maximum_nodes,size_bits); _integer(maximum_comparisons,size_bits)
+            if len(members)>maximum_nodes: raise ValueError("packing selection exceeds its size allowance")
+            for member in members: _integer(member,64)
+            ids=(C.c_uint64*len(members))(*members)
+            request=_GroundPack(ids,len(members),*plate,height,clearance,maximum_nodes,maximum_comparisons)
+            error=C.c_char_p()
+            if not self._lib.ii3dscene_pack(self._handle,C.byref(request),C.byref(error)):
+                raise ValueError(error.value.decode("utf-8") if error.value else "scene failure")
+            return {kind:[getattr(self._lib,"ii3dscene_"+kind+"_at")(self._handle,i) for i in range(getattr(self._lib,"ii3dscene_"+kind+"_count")(self._handle))] for kind in ("touched","removed")}
         if operation not in _OPERATIONS: raise ValueError("unknown scene operation")
         if len(matrix)!=16: raise ValueError("matrix must have 16 elements")
         _integer(id,64); _integer(parent,64)

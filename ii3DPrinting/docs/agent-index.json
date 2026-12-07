@@ -28,7 +28,7 @@
       "document_id": "urn:iisacc:document:d83608a184b727dffea342a4d34f3e7c23f7a225c19c33e8229c1fc11d925af0",
       "source": "docs/contract.md",
       "agent_json": "docs/contract.agent.json",
-      "source_sha256": "ac1e571de47779d17674611cdf916420df7d46bccc9263d491415f8e4b8ff9cb",
+      "source_sha256": "fefbcb48d231bb7e2555d9af5bdd417f61ee871b69b0da513bafb6e0d20f959b",
       "role": "contract"
     }
   ],

@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <expected>
 #include <optional>
@@ -7,7 +8,9 @@
 #include <variant>
 #include <vector>
 
-namespace ii::scene {
+// The 3D value graph is independent of iiSDKCore's stateful ii::scene::Scene.
+// A distinct namespace lets clients include and use both APIs in one program.
+namespace ii::scene3d {
 // IDs are supplied and owned by the application; zero denotes no parent.
 using Id = std::uint64_t;
 // A finite affine transform: row-major storage, column vectors and +Y up.
@@ -38,9 +41,24 @@ struct Group { Id id{}; std::vector<Id> members; };
 struct Ungroup { Id id{}; };
 // Translate a subtree so its supplied world-space bounding enclosure touches Y.
 struct Ground { Id id{}; double height{}; };
+// A caller-owned finite X/Z plate. Coordinates use the same world units as
+// the scene; neither a device nor any ambient print settings are consulted.
+struct GroundPlate { double minimum_x{}, maximum_x{}, minimum_z{}, maximum_z{}; };
+// Pack the selected non-overlapping subtrees as one transaction. The caller
+// grants finite scene and comparison budgets, keeps the request alive until
+// return, and publishes or discards the returned detached scene. Unselected
+// geometry acts as an obstacle; missing bounds or a failed search is an error.
+// Packing translates roots without changing hierarchy, rotation, scale or
+// asset ownership. It does not guarantee a globally optimal arrangement.
+struct PackOnGround {
+    std::vector<Id> members;
+    GroundPlate plate;
+    double height{}, clearance{};
+    std::size_t maximum_nodes{}, maximum_comparisons{};
+};
 // Atomically replace the selection; each target must match an extant asset.
 struct SetPaintTargets { std::vector<SurfaceTarget> targets; };
-using Command = std::variant<Insert,Erase,SetTransform,SetGeometry,Reparent,Group,Ungroup,Ground,SetPaintTargets>;
+using Command = std::variant<Insert,Erase,SetTransform,SetGeometry,Reparent,Group,Ungroup,Ground,SetPaintTargets,PackOnGround>;
 // Codes are stable categories; message gives a human-readable failure reason.
 enum class ErrorCode { invalid_scene, invalid_argument, missing_object, duplicate_id, cycle, singular_transform, missing_bounds, limit_exceeded };
 struct Error { ErrorCode code; std::string message; };
@@ -55,3 +73,9 @@ struct Change { Scene scene; std::vector<Id> touched, removed; };
 // It performs no mutation or external access and returns missing/overflow errors.
 [[nodiscard]] std::expected<Transform,Error> world_transform(const Scene&, Id);
 }
+
+// Source migration aid for clients that do not use iiSDKCore's scene API.
+// The old alias is deliberately opt-in because it cannot coexist with that API.
+#if defined(II3DSCENE_ENABLE_LEGACY_NAMESPACE)
+namespace ii { namespace scene = scene3d; }
+#endif

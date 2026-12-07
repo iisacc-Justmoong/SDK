@@ -8,7 +8,7 @@ ii::printing3d::Vec3 vec(ii3dprinting_vec3 v) {return {v.x,v.y,v.z};}
 ii3dprinting_vec3 cvec(ii::printing3d::Vec3 v) {return {v.x,v.y,v.z};}
 int fail(int* code,char* out,size_t cap,int value,const char* why) {if(code)*code=value;if(out&&cap){auto n=std::min(cap-1,std::strlen(why));std::memcpy(out,why,n);out[n]=0;}return 0;}
 }
-extern "C" int ii3dprinting_prepare(const ii3dprinting_request* in,ii3dprinting_vec3* out,size_t count,ii3dprinting_vec3 bounds[2],int* code,char* err,size_t cap) {
+extern "C" int ii3dprinting_prepare_with_work_limit(const ii3dprinting_request* in,size_t max_shell_tests,ii3dprinting_vec3* out,size_t count,ii3dprinting_vec3 bounds[2],int* code,char* err,size_t cap) {
     if(code) *code=0;
     if(err&&cap) err[0]=0;
     if(!in||!out||!bounds||(in->vertex_count&&!in->vertices)||(in->triangle_count&&!in->triangles)) return fail(code,err,cap,1,"null input or output");
@@ -17,7 +17,7 @@ extern "C" int ii3dprinting_prepare(const ii3dprinting_request* in,ii3dprinting_
     if(in->vertex_count>in->max_vertices||in->triangle_count>in->max_triangles) return fail(code,err,cap,2,"mesh exceeds input limits");
     try {
         using namespace ii::printing3d;
-        Request request; request.unit=static_cast<Unit>(in->unit);request.device=vec(in->device);request.placement_mm=vec(in->placement_mm);request.max_vertices=in->max_vertices;request.max_triangles=in->max_triangles;
+        Request request; request.unit=static_cast<Unit>(in->unit);request.device=vec(in->device);request.placement_mm=vec(in->placement_mm);request.max_vertices=in->max_vertices;request.max_triangles=in->max_triangles;request.max_shell_tests=max_shell_tests;
         for(size_t i=0;i<in->vertex_count;++i) request.mesh.vertices.push_back(vec(in->vertices[i]));
         for(size_t i=0;i<in->triangle_count;++i) {auto t=in->triangles[i];request.mesh.triangles.push_back({t.a,t.b,t.c});}
         auto result=ii::printing3d::prepare(request);
@@ -25,6 +25,10 @@ extern "C" int ii3dprinting_prepare(const ii3dprinting_request* in,ii3dprinting_
         for(size_t i=0;i<result->mesh_mm.vertices.size();++i)out[i]=cvec(result->mesh_mm.vertices[i]);
         bounds[0]=cvec(result->minimum_mm);bounds[1]=cvec(result->maximum_mm);return 1;
     } catch(const std::exception& e) {return fail(code,err,cap,1,e.what());} catch(...) {return fail(code,err,cap,1,"unknown printing failure");}
+}
+
+extern "C" int ii3dprinting_prepare(const ii3dprinting_request* in,ii3dprinting_vec3* out,size_t count,ii3dprinting_vec3 bounds[2],int* code,char* err,size_t cap) {
+    return ii3dprinting_prepare_with_work_limit(in,ii::printing3d::Request{}.max_shell_tests,out,count,bounds,code,err,cap);
 }
 
 extern "C" int ii3dprinting_validate_delivery(const ii3dprinting_delivery* in,ii3dprinting_delivery_summary* out,int* code,char* err,size_t cap) {

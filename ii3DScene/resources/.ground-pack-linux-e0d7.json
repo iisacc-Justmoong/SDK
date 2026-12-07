@@ -1,0 +1,39 @@
+{
+  "cmake": "cmake",
+  "configuration": "Release",
+  "deploy": false,
+  "jobs": 2,
+  "kits": [
+    {
+      "id": "linux-x64",
+      "platform": "linux",
+      "generator": "Ninja",
+      "toolchain": "/Volumes/Workspace/SDK/iiSDKBuilder/resources/.congregation-linux-sysroot-e0d7/linux-wayland-x86_64.cmake",
+      "prefixes": [
+        "/Volumes/Workspace/SDK/iiSDKCore/build/congregation-linux-cross-e0d7/kits/linux-x64/Release/prefix/iiSDKCore"
+      ],
+      "cache": {}
+    }
+  ],
+  "mode": "library",
+  "parallelKits": 1,
+  "projectBuildDirectory": false,
+  "run": false,
+  "schema": 1,
+  "sdkRoot": "/Volumes/Workspace/SDK",
+  "sdks": [],
+  "timeoutSeconds": 14400,
+  "project": {
+    "name": "ii3DScene",
+    "source": "/Volumes/Workspace/SDK/ii3DScene",
+    "targets": [
+      "all"
+    ],
+    "cache": {
+      "BUILD_TESTING": "ON",
+      "BUILD_SHARED_LIBS": "ON",
+      "II3DSCENE_BUILD_PYTHON": "ON",
+      "iiSDKCore_DIR": "/Volumes/Workspace/SDK/iiSDKCore/build/congregation-linux-cross-e0d7/kits/linux-x64/Release/prefix/iiSDKCore/lib/cmake/iiSDKCore"
+    }
+  }
+}

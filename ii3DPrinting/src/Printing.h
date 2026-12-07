@@ -15,10 +15,12 @@ struct Vec3 { double x{},y{},z{}; };
 struct Mesh { std::vector<Vec3> vertices; std::vector<std::array<std::uint32_t,3>> triangles; };
 // Input units are never inferred. All output coordinates and device sizes are mm.
 enum class Unit { millimetre, centimetre, metre, inch };
-// device and placement_mm are in mm; limits bound allocations before topology work.
+// device and placement_mm are in mm; limits bound allocations and the shell
+// containment comparisons used to recognize enclosed cavities.
 struct Request {
     Mesh mesh; Unit unit{Unit::millimetre}; Vec3 device,placement_mm;
     std::size_t max_vertices{10000000},max_triangles{20000000};
+    std::size_t max_shell_tests{100000000};
 };
 // Artifact is an owned millimetre mesh suitable for an external encoder.
 struct Artifact { Mesh mesh_mm; Vec3 minimum_mm,maximum_mm; };
@@ -38,6 +40,8 @@ struct DeliverySummary { std::size_t file_count{},byte_count{}; };
 [[nodiscard]] std::expected<DeliverySummary,Error> validate_delivery(const Delivery&);
 // Validates and prepares a single mesh without filesystem, printer or ambient
 // access. Input is never modified; ownership of the returned artifact is local
-// to the caller. Self-intersection and material printability are not certified.
+// to the caller. Closed inward shells are accepted only when enclosed by a
+// correctly oriented outer shell. Self-intersection and material printability
+// are not certified.
 [[nodiscard]] std::expected<Artifact,Error> prepare(const Request&);
 }

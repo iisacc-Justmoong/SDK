@@ -2,7 +2,7 @@
 
 A C++23 value-based editing scene for stable object IDs, parent-child relations, affine transforms, grouping, grounding and surface-paint targets. Geometry stays in caller-owned assets; grouping never merges meshes. The application owns the scene, schedules edits, and forwards returned revision and changed IDs to its observers.
 
-`ii::scene::apply` validates an input scene and returns a new scene or a detailed error without modifying the input. `world_transform` resolves a node's world matrix. See [the contract](docs/contract.md) for bounds, coordinate and lifetime rules and [the mesh-processing decision](docs/mesh-processing-decision.md) for the separate topology boundary.
+`ii::scene3d::apply` validates an input scene and returns a new scene or a detailed error without modifying the input. `world_transform` resolves a node's world matrix. The distinct `ii::scene3d` namespace permits simultaneous use of iiSDKCore's `ii::scene::Scene`. Version 0.3 changes C++ symbol names: rebuild C++ consumers and migrate to `ii::scene3d`; consumers that do not also use the Core scene can temporarily define `II3DSCENE_ENABLE_LEGACY_NAMESPACE` before including the module. The C and Python APIs retain their existing names. See [the contract](docs/contract.md) for bounds, coordinate and lifetime rules and [the mesh-processing decision](docs/mesh-processing-decision.md) for the separate topology boundary. [Ground packing](docs/ground-packing.md) documents bounded placement, the C and Python interfaces, and the current verification.
 
 Use iiSDKBuilder and the installed iiSDKCore Contracts component:
 

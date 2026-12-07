@@ -1,0 +1,68 @@
+{
+  "cmake": "cmake",
+  "configuration": "Release",
+  "deploy": false,
+  "jobs": 2,
+  "kits": [
+    {
+      "androidAbi": "arm64-v8a",
+      "androidApi": 24,
+      "architecture": "arm64",
+      "cache": {},
+      "environment": {},
+      "generator": "Ninja",
+      "id": "macos",
+      "platform": "macos",
+      "prefixes": [
+        "/Users/ymy/.local/SDK/iiSDKCore"
+      ],
+      "sysroot": "",
+      "target": {
+        "adapter": "",
+        "artifact": "",
+        "board": "",
+        "commands": [],
+        "constraints": [],
+        "deploy": [],
+        "expectedOutput": "",
+        "family": "",
+        "foundation": "",
+        "monitor": false,
+        "part": "",
+        "port": "",
+        "profile": "",
+        "properties": {},
+        "run": [],
+        "runner": "",
+        "sources": [],
+        "system": "",
+        "tool": "",
+        "top": "",
+        "verify": []
+      },
+      "toolchain": ""
+    }
+  ],
+  "mode": "library",
+  "parallelKits": 1,
+  "projectBuildDirectory": false,
+  "run": false,
+  "schema": 1,
+  "sdkRoot": "/Volumes/Workspace/SDK",
+  "sdks": [],
+  "timeoutSeconds": 14400,
+  "project": {
+    "name": "ii3DScene",
+    "source": "/Volumes/Workspace/SDK/ii3DScene",
+    "targets": [
+      "all"
+    ],
+    "cache": {
+      "BUILD_TESTING": "ON",
+      "BUILD_SHARED_LIBS": "ON",
+      "II3DSCENE_BUILD_PYTHON": "ON",
+      "CMAKE_OSX_DEPLOYMENT_TARGET": "12.0",
+      "iiSDKCore_DIR": "/Users/ymy/.local/SDK/iiSDKCore/lib/cmake/iiSDKCore"
+    }
+  }
+}

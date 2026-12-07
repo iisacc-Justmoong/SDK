@@ -2,6 +2,22 @@
 
 기준일: 2026-11-25. Congregation의 글로벌 메뉴에서 당시 비활성인 명령과 비어 있던 하위 메뉴를 기능별로 나열하고, 각 기능의 주 담당 모듈과 함께 구성할 모듈을 정리했다. [메뉴 정의](../../../../Product/Congregation/App/Application/AppMenu.h)와 [기존 모듈별 배정 문서](../../../../Product/Congregation/docs/GLOBAL_MENU_SDK_ALLOCATION.md)를 기준으로 작성했다.
 
+## 2026-12-07 작업 트리의 기능별 구성
+
+아래는 이번 작업의 실제 소스 연결이다. 연결은 빌드·자동 검사 또는 플랫폼별 GUI 동작이 검증되었다는 뜻이 아니다. 상세 상태와 데이터 제한은 [제품 구현 기록](../../../../Product/Congregation/docs/GLOBAL_MENU_IMPLEMENTATION.md), 상세 조작 화면이 필요한 제외 명령은 [보류 목록](../../../../Product/Congregation/docs/GLOBAL_MENU_UI_DEFERRALS.md)을 따른다.
+
+| 기능 | 작업 소스의 구성과 책임 |
+| --- | --- |
+| 파일 열기·최근 문서·저장·되돌리기·인쇄 | 제품 문서 명령이 `iiDocumentSession`, `iiSharedCanvas`, `iiFileProvider`, `iiVisualCodec`, `iiPrint`를 조합한다. |
+| 선택·래스터 편집·레이어·이력 | 제품 `Artwork`가 `iiSharedCanvas`, `iiPaintEngine`, `iiGraphicAdjust`, `iiGUI`의 클립보드를 조합한다. 원본과 이력은 캔버스 문서가 소유한다. |
+| 색상 모드·교정·별색 | `iiColorManager`가 ICC와 고정밀 샘플 변환을 제공하고 `iiSharedCanvas`가 색상·마스크·채널을 보존한다. 제품은 변환과 사용자 확인을 조합한다. |
+| 확대·안내선·스냅·슬라이스 | 제품 캔버스 뷰와 스냅 계산이 `iiSharedCanvas`의 기하와 문서 데이터를 사용한다. `iiViewport`는 아래 표의 제안 이름이다. |
+| 타임라인·시퀀스 | 제품 타임라인이 `iiSharedCanvas`의 타임라인·프레임 데이터, `iiTimelineRender`, `iiAudioProcessing`, `iiDeviceMultimedia`를 조합한다. 원본 모니터와 트림 화면은 보류한다. |
+| 3D 메시·장면·인쇄 준비 | `iiVisualCodec`의 Geometry·Asset3D, `ii3DScene`, `ii3DRender`, `ii3DPrinting`을 제품이 조합한다. 기하 연산과 실제 인쇄 장치 전송은 별개이다. |
+| 스크립트와 에이전트 접근 | 제품 스크립트 실행기와 기존 제품 에이전트 인터페이스를 사용한다. 아래의 `iiAutomation`, `iiAgentApplicationInterface`는 제안 이름이며 별도 SDK가 이 기능을 구현했다는 의미가 아니다. |
+
+아래의 기존 표는 기능별 배정과 향후 분리 후보를 보존한다. 별표 유무만으로 현재 구현 상태를 판정하지 않는다.
+
 2026-12-03 기준 아래 표는 배정 당시의 기능 목록이며 현재 미구현 목록은 아니다. `Toggle Last State`, `Select > All`·`Reselect`, `View > 100%`·`200%`·`Fit Artboard on Screen`·`Show > Grid`·`Extras`, `Sequence > Zoom In`·`Zoom Out`은 Congregation에 연결됐다. `Image > Auto Tone`·`Auto Contrast`·`Auto Color`·`Reveal All`, `Layer > Flatten Image`·`Merge Layers`·`Merge Visible`·`Copy CSS`·`Copy SVG`, `File > Revert`, `Image > Crop`, `Image > Image Rotation`의 고정 회전·반전, `Layer > Rename Layer`, `Layer > Arrange`의 네 방향과 `Layer > Layer Mask`의 표시·숨김 생성·삭제·활성화도 제품에 연결됐다. 실제 구현·검증은 [제품 런타임 문서](../../../../Product/Congregation/docs/NATIVE_RUNTIME.md), 이번 목표에서 상세 조작 화면 때문에 제외한 항목은 [보류 목록](../../../../Product/Congregation/docs/GLOBAL_MENU_UI_DEFERRALS.md)을 따른다. 별표는 배정 당시의 신규 제안 표기이며 현재 소스 현황은 아래 기록을 따른다.
 
 아래 211행은 당시 비활성 명령 162개와 빈 하위 메뉴 49개이다. **†**는 당시 `No commands available`만 있던 하위 메뉴로, 세부 기능이 정해지지 않았으므로 배정이 잠정적이다. Help의 `Help unavailable`은 상태 행으로 별도 기록한다. 당시 활성 상태이지만 불완전했던 경로도 별도 표에 둔다.
@@ -282,7 +298,9 @@
 | --- | --- | --- |
 | 도움말: 현재 `Help unavailable` 상태만 표시 | `iiHelp`* | — |
 
-## 활성화되어 있지만 불완전한 기능
+## 배정 당시 활성화되어 있었지만 불완전했던 기능
+
+다음 표는 2026-11-25 조사 당시의 기록이다. 현재 지원 범위는 이 문서 맨 위의 2026-12-07 구성과 제품 구현 기록을 따른다.
 
 | 기능과 현재 제한 | 주 담당 | 협력 모듈 |
 | --- | --- | --- |
@@ -304,13 +322,13 @@
 - [Congregation의 Layer Mask 계약](../../../../Product/Congregation/docs/MASK_WORKFLOW.md)처럼 글로벌 메뉴가 비어 있어도 앱의 다른 경로에 기능이 있을 수 있다.
 - 이 문서는 소스 기반의 배정 제안이다. 앱을 실행하여 메뉴를 조작하거나 각 플랫폼에서 실제 동작을 검증한 결과는 아니다.
 
-Congregation의 `Layer > Vector Mask` 전체 표시·숨김·제거·활성 전환은 iiSharedCanvas 벡터 자산과 마스크를 사용하며 공유 자산을 보존하고 실행 취소할 수 있다. 경로 선택에 필요한 Current Path는 미구현이다. 제품의 헤드리스 검사 결과와 플랫폼별 검증은 Congregation 계약 문서를 따른다.
+Congregation의 `Layer > Vector Mask` 전체 표시·숨김·제거·활성 전환과 현재 작업 경로에서 마스크 생성은 iiSharedCanvas 벡터 자산과 마스크를 사용한다. 공유 자산 보존 및 이력과 플랫폼별 검증은 Congregation 계약 문서를 따른다.
 
-Congregation의 `Edit > Purge > Histories`는 앱 소유 실행 이력을 정리하며 문서와 파일을 변경하지 않는다. 여러 열린 문서의 이력을 일괄 정리하며 나머지 Purge 항목은 별도 작업이다.
+Congregation의 `Edit > Purge > Histories`는 앱 소유 실행 이력을 정리하며 문서와 파일을 변경하지 않는다. 여러 열린 문서의 이력을 일괄 정리하며 클립보드·비디오 캐시·전체 정리는 각각 소유 범위와 확인 조건을 적용한다.
 
 2026-12-04 현재 당시 별표로 제안된 모듈 중 `ii3DPrinting`, `ii3DRender`, `ii3DScene`, `iiAudioProcessing`, `iiAutomation`, `iiCommandRegistry`, `iiDocumentSession`, `iiDocumentVariables`, `iiPresetManager`, `iiPrint`, `iiSpeechRecognition`, `iiTextServices`, `iiTimelineRender`의 SDK 소스와 CMake 프로젝트가 존재한다. `iiHelp`, `iiMeshProcessing`, `iiViewport`는 같은 위치에서 프로젝트를 확인하지 못했다. 소스의 존재만으로 설치, 플랫폼별 검증 또는 Congregation 메뉴 연결을 뜻하지 않는다.
 
-Congregation의 `Select > Isolate Layers`는 문서 가시성을 바꾸지 않는 선택 레이어 목록 필터다. 여러 시각 행 선택을 지원하며 그룹 자체 선택은 아직 지원하지 않는다.
+Congregation의 `Select > Isolate Layers`는 문서 가시성을 바꾸지 않는 선택 레이어·그룹 목록 필터다. 여러 시각 행과 그룹 자체 선택을 지원한다.
 
 Congregation의 `Select > Deselect Layers`는 선택 집합과 활성 레이어 및 마스크 편집 대상을 해제하며 픽셀 선택·문서·Undo/Redo 이력을 보존한다.
 
@@ -318,27 +336,27 @@ Congregation의 `Select > Find Layers` 이름 필터는 데스크톱 `iiTextServ
 
 Congregation의 `View > Show > Selection Edges`는 캔버스 선택 오버레이의 창별 표시 선호를 사용한다. 기존 픽셀 선택 및 문서 이력을 보존하며 새 선택에서는 경계 표시를 복원한다.
 
-Congregation `Select > All Layers`는 세션 선택 집합으로 구현되어 일괄 이동·검증된 병합과 Isolate Layers에 전달된다. 임의의 다중 행·그룹 선택과 일부 다중 대상 명령은 아직 지원하지 않는다.
+Congregation `Select > All Layers`는 세션 선택 집합으로 구현되어 일괄 이동·검증된 병합과 Isolate Layers에 전달된다. 시각 레이어의 다중 행 선택을 지원하고 그룹 선택은 별도의 창 상태로 관리한다. 명령마다 지원하는 대상이 다르다.
 
-Congregation의 `Edit > Transform` 고정 회전·반전은 선택된 지원 정적 레이어를 앱의 경계 계획과 `iiSharedCanvas` 편집 트랜잭션으로 처리한다. 픽셀 선택·마스크 및 일부 특수 레이어 대상은 아직 미구현이다.
+Congregation의 `Edit > Transform` 고정 회전·반전은 활성 픽셀 선택, 래스터 마스크 또는 지원되는 전체 레이어를 앱의 대상별 계획과 `iiSharedCanvas` 편집 트랜잭션으로 처리한다. 일부 특수 레이어와 정확한 변형 중심을 구할 수 없는 독립 벡터 경로 조합은 거부한다. 기존 전체 레이어 API와 메뉴·에이전트 대상 분기의 차이는 제품 구현 기록을 따른다.
 
 `View > Flip Horizontal`은 현재 Congregation의 창별 캔버스 표시·입력 및 독립 에이전트 세션에 구현되어 있다. `iiViewport`는 향후 책임 배정이며 별도의 구현된 SDK 모듈을 뜻하지 않는다.
 
-`Layer > Layer Mask > Apply`의 제한된 정적 비트맵 경로는 Congregation에서 구현했으며, 범용 래스터·애니메이션 마스크 처리의 iiSharedCanvas 배정은 계속 남아 있다.
+`Layer > Layer Mask > Apply`는 Congregation의 정적·애니메이션 비트맵과 비디오 프레임 소스 경로에 연결되어 있다. 마스크 좌표·농도·페더를 적용하고 변경을 한 이력으로 게시한다. 활성 필터 등 안전하게 처리할 수 없는 조합은 거부한다. 각 입력의 자동 검증 범위는 제품의 `docs/LAYER_MASK_COMMANDS.md`를 따른다.
 
 `Layer > Layer Mask > From Transparency`의 제한된 정적 비트맵 경로는 Congregation에서 구현했다. 애니메이션이나 효과가 있는 레이어를 포함한 범용 변환은 남아 있다.
 
 `View > Pixel Aspect Ratio` 기본 프리셋의 문서 메타데이터는 iiSharedCanvas를 사용하며 창별 `Pixel Aspect Ratio Correction`은 현재 Congregation 구현이다. iiViewport는 제안 모듈이며 구현된 SDK로 간주하지 않는다. 사용자 프리셋 생성·삭제·초기화는 구현했고 자석 올가미의 두 축 보정은 남아 있다.
 
-Congregation의 `Layer > Link Layers`와 `Select Linked Layers`는 iiSharedCanvas의 레이어 연결 관계를 사용해 시각 레이어에 연결됐다. 그룹 자체 연결과 다중 대상 대화형 변형은 아직 남아 있다. 제품별 검증 범위는 Congregation의 `docs/LAYER_LINK_COMMANDS.md`를 따른다.
+Congregation의 `Layer > Link Layers`와 `Select Linked Layers`는 iiSharedCanvas의 문서 저장 관계를 사용해 시각 레이어와 그룹을 연결한다. 그룹 마스크와 숨겨진 자손을 포함한 이동·고정 변형은 함께 수행한다. 다중 대상의 대화형 변형은 상세 조작 화면 보류 대상이다. 제품별 검증 범위는 Congregation의 `docs/LAYER_LINK_COMMANDS.md`를 따른다.
 
-Congregation의 `Layer > Align` 및 `Distribute` 정적 레이어 경로는 iiSharedCanvas의 정렬·분포 계산과 제품의 내용 경계 측정을 조합한다. 그룹·애니메이션·효과와 마스크 가시 경계는 미지원이며 제품별 계약은 `docs/LAYER_ALIGNMENT.md`를 따른다.
+Congregation의 `Layer > Align` 및 `Distribute`는 iiSharedCanvas의 정렬·분포 계산과 제품의 현재 프레임 내용 경계 측정을 조합한다. 선택한 그룹과 레이어를 각각 하나의 대상으로 계산하며 그룹의 자손과 마스크를 함께 이동한다. 경계 근사와 연결 충돌은 제품별 `docs/LAYER_ALIGNMENT.md` 계약을 따른다.
 
 2026-12-04 제품의 `File > Save a Copy…`는 `.iisc`, 지원 래스터 형식과 PSD 사본을 메뉴 및 독립 에이전트에 연결했다. 형식·손실 경고는 제품의 [사본 저장 계약](../../../../Product/Congregation/docs/FILE_SAVE_COPY.md)과 [검증 범위](../../../../Product/Congregation/docs/NATIVE_VERIFICATION.md)를 따른다.
 
 2026-12-04 제품의 `Image > Image Rotation > Arbitrary…`는 iiSharedCanvas 회전 계획을 사용하는 각도·방향 입력과 독립 에이전트를 연결했다. 지원 범위 및 검증은 제품의 [이미지 회전 계약](../../../../Product/Congregation/docs/IMAGE_ORIENTATION_MENU.md)을 따른다.
 
-2026-12-04 제품의 레이어 그룹 메뉴와 패널은 iiSharedCanvas 그룹 관계 및 이력에 연결되었다. 현재 지원 범위와 계속 구현할 제한은 제품의 [레이어 그룹 계약](../../../../Product/Congregation/docs/LAYER_GROUP_COMMANDS.md)을 따른다.
+Congregation의 `Layer > Group Layers`, `Ungroup Layers`, `Arrange`는 iiSharedCanvas의 그룹 관계·행 순서·원자적 이력을 조합한다. 빈 그룹의 다른 그룹 기준 위치는 IISC 1.46으로 보존한다. 이 모듈 배정은 별도 제안 SDK가 이미 구현되었다는 뜻이 아니며, 제품 제약과 검증은 [레이어 그룹 계약](../../../../Product/Congregation/docs/LAYER_GROUP_COMMANDS.md)을 따른다.
 
 2026-12-04 제품의 `Select > Modify > Feather…`는 iiSharedCanvas의 밀집·타일 마스크 페더와 선택 이력을 메뉴 및 독립 에이전트에 연결했다. 지원 범위와 알고리즘 차이는 제품의 [선택 영역 페더 계약](../../../../Product/Congregation/docs/SELECT_MODIFY_FEATHER.md)을 따른다.
 
@@ -356,10 +374,16 @@ Congregation의 `Layer > Align` 및 `Distribute` 정적 레이어 경로는 iiSh
 
 사용자 픽셀 비율은 Congregation 설정과 iiSharedCanvas 메타데이터를 사용한다. `Render > Clouds`와 `Difference Clouds`는 iiGraphicAdjust와 iiSharedCanvas를 조합한다. 메뉴 용량은 iiGUI가 제공하며 세부 제한은 [제품 계약](../../../../Product/Congregation/docs/VIEW_PIXEL_ASPECT.md)과 [구름 필터 계약](../../../../Product/Congregation/docs/FILTER_RENDER_CLOUDS.md)을 따른다.
 
-`View > Snap`의 격자·문서 경계는 현재 Congregation의 독립 좌표 계산으로 구현했다. 안내선·레이어·슬라이스 및 별도 `iiViewport` 모듈은 아직 구현 상태로 표시하지 않는다. [제품 맞춤 계약](../../../../Product/Congregation/docs/VIEW_SNAP.md)을 따른다.
+`View > Snap`은 Congregation의 독립 좌표 계산으로 격자·문서 경계·지원되는 레이어·안내선·슬라이스를 처리한다. 별도 `iiViewport` 모듈은 향후 책임 배정이다. [제품 맞춤 계약](../../../../Product/Congregation/docs/VIEW_SNAP.md)을 따른다.
 
 `File > Print One Copy`는 현재 iiPrint 배치와 문서 사본을 사용하여 Congregation의 CUPS·Windows 어댑터에 연결했다. 상세 인쇄 화면과 실제 장치 출력 검증을 뜻하지 않는다. [제품 인쇄 계약](../../../../Product/Congregation/docs/FILE_PRINT_ONE_COPY.md)을 따른다.
 
 `View > Snap To > Layers`는 현재 iiSharedCanvas의 레이어와 투명 경계 데이터를 사용해 Congregation에 연결했다. 지원하는 콘텐츠와 실패 조건은 [제품 맞춤 계약](../../../../Product/Congregation/docs/VIEW_SNAP.md)을 따른다.
 
 `Edit > Define Brush Preset…`의 구현은 iiSharedCanvas, iiPaintEngine 및 iiPresetManager를 연결하며, 상세 동작과 아직 구현하지 않은 명령은 [제품 계약](../../../../Product/Congregation/docs/EDIT_DEFINE_BRUSH_PRESET.md)과 보류 목록을 따른다.
+
+`Sequence > Snap in Timeline`의 재생 헤드와 같은 종류의 트랙 내·트랙 간 선택 클립 맞춤은 제품이 `iiSharedCanvas` 시퀀스 모델을 투영하고 `iiGUI`의 위젯 입력 및 미리보기와 연결한다. 독립 Python·MCP 세션은 같은 이동 계획과 빈 구간 탐색을 사용하며 드래그는 기존 클립을 덮어쓰고 남은 구간의 원본 내용 시간축을 보존하며, Python·MCP는 명시적인 덮어쓰기 선택을 제공한다. `Sequence > Captions`의 기존 트랙 자막 추가·분할·합치기는 제품의 변경 계획을 `iiSharedCanvas` 시퀀스·자막 모델과 문서 이력에 연결한다. 탐색은 정확한 시퀀스 시간과 편집 프레임을 사용하고 행 표시는 제품 창 또는 독립 에이전트 세션의 상태이다. 루트 일반 텍스트 자막의 미리보기·캐시 프레임은 `iiGUI`의 UI 소유 글자 래스터와 제품 프레임 합성을 연결하고 여러 활성 트랙을 명시된 순서로 합성한다. 에이전트는 별도 소유한 비트맵을 단일 프레임 및 캐시 일괄 렌더에 주입한다. 자막 트랙 생성과 텍스트 편집 화면 및 미지원 조합은 [제품 구현 기록](../../../../Product/Congregation/docs/GLOBAL_MENU_IMPLEMENTATION.md)과 [보류 목록](../../../../Product/Congregation/docs/GLOBAL_MENU_UI_DEFERRALS.md)을 따른다.
+
+`Edit > Presets > Migrate Presets`는 제품 오케스트레이션에서 `iiPresetManager`의 이름·식별자 규칙, `iiPaintEngine` 브러시 값, `iiSharedCanvas` 패턴·도형 값과 `iiFileProvider`의 파일별 검사·원자적 게시를 조합한다. 세 카탈로그의 전체 검사는 먼저 수행하지만 전체 파일에 대한 단일 트랜잭션이나 외부 프로세스 잠금은 제공하지 않는다.
+
+2026-12-07 그룹 마스크의 소유·합성·이력·형식은 `iiSharedCanvas`가 담당하고, Congregation은 그룹 선택·메뉴와 기존 브러시 및 에이전트 호출을 연결한다. 그룹의 문서 좌표 벡터 마스크는 IISC 1.47에 저장되며 래스터 마스크와 독립적으로 소유된다. 보존 가능한 벡터 마스크만 그룹 래스터 마스크로 변환한다. 지원 제한과 현재 검증은 제품의 [마스크 명령](../../../../Product/Congregation/docs/LAYER_MASK_COMMANDS.md), [벡터 마스크 명령](../../../../Product/Congregation/docs/LAYER_VECTOR_MASK_COMMANDS.md), 모듈의 [그룹 마스크 계약](../../../iiSharedCanvas/docs/LayerGroupMasks.md)을 따른다. 이 연결은 별도의 신규 SDK가 구현되었다는 뜻이 아니다.

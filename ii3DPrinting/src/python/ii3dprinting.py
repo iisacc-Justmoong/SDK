@@ -14,19 +14,19 @@ class PreparationError(ValueError):
     """Native rejection with stable category code and a human-readable reason."""
     def __init__(self,code,message): super().__init__(message); self.code=code
 
-def prepare(library_path, vertices, triangles, *, unit, device_mm, placement_mm=(0,0,0), max_vertices=10000000, max_triangles=20000000):
+def prepare(library_path, vertices, triangles, *, unit, device_mm, placement_mm=(0,0,0), max_vertices=10000000, max_triangles=20000000, max_shell_tests=100000000):
     """Return owned millimetre vertices, triangles and bounds; retain no pointers."""
     if unit not in _UNITS: raise ValueError("unit must be mm, cm, m or in")
-    if max_vertices<=0 or max_triangles<=0: raise ValueError("limits must be positive")
+    if max_vertices<=0 or max_triangles<=0 or max_shell_tests<=0: raise ValueError("limits must be positive")
     if len(vertices)>max_vertices or len(triangles)>max_triangles: raise PreparationError(2,"mesh exceeds input limits")
     for t in triangles:
         if len(t)!=3 or any(i<0 or i>0xffffffff for i in t): raise ValueError("triangle indices must be unsigned 32-bit integers")
     vs=(_Vec*len(vertices))(*(_Vec(*v) for v in vertices)); ts=(_Triangle*len(triangles))(*(_Triangle(*t) for t in triangles))
     r=_Request(vs,len(vs),ts,len(ts),_UNITS[unit],_Vec(*device_mm),_Vec(*placement_mm),max_vertices,max_triangles)
     out=(_Vec*len(vertices))(); bounds=(_Vec*2)(); code=C.c_int(); error=C.create_string_buffer(1024)
-    lib=C.CDLL(str(library_path)); call=lib.ii3dprinting_prepare
-    call.argtypes=[C.POINTER(_Request),C.POINTER(_Vec),C.c_size_t,C.POINTER(_Vec),C.POINTER(C.c_int),C.c_char_p,C.c_size_t];call.restype=C.c_int
-    if not call(C.byref(r),out,len(out),bounds,C.byref(code),error,len(error)): raise PreparationError(code.value,error.value.decode("utf-8"))
+    lib=C.CDLL(str(library_path)); call=lib.ii3dprinting_prepare_with_work_limit
+    call.argtypes=[C.POINTER(_Request),C.c_size_t,C.POINTER(_Vec),C.c_size_t,C.POINTER(_Vec),C.POINTER(C.c_int),C.c_char_p,C.c_size_t];call.restype=C.c_int
+    if not call(C.byref(r),max_shell_tests,out,len(out),bounds,C.byref(code),error,len(error)): raise PreparationError(code.value,error.value.decode("utf-8"))
     unpack=lambda v:(v.x,v.y,v.z)
     return dict(vertices_mm=[unpack(v) for v in out],triangles=[tuple(t) for t in triangles],minimum_mm=unpack(bounds[0]),maximum_mm=unpack(bounds[1]),unit="mm",up_axis="z")
 

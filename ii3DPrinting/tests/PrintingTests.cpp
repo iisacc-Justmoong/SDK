@@ -26,6 +26,17 @@ int main() {
     vertex_touch.mesh.vertices.insert(vertex_touch.mesh.vertices.end(),{{-10,0,0},{0,-10,0},{0,0,10}});
     vertex_touch.mesh.triangles.insert(vertex_touch.mesh.triangles.end(),{{0,5,4},{0,4,6},{0,6,5},{4,5,6}});
     e=prepare(vertex_touch); CHECK(!e && e.error().code==ErrorCode::open_or_nonmanifold);
+    // An inward closed shell inside an outward shell is a printable cavity;
+    // the same shell outside the solid and an exhausted containment budget
+    // must be rejected without modifying the input mesh.
+    Request cavity=r;cavity.placement_mm={0,0,0};
+    cavity.mesh.vertices.insert(cavity.mesh.vertices.end(),{{1,1,1},{2,1,1},{1,2,1},{1,1,2}});
+    for (auto face:tetra().triangles) cavity.mesh.triangles.push_back({face[0]+4,face[2]+4,face[1]+4});
+    out=prepare(cavity);CHECK(out && out->mesh_mm.triangles.size()==8 && cavity.mesh.vertices[4].x==1);
+    auto bounded=cavity;bounded.max_shell_tests=1;e=prepare(bounded);CHECK(!e && e.error().code==ErrorCode::limit_exceeded);
+    auto outside=cavity;
+    for (std::size_t i=4;i<outside.mesh.vertices.size();++i) outside.mesh.vertices[i].x+=12;
+    e=prepare(outside);CHECK(!e && e.error().code==ErrorCode::orientation);
     std::vector<std::uint8_t> bytes{1,2,3};
     std::vector<DeliveryFile> files{{"print.stl","model/stl",bytes},{"meta/part.txt","text/plain",bytes}};
     Delivery delivery{"printer-1","print.stl",Unit::metre,UpAxis::y,files,4,10};

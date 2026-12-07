@@ -4,6 +4,8 @@
 #include <cmath>
 #include <limits>
 #include <map>
+#include <numbers>
+#include <optional>
 #include <set>
 #include <utility>
 #include <vector>
@@ -19,6 +21,38 @@ V difference(Vec3 p,Vec3 origin) {return {static_cast<long double>(p.x)-origin.x
 V cross(V a,V b) {return {a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};}
 long double dot(V a,V b) {return a.x*b.x+a.y*b.y+a.z*b.z;}
 bool finite(V a) {return std::isfinite(a.x)&&std::isfinite(a.y)&&std::isfinite(a.z);}
+struct Shell {
+    std::vector<std::size_t> faces;
+    Vec3 lo{},hi{};
+    long double volume=0;
+    std::optional<std::size_t> parent;
+};
+
+// Classify one point with normalized solid angles. No host state is accessed;
+// the borrowed vertices and faces remain unchanged. Boundary/precision cases
+// return no value so an ambiguous cavity cannot be published as printable.
+std::optional<bool> contains_point(const Shell& shell,Vec3 point,const Mesh& mesh,const std::vector<Vec3>& vertices) {
+    long double angle=0;
+    for(const auto face:shell.faces) {
+        V p[3];
+        for(int i=0;i<3;++i) {
+            p[i]=difference(vertices[mesh.triangles[face][i]],point);
+            const auto length=std::hypot(p[i].x,p[i].y,p[i].z);
+            if(!std::isfinite(length)||length==0) return std::nullopt;
+            p[i]={p[i].x/length,p[i].y/length,p[i].z/length};
+        }
+        angle+=2*std::atan2(dot(p[0],cross(p[1],p[2])),1+dot(p[0],p[1])+dot(p[1],p[2])+dot(p[2],p[0]));
+    }
+    if(!std::isfinite(angle)) return std::nullopt;
+    const auto magnitude=std::abs(angle),pi=std::numbers::pi_v<long double>;
+    if(magnitude<pi) return false;
+    if(magnitude>3*pi) return true;
+    return std::nullopt;
+}
+bool contains_bounds(const Shell& a,const Shell& b) {
+    return a.lo.x<=b.lo.x&&a.lo.y<=b.lo.y&&a.lo.z<=b.lo.z&&
+           a.hi.x>=b.hi.x&&a.hi.y>=b.hi.y&&a.hi.z>=b.hi.z;
+}
 }
 // Portable relative virtual paths prevent a delivery provider from receiving
 // absolute paths or traversal components; actual publication remains external.
@@ -56,7 +90,7 @@ std::expected<Artifact,Error> prepare(const Request& r) {
     double factor;
     switch(r.unit) {case Unit::millimetre: factor=1; break; case Unit::centimetre: factor=10; break; case Unit::metre: factor=1000; break; case Unit::inch: factor=25.4; break; default: return error(ErrorCode::invalid_argument,"unknown length unit");}
     const auto& mesh=r.mesh;
-    if(!r.max_vertices||!r.max_triangles||mesh.vertices.size()>r.max_vertices||mesh.triangles.size()>r.max_triangles||mesh.vertices.size()>std::numeric_limits<std::uint32_t>::max()) return error(ErrorCode::limit_exceeded,"mesh exceeds input limits");
+    if(!r.max_vertices||!r.max_triangles||!r.max_shell_tests||mesh.vertices.size()>r.max_vertices||mesh.triangles.size()>r.max_triangles||mesh.vertices.size()>std::numeric_limits<std::uint32_t>::max()) return error(ErrorCode::limit_exceeded,"mesh exceeds input limits");
     if(mesh.vertices.empty()||mesh.triangles.empty()) return error(ErrorCode::invalid_mesh,"mesh is empty");
     Artifact artifact; artifact.mesh_mm.triangles=mesh.triangles; artifact.mesh_mm.vertices.reserve(mesh.vertices.size());
     bool first=true;
@@ -108,17 +142,42 @@ std::expected<Artifact,Error> prepare(const Request& r) {
         if(count!=incidence[vertex].size()) return error(ErrorCode::open_or_nonmanifold,"vertex has disconnected surface fans");
     }
     std::vector<bool> visited(mesh.triangles.size());
+    std::vector<Shell> shells;
     for(std::size_t root=0;root<mesh.triangles.size();++root) if(!visited[root]) {
-        const auto origin=vertices[mesh.triangles[root][0]]; long double six_volume=0;
+        const auto origin=vertices[mesh.triangles[root][0]];
+        Shell shell;shell.lo=origin;shell.hi=origin;
         std::vector<std::size_t> stack{root}; visited[root]=true;
         while(!stack.empty()) {
             const auto face=stack.back(); stack.pop_back(); const auto& t=mesh.triangles[face];
-            six_volume+=dot(difference(vertices[t[0]],origin),cross(difference(vertices[t[1]],origin),difference(vertices[t[2]],origin)));
-            if(!std::isfinite(six_volume)) return error(ErrorCode::invalid_mesh,"shell volume overflow");
+            shell.faces.push_back(face);
+            shell.volume+=dot(difference(vertices[t[0]],origin),cross(difference(vertices[t[1]],origin),difference(vertices[t[2]],origin)));
+            if(!std::isfinite(shell.volume)) return error(ErrorCode::invalid_mesh,"shell volume overflow");
+            for(const auto index:t) {
+                const auto p=vertices[index];
+                shell.lo.x=std::min(shell.lo.x,p.x);shell.lo.y=std::min(shell.lo.y,p.y);shell.lo.z=std::min(shell.lo.z,p.z);
+                shell.hi.x=std::max(shell.hi.x,p.x);shell.hi.y=std::max(shell.hi.y,p.y);shell.hi.z=std::max(shell.hi.z,p.z);
+            }
             for(auto next:neighbors[face]) if(!visited[next]) {visited[next]=true;stack.push_back(next);}
         }
-        if(six_volume<=0) return error(ErrorCode::orientation,"shell has nonpositive signed volume; inward or cavity shells are unsupported");
+        if(shell.volume==0) return error(ErrorCode::orientation,"shell has zero signed volume");
+        shells.push_back(std::move(shell));
     }
+    std::size_t shellWork=0;
+    for(std::size_t i=0;i<shells.size();++i) for(std::size_t j=0;j<shells.size();++j) {
+        if(i==j) continue;
+        if(shellWork>=r.max_shell_tests) return error(ErrorCode::limit_exceeded,"shell containment exceeds its work limit");
+        ++shellWork;
+        if(std::abs(shells[j].volume)<=std::abs(shells[i].volume)||!contains_bounds(shells[j],shells[i])) continue;
+        if(shells[j].faces.size()>r.max_shell_tests-shellWork) return error(ErrorCode::limit_exceeded,"shell containment exceeds its work limit");
+        shellWork+=shells[j].faces.size();
+        const auto point=vertices[mesh.triangles[shells[i].faces.front()][0]];
+        const auto contained=contains_point(shells[j],point,mesh,vertices);
+        if(!contained) return error(ErrorCode::orientation,"shell containment is ambiguous");
+        if(*contained&&(!shells[i].parent||std::abs(shells[j].volume)<std::abs(shells[*shells[i].parent].volume))) shells[i].parent=j;
+    }
+    for(const auto& shell:shells)
+        if(shell.volume<0&&(!shell.parent||shells[*shell.parent].volume<0))
+            return error(ErrorCode::orientation,"inward shell is not enclosed by an outward shell");
     const auto& lo=artifact.minimum_mm; const auto& hi=artifact.maximum_mm;
     if(lo.x<0||lo.y<0||lo.z<0||hi.x>r.device.x||hi.y>r.device.y||hi.z>r.device.z) return error(ErrorCode::outside_device,"placed mesh lies outside the device volume");
     return artifact;
