@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/Integrations/Congregation/CONGREGATION_GLOBAL_MENU_FUNCTION_MODULES.md",
-    "sha256": "d2d91816db3504991ec6c3330cb16eba8a0458c3e85b005e0f026e4bdfa5e9ef",
-    "bytes": 35879,
-    "line_count": 389,
+    "sha256": "52791cb4e03186de30d49daa3c76129a1f47adbf086189e0199c16233f242ef7",
+    "bytes": 38247,
+    "line_count": 400,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -2106,11 +2106,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000117",
       "kind": "paragraph",
       "start_line": 361,
       "end_line": 361,
-      "raw": "2026-12-04 제품의 `Select > Modify > Feather…`는 iiSharedCanvas의 밀집·타일 마스크 페더와 선택 이력을 메뉴 및 독립 에이전트에 연결했다. 지원 범위와 알고리즘 차이는 제품의 [선택 영역 페더 계약](../../../../Product/Congregation/docs/SELECT_MODIFY_FEATHER.md)을 따른다.\n"
+      "raw": "2026-12-08 추가 연결: `Arrange > Reverse`는 iiSharedCanvas의 형제 행 순서 계획과 이력을 사용한다. `Rasterize`의 텍스트·채우기·스마트 오브젝트·선택 또는 전체 내용은 제품의 원자적 변환 계획과 iiSharedCanvas 자산·이력으로 처리하며, 텍스트 원본과 미리보기는 IISC 1.50이 보존한다. `Proof Setup`의 잉크 판과 RGB 프리셋은 iiColorManager 변환과 iiGUI의 창별 디스플레이 프로필을 조합한다. `New Mesh from Layer > Mesh Preset > Spherical Panorama`는 ii3DScene 메시와 제품 프리셋·장면 작업으로 연결한다. 이는 실제 구현된 책임 배정이며 별도의 파노라마 조작 화면이나 제안 모듈이 구현됐다는 뜻은 아니다. 각 제한과 보류 항목은 [제품 구현 문서](../../../../Product/Congregation/docs/GLOBAL_MENU_IMPLEMENTATION.md)를 따른다.\n",
+      "id": "b000117"
     },
     {
       "id": "b000118",
@@ -2124,7 +2124,7 @@
       "kind": "paragraph",
       "start_line": 363,
       "end_line": 363,
-      "raw": "2026-12-04 제품의 `Select > Modify > Expand…`와 `Contract…`는 iiPaintEngine 형태학과 선택 이력을 연결했다. 정사각형 커널, 입력 범위 및 검증 제한은 제품의 [확장·축소 계약](../../../../Product/Congregation/docs/SELECT_MODIFY_EXPAND_CONTRACT.md)을 따른다.\n"
+      "raw": "2026-12-04 제품의 `Select > Modify > Feather…`는 iiSharedCanvas의 밀집·타일 마스크 페더와 선택 이력을 메뉴 및 독립 에이전트에 연결했다. 지원 범위와 알고리즘 차이는 제품의 [선택 영역 페더 계약](../../../../Product/Congregation/docs/SELECT_MODIFY_FEATHER.md)을 따른다.\n"
     },
     {
       "id": "b000120",
@@ -2138,7 +2138,7 @@
       "kind": "paragraph",
       "start_line": 365,
       "end_line": 365,
-      "raw": "2026-12-04 `Select > Modify > Border…`와 `Smooth…`는 iiPaintEngine의 중앙 테두리·중앙값 선택 연산을 제품 메뉴 및 독립 에이전트에 연결했다. [선택 영역 계약](../../../../Product/Congregation/docs/SELECT_MODIFY_BORDER_SMOOTH.md)에 경계와 예산을 기록한다.\n"
+      "raw": "2026-12-04 제품의 `Select > Modify > Expand…`와 `Contract…`는 iiPaintEngine 형태학과 선택 이력을 연결했다. 정사각형 커널, 입력 범위 및 검증 제한은 제품의 [확장·축소 계약](../../../../Product/Congregation/docs/SELECT_MODIFY_EXPAND_CONTRACT.md)을 따른다.\n"
     },
     {
       "id": "b000122",
@@ -2152,7 +2152,7 @@
       "kind": "paragraph",
       "start_line": 367,
       "end_line": 367,
-      "raw": "2026-12-04 iiGraphicAdjust의 즉시 필터 일부를 Congregation 메뉴와 독립 에이전트에 연결했다. [제품 필터 계약](../../../../Product/Congregation/docs/FILTER_IMMEDIATE.md)에서 선택·알파·지원 범위와 검증 경계를 확인한다.\n"
+      "raw": "2026-12-04 `Select > Modify > Border…`와 `Smooth…`는 iiPaintEngine의 중앙 테두리·중앙값 선택 연산을 제품 메뉴 및 독립 에이전트에 연결했다. [선택 영역 계약](../../../../Product/Congregation/docs/SELECT_MODIFY_BORDER_SMOOTH.md)에 경계와 예산을 기록한다.\n"
     },
     {
       "id": "b000124",
@@ -2166,7 +2166,7 @@
       "kind": "paragraph",
       "start_line": 369,
       "end_line": 369,
-      "raw": "2026-12-04 Congregation에서 선택 레이어·그룹의 JPG 빠른 내보내기를 연결했다. [제품 계약](../../../../Product/Congregation/docs/LAYER_QUICK_EXPORT_JPG.md)은 설정과 보존·오류 경계를 기록한다.\n"
+      "raw": "2026-12-04 iiGraphicAdjust의 즉시 필터 일부를 Congregation 메뉴와 독립 에이전트에 연결했다. [제품 필터 계약](../../../../Product/Congregation/docs/FILTER_IMMEDIATE.md)에서 선택·알파·지원 범위와 검증 경계를 확인한다.\n"
     },
     {
       "id": "b000126",
@@ -2180,7 +2180,7 @@
       "kind": "paragraph",
       "start_line": 371,
       "end_line": 371,
-      "raw": "2026-12-05 `iiDocumentSession` 0.1.1을 Congregation의 데스크톱 다중 문서 세션에 연결했다. 실제 연결된 명령과 형식·저장·실행 검증 범위는 [제품 문서 세션 계약](../../../../Product/Congregation/docs/FILE_DOCUMENT_SESSIONS.md)을 따른다.\n"
+      "raw": "2026-12-04 Congregation에서 선택 레이어·그룹의 JPG 빠른 내보내기를 연결했다. [제품 계약](../../../../Product/Congregation/docs/LAYER_QUICK_EXPORT_JPG.md)은 설정과 보존·오류 경계를 기록한다.\n"
     },
     {
       "id": "b000128",
@@ -2194,7 +2194,7 @@
       "kind": "paragraph",
       "start_line": 373,
       "end_line": 373,
-      "raw": "`Image > Duplicate…`는 iiSharedCanvas와 iiDocumentSession을 통해 독립 미저장 문서를 만든다. 지원 범위와 병합 제한은 [제품 문서 세션 계약](../../../../Product/Congregation/docs/FILE_DOCUMENT_SESSIONS.md)을 따른다.\n"
+      "raw": "2026-12-05 `iiDocumentSession` 0.1.1을 Congregation의 데스크톱 다중 문서 세션에 연결했다. 실제 연결된 명령과 형식·저장·실행 검증 범위는 [제품 문서 세션 계약](../../../../Product/Congregation/docs/FILE_DOCUMENT_SESSIONS.md)을 따른다.\n"
     },
     {
       "id": "b000130",
@@ -2208,7 +2208,7 @@
       "kind": "paragraph",
       "start_line": 375,
       "end_line": 375,
-      "raw": "사용자 픽셀 비율은 Congregation 설정과 iiSharedCanvas 메타데이터를 사용한다. `Render > Clouds`와 `Difference Clouds`는 iiGraphicAdjust와 iiSharedCanvas를 조합한다. 메뉴 용량은 iiGUI가 제공하며 세부 제한은 [제품 계약](../../../../Product/Congregation/docs/VIEW_PIXEL_ASPECT.md)과 [구름 필터 계약](../../../../Product/Congregation/docs/FILTER_RENDER_CLOUDS.md)을 따른다.\n"
+      "raw": "`Image > Duplicate…`는 iiSharedCanvas와 iiDocumentSession을 통해 독립 미저장 문서를 만든다. 지원 범위와 병합 제한은 [제품 문서 세션 계약](../../../../Product/Congregation/docs/FILE_DOCUMENT_SESSIONS.md)을 따른다.\n"
     },
     {
       "id": "b000132",
@@ -2222,7 +2222,7 @@
       "kind": "paragraph",
       "start_line": 377,
       "end_line": 377,
-      "raw": "`View > Snap`은 Congregation의 독립 좌표 계산으로 격자·문서 경계·지원되는 레이어·안내선·슬라이스를 처리한다. 별도 `iiViewport` 모듈은 향후 책임 배정이다. [제품 맞춤 계약](../../../../Product/Congregation/docs/VIEW_SNAP.md)을 따른다.\n"
+      "raw": "사용자 픽셀 비율은 Congregation 설정과 iiSharedCanvas 메타데이터를 사용한다. `Render > Clouds`와 `Difference Clouds`는 iiGraphicAdjust와 iiSharedCanvas를 조합한다. 메뉴 용량은 iiGUI가 제공하며 세부 제한은 [제품 계약](../../../../Product/Congregation/docs/VIEW_PIXEL_ASPECT.md)과 [구름 필터 계약](../../../../Product/Congregation/docs/FILTER_RENDER_CLOUDS.md)을 따른다.\n"
     },
     {
       "id": "b000134",
@@ -2236,7 +2236,7 @@
       "kind": "paragraph",
       "start_line": 379,
       "end_line": 379,
-      "raw": "`File > Print One Copy`는 현재 iiPrint 배치와 문서 사본을 사용하여 Congregation의 CUPS·Windows 어댑터에 연결했다. 상세 인쇄 화면과 실제 장치 출력 검증을 뜻하지 않는다. [제품 인쇄 계약](../../../../Product/Congregation/docs/FILE_PRINT_ONE_COPY.md)을 따른다.\n"
+      "raw": "`View > Snap`은 Congregation의 독립 좌표 계산으로 격자·문서 경계·지원되는 레이어·안내선·슬라이스를 처리한다. 별도 `iiViewport` 모듈은 향후 책임 배정이다. [제품 맞춤 계약](../../../../Product/Congregation/docs/VIEW_SNAP.md)을 따른다.\n"
     },
     {
       "id": "b000136",
@@ -2250,7 +2250,7 @@
       "kind": "paragraph",
       "start_line": 381,
       "end_line": 381,
-      "raw": "`View > Snap To > Layers`는 현재 iiSharedCanvas의 레이어와 투명 경계 데이터를 사용해 Congregation에 연결했다. 지원하는 콘텐츠와 실패 조건은 [제품 맞춤 계약](../../../../Product/Congregation/docs/VIEW_SNAP.md)을 따른다.\n"
+      "raw": "`File > Print One Copy`는 현재 iiPrint 배치와 문서 사본을 사용하여 Congregation의 CUPS·Windows 어댑터에 연결했다. 상세 인쇄 화면과 실제 장치 출력 검증을 뜻하지 않는다. [제품 인쇄 계약](../../../../Product/Congregation/docs/FILE_PRINT_ONE_COPY.md)을 따른다.\n"
     },
     {
       "id": "b000138",
@@ -2264,7 +2264,7 @@
       "kind": "paragraph",
       "start_line": 383,
       "end_line": 383,
-      "raw": "`Edit > Define Brush Preset…`의 구현은 iiSharedCanvas, iiPaintEngine 및 iiPresetManager를 연결하며, 상세 동작과 아직 구현하지 않은 명령은 [제품 계약](../../../../Product/Congregation/docs/EDIT_DEFINE_BRUSH_PRESET.md)과 보류 목록을 따른다.\n"
+      "raw": "`View > Snap To > Layers`는 현재 iiSharedCanvas의 레이어와 투명 경계 데이터를 사용해 Congregation에 연결했다. 지원하는 콘텐츠와 실패 조건은 [제품 맞춤 계약](../../../../Product/Congregation/docs/VIEW_SNAP.md)을 따른다.\n"
     },
     {
       "id": "b000140",
@@ -2278,7 +2278,7 @@
       "kind": "paragraph",
       "start_line": 385,
       "end_line": 385,
-      "raw": "`Sequence > Snap in Timeline`의 재생 헤드와 같은 종류의 트랙 내·트랙 간 선택 클립 맞춤은 제품이 `iiSharedCanvas` 시퀀스 모델을 투영하고 `iiGUI`의 위젯 입력 및 미리보기와 연결한다. 독립 Python·MCP 세션은 같은 이동 계획과 빈 구간 탐색을 사용하며 드래그는 기존 클립을 덮어쓰고 남은 구간의 원본 내용 시간축을 보존하며, Python·MCP는 명시적인 덮어쓰기 선택을 제공한다. `Sequence > Captions`의 기존 트랙 자막 추가·분할·합치기는 제품의 변경 계획을 `iiSharedCanvas` 시퀀스·자막 모델과 문서 이력에 연결한다. 탐색은 정확한 시퀀스 시간과 편집 프레임을 사용하고 행 표시는 제품 창 또는 독립 에이전트 세션의 상태이다. 루트 일반 텍스트 자막의 미리보기·캐시 프레임은 `iiGUI`의 UI 소유 글자 래스터와 제품 프레임 합성을 연결하고 여러 활성 트랙을 명시된 순서로 합성한다. 에이전트는 별도 소유한 비트맵을 단일 프레임 및 캐시 일괄 렌더에 주입한다. 자막 트랙 생성과 텍스트 편집 화면 및 미지원 조합은 [제품 구현 기록](../../../../Product/Congregation/docs/GLOBAL_MENU_IMPLEMENTATION.md)과 [보류 목록](../../../../Product/Congregation/docs/GLOBAL_MENU_UI_DEFERRALS.md)을 따른다.\n"
+      "raw": "`Edit > Define Brush Preset…`의 구현은 iiSharedCanvas, iiPaintEngine 및 iiPresetManager를 연결하며, 상세 동작과 아직 구현하지 않은 명령은 [제품 계약](../../../../Product/Congregation/docs/EDIT_DEFINE_BRUSH_PRESET.md)과 보류 목록을 따른다.\n"
     },
     {
       "id": "b000142",
@@ -2292,7 +2292,7 @@
       "kind": "paragraph",
       "start_line": 387,
       "end_line": 387,
-      "raw": "`Edit > Presets > Migrate Presets`는 제품 오케스트레이션에서 `iiPresetManager`의 이름·식별자 규칙, `iiPaintEngine` 브러시 값, `iiSharedCanvas` 패턴·도형 값과 `iiFileProvider`의 파일별 검사·원자적 게시를 조합한다. 세 카탈로그의 전체 검사는 먼저 수행하지만 전체 파일에 대한 단일 트랜잭션이나 외부 프로세스 잠금은 제공하지 않는다.\n"
+      "raw": "`Sequence > Snap in Timeline`의 재생 헤드와 같은 종류의 트랙 내·트랙 간 선택 클립 맞춤은 제품이 `iiSharedCanvas` 시퀀스 모델을 투영하고 `iiGUI`의 위젯 입력 및 미리보기와 연결한다. 독립 Python·MCP 세션은 같은 이동 계획과 빈 구간 탐색을 사용하며 드래그는 기존 클립을 덮어쓰고 남은 구간의 원본 내용 시간축을 보존하며, Python·MCP는 명시적인 덮어쓰기 선택을 제공한다. `Sequence > Captions`의 기존 트랙 자막 추가·분할·합치기는 제품의 변경 계획을 `iiSharedCanvas` 시퀀스·자막 모델과 문서 이력에 연결한다. 탐색은 정확한 시퀀스 시간과 편집 프레임을 사용하고 행 표시는 제품 창 또는 독립 에이전트 세션의 상태이다. 루트 일반 텍스트 자막의 미리보기·캐시 프레임은 `iiGUI`의 UI 소유 글자 래스터와 제품 프레임 합성을 연결하고 여러 활성 트랙을 명시된 순서로 합성한다. 에이전트는 별도 소유한 비트맵을 단일 프레임 및 캐시 일괄 렌더에 주입한다. 자막 트랙 생성과 텍스트 편집 화면 및 미지원 조합은 [제품 구현 기록](../../../../Product/Congregation/docs/GLOBAL_MENU_IMPLEMENTATION.md)과 [보류 목록](../../../../Product/Congregation/docs/GLOBAL_MENU_UI_DEFERRALS.md)을 따른다.\n"
     },
     {
       "id": "b000144",
@@ -2302,11 +2302,91 @@
       "raw": "\n"
     },
     {
+      "id": "b000145",
       "kind": "paragraph",
       "start_line": 389,
       "end_line": 389,
+      "raw": "`Edit > Presets > Migrate Presets`는 제품 오케스트레이션에서 `iiPresetManager`의 이름·식별자 규칙, `iiPaintEngine` 브러시 값, `iiSharedCanvas` 패턴·도형 값과 `iiFileProvider`의 파일별 검사·원자적 게시를 조합한다. 세 카탈로그의 전체 검사는 먼저 수행하지만 전체 파일에 대한 단일 트랜잭션이나 외부 프로세스 잠금은 제공하지 않는다.\n"
+    },
+    {
+      "id": "b000146",
+      "kind": "blank",
+      "start_line": 390,
+      "end_line": 390,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 391,
+      "end_line": 391,
       "raw": "2026-12-07 그룹 마스크의 소유·합성·이력·형식은 `iiSharedCanvas`가 담당하고, Congregation은 그룹 선택·메뉴와 기존 브러시 및 에이전트 호출을 연결한다. 그룹의 문서 좌표 벡터 마스크는 IISC 1.47에 저장되며 래스터 마스크와 독립적으로 소유된다. 보존 가능한 벡터 마스크만 그룹 래스터 마스크로 변환한다. 지원 제한과 현재 검증은 제품의 [마스크 명령](../../../../Product/Congregation/docs/LAYER_MASK_COMMANDS.md), [벡터 마스크 명령](../../../../Product/Congregation/docs/LAYER_VECTOR_MASK_COMMANDS.md), 모듈의 [그룹 마스크 계약](../../../iiSharedCanvas/docs/LayerGroupMasks.md)을 따른다. 이 연결은 별도의 신규 SDK가 구현되었다는 뜻이 아니다.\n",
-      "id": "b000145"
+      "id": "b000147"
+    },
+    {
+      "id": "b000148",
+      "kind": "blank",
+      "start_line": 392,
+      "end_line": 392,
+      "raw": "\n"
+    },
+    {
+      "id": "b000149",
+      "kind": "blank",
+      "start_line": 393,
+      "end_line": 393,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 394,
+      "end_line": 394,
+      "raw": "2026-12-08 기능별 실제 연결과 제안 모듈의 구분은 다음과 같다.\n",
+      "id": "b000150"
+    },
+    {
+      "id": "b000151",
+      "kind": "blank",
+      "start_line": 395,
+      "end_line": 395,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 396,
+      "end_line": 398,
+      "raw": "- `File > Import > Notes…`: `iiGeneralDocument`의 PDF/FDF 텍스트 주석 추출, `iiFileProvider`의 명시적 파일 읽기와 `iiSharedCanvas`의 문서 메모·이력을 제품이 조합한다. 메모 표시와 입력은 Congregation과 `iiGUI`가 소유한다. 상세 메모 편집 패널은 보류한다.\n- `View > Show > Artboard Names`, `Smart Guides`, `Count`: `iiSharedCanvas`는 아트보드·계층 및 IISC 1.49 Count 그룹과 문서 이력을 제공한다. 창별 표시, 범위가 제한된 경계·중심 정렬 안내선, 메뉴 투영은 Congregation과 `iiGUI`에서 구현한다. 표의 `iiViewport`는 계속 제안 모듈이다. Count 도구와 상세 그룹 편집 화면은 보류한다.\n- `Image > Analysis > Select Data Points`: 제품의 창 소유 프리셋 카탈로그는 `iiFileProvider`와 `iiJson`, `iiSharedCanvas`의 텍스트 검증을 사용한다. 기존 프리셋 선택과 독립 에이전트의 카탈로그 조작을 지원하며 사용자 지정 상세 화면과 측정 로그는 보류한다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "`File > Import > Notes…`: `iiGeneralDocument`의 PDF/FDF 텍스트 주석 추출, `iiFileProvider`의 명시적 파일 읽기와 `iiSharedCanvas`의 문서 메모·이력을 제품이 조합한다. 메모 표시와 입력은 Congregation과 `iiGUI`가 소유한다. 상세 메모 편집 패널은 보류한다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "`View > Show > Artboard Names`, `Smart Guides`, `Count`: `iiSharedCanvas`는 아트보드·계층 및 IISC 1.49 Count 그룹과 문서 이력을 제공한다. 창별 표시, 범위가 제한된 경계·중심 정렬 안내선, 메뉴 투영은 Congregation과 `iiGUI`에서 구현한다. 표의 `iiViewport`는 계속 제안 모듈이다. Count 도구와 상세 그룹 편집 화면은 보류한다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "`Image > Analysis > Select Data Points`: 제품의 창 소유 프리셋 카탈로그는 `iiFileProvider`와 `iiJson`, `iiSharedCanvas`의 텍스트 검증을 사용한다. 기존 프리셋 선택과 독립 에이전트의 카탈로그 조작을 지원하며 사용자 지정 상세 화면과 측정 로그는 보류한다.",
+          "checked": null
+        }
+      ],
+      "id": "b000152"
+    },
+    {
+      "id": "b000153",
+      "kind": "blank",
+      "start_line": 399,
+      "end_line": 399,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 400,
+      "end_line": 400,
+      "raw": "구현 조건, 현재 자동 검사와 플랫폼 빌드의 범위는 [제품 구현 기록](../../../../Product/Congregation/docs/GLOBAL_MENU_IMPLEMENTATION.md), [보류 목록](../../../../Product/Congregation/docs/GLOBAL_MENU_UI_DEFERRALS.md), [검증 기록](../../../../Product/Congregation/docs/NATIVE_VERIFICATION.md)을 따른다.\n",
+      "id": "b000154"
     }
   ],
   "outline": [
@@ -2559,22 +2639,29 @@
         "context": "paragraph"
       },
       {
-        "block_id": "b000125",
-        "line": 369,
+        "block_id": "b000117",
+        "line": 361,
+        "text": "2026-12-08 추가 연결: `Arrange > Reverse`는 iiSharedCanvas의 형제 행 순서 계획과 이력을 사용한다. `Rasterize`의 텍스트·채우기·스마트 오브젝트·선택 또는 전체 내용은 제품의 원자적 변환 계획과 iiSharedCanvas 자산·이력으로 처리하며, 텍스트 원본과 미리보기는 IISC 1.50이 보존한다. `Proof Setup`의 잉크 판과 RGB 프리셋은 iiColorManager 변환과 iiGUI의 창별 디스플레이 프로필을 조합한다. `New Mesh from Layer > Mesh Preset > Spherical Panorama`는 ii3DScene 메시와 제품 프리셋·장면 작업으로 연결한다. 이는 실제 구현된 책임 배정이며 별도의 파노라마 조작 화면이나 제안 모듈이 구현됐다는 뜻은 아니다. 각 제한과 보류 항목은 [제품 구현 문서](../../../../Product/Congregation/docs/GLOBAL_MENU_IMPLEMENTATION.md)를 따른다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000127",
+        "line": 371,
         "text": "2026-12-04 Congregation에서 선택 레이어·그룹의 JPG 빠른 내보내기를 연결했다. [제품 계약](../../../../Product/Congregation/docs/LAYER_QUICK_EXPORT_JPG.md)은 설정과 보존·오류 경계를 기록한다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000135",
-        "line": 379,
+        "block_id": "b000137",
+        "line": 381,
         "text": "`File > Print One Copy`는 현재 iiPrint 배치와 문서 사본을 사용하여 Congregation의 CUPS·Windows 어댑터에 연결했다. 상세 인쇄 화면과 실제 장치 출력 검증을 뜻하지 않는다. [제품 인쇄 계약](../../../../Product/Congregation/docs/FILE_PRINT_ONE_COPY.md)을 따른다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000143",
-        "line": 387,
+        "block_id": "b000145",
+        "line": 389,
         "text": "`Edit > Presets > Migrate Presets`는 제품 오케스트레이션에서 `iiPresetManager`의 이름·식별자 규칙, `iiPaintEngine` 브러시 값, `iiSharedCanvas` 패턴·도형 값과 `iiFileProvider`의 파일별 검사·원자적 게시를 조합한다. 세 카탈로그의 전체 검사는 먼저 수행하지만 전체 파일에 대한 단일 트랜잭션이나 외부 프로세스 잠금은 제공하지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -2710,43 +2797,43 @@
       },
       {
         "block_id": "b000117",
-        "label": "선택 영역 페더 계약",
-        "target": "../../../../Product/Congregation/docs/SELECT_MODIFY_FEATHER.md",
+        "label": "제품 구현 문서",
+        "target": "../../../../Product/Congregation/docs/GLOBAL_MENU_IMPLEMENTATION.md",
         "kind": "relative",
         "line": 361
       },
       {
         "block_id": "b000119",
-        "label": "확장·축소 계약",
-        "target": "../../../../Product/Congregation/docs/SELECT_MODIFY_EXPAND_CONTRACT.md",
+        "label": "선택 영역 페더 계약",
+        "target": "../../../../Product/Congregation/docs/SELECT_MODIFY_FEATHER.md",
         "kind": "relative",
         "line": 363
       },
       {
         "block_id": "b000121",
-        "label": "선택 영역 계약",
-        "target": "../../../../Product/Congregation/docs/SELECT_MODIFY_BORDER_SMOOTH.md",
+        "label": "확장·축소 계약",
+        "target": "../../../../Product/Congregation/docs/SELECT_MODIFY_EXPAND_CONTRACT.md",
         "kind": "relative",
         "line": 365
       },
       {
         "block_id": "b000123",
-        "label": "제품 필터 계약",
-        "target": "../../../../Product/Congregation/docs/FILTER_IMMEDIATE.md",
+        "label": "선택 영역 계약",
+        "target": "../../../../Product/Congregation/docs/SELECT_MODIFY_BORDER_SMOOTH.md",
         "kind": "relative",
         "line": 367
       },
       {
         "block_id": "b000125",
-        "label": "제품 계약",
-        "target": "../../../../Product/Congregation/docs/LAYER_QUICK_EXPORT_JPG.md",
+        "label": "제품 필터 계약",
+        "target": "../../../../Product/Congregation/docs/FILTER_IMMEDIATE.md",
         "kind": "relative",
         "line": 369
       },
       {
         "block_id": "b000127",
-        "label": "제품 문서 세션 계약",
-        "target": "../../../../Product/Congregation/docs/FILE_DOCUMENT_SESSIONS.md",
+        "label": "제품 계약",
+        "target": "../../../../Product/Congregation/docs/LAYER_QUICK_EXPORT_JPG.md",
         "kind": "relative",
         "line": 371
       },
@@ -2759,80 +2846,108 @@
       },
       {
         "block_id": "b000131",
-        "label": "제품 계약",
-        "target": "../../../../Product/Congregation/docs/VIEW_PIXEL_ASPECT.md",
-        "kind": "relative",
-        "line": 375
-      },
-      {
-        "block_id": "b000131",
-        "label": "구름 필터 계약",
-        "target": "../../../../Product/Congregation/docs/FILTER_RENDER_CLOUDS.md",
+        "label": "제품 문서 세션 계약",
+        "target": "../../../../Product/Congregation/docs/FILE_DOCUMENT_SESSIONS.md",
         "kind": "relative",
         "line": 375
       },
       {
         "block_id": "b000133",
-        "label": "제품 맞춤 계약",
-        "target": "../../../../Product/Congregation/docs/VIEW_SNAP.md",
+        "label": "제품 계약",
+        "target": "../../../../Product/Congregation/docs/VIEW_PIXEL_ASPECT.md",
+        "kind": "relative",
+        "line": 377
+      },
+      {
+        "block_id": "b000133",
+        "label": "구름 필터 계약",
+        "target": "../../../../Product/Congregation/docs/FILTER_RENDER_CLOUDS.md",
         "kind": "relative",
         "line": 377
       },
       {
         "block_id": "b000135",
-        "label": "제품 인쇄 계약",
-        "target": "../../../../Product/Congregation/docs/FILE_PRINT_ONE_COPY.md",
+        "label": "제품 맞춤 계약",
+        "target": "../../../../Product/Congregation/docs/VIEW_SNAP.md",
         "kind": "relative",
         "line": 379
       },
       {
         "block_id": "b000137",
-        "label": "제품 맞춤 계약",
-        "target": "../../../../Product/Congregation/docs/VIEW_SNAP.md",
+        "label": "제품 인쇄 계약",
+        "target": "../../../../Product/Congregation/docs/FILE_PRINT_ONE_COPY.md",
         "kind": "relative",
         "line": 381
       },
       {
         "block_id": "b000139",
-        "label": "제품 계약",
-        "target": "../../../../Product/Congregation/docs/EDIT_DEFINE_BRUSH_PRESET.md",
+        "label": "제품 맞춤 계약",
+        "target": "../../../../Product/Congregation/docs/VIEW_SNAP.md",
         "kind": "relative",
         "line": 383
       },
       {
         "block_id": "b000141",
+        "label": "제품 계약",
+        "target": "../../../../Product/Congregation/docs/EDIT_DEFINE_BRUSH_PRESET.md",
+        "kind": "relative",
+        "line": 385
+      },
+      {
+        "block_id": "b000143",
         "label": "제품 구현 기록",
         "target": "../../../../Product/Congregation/docs/GLOBAL_MENU_IMPLEMENTATION.md",
         "kind": "relative",
-        "line": 385
+        "line": 387
       },
       {
-        "block_id": "b000141",
+        "block_id": "b000143",
         "label": "보류 목록",
         "target": "../../../../Product/Congregation/docs/GLOBAL_MENU_UI_DEFERRALS.md",
         "kind": "relative",
-        "line": 385
+        "line": 387
       },
       {
-        "block_id": "b000145",
+        "block_id": "b000147",
         "label": "마스크 명령",
         "target": "../../../../Product/Congregation/docs/LAYER_MASK_COMMANDS.md",
         "kind": "relative",
-        "line": 389
+        "line": 391
       },
       {
-        "block_id": "b000145",
+        "block_id": "b000147",
         "label": "벡터 마스크 명령",
         "target": "../../../../Product/Congregation/docs/LAYER_VECTOR_MASK_COMMANDS.md",
         "kind": "relative",
-        "line": 389
+        "line": 391
       },
       {
-        "block_id": "b000145",
+        "block_id": "b000147",
         "label": "그룹 마스크 계약",
         "target": "../../../iiSharedCanvas/docs/LayerGroupMasks.md",
         "kind": "relative",
-        "line": 389
+        "line": 391
+      },
+      {
+        "block_id": "b000154",
+        "label": "제품 구현 기록",
+        "target": "../../../../Product/Congregation/docs/GLOBAL_MENU_IMPLEMENTATION.md",
+        "kind": "relative",
+        "line": 400
+      },
+      {
+        "block_id": "b000154",
+        "label": "보류 목록",
+        "target": "../../../../Product/Congregation/docs/GLOBAL_MENU_UI_DEFERRALS.md",
+        "kind": "relative",
+        "line": 400
+      },
+      {
+        "block_id": "b000154",
+        "label": "검증 기록",
+        "target": "../../../../Product/Congregation/docs/NATIVE_VERIFICATION.md",
+        "kind": "relative",
+        "line": 400
       }
     ],
     "tables": [

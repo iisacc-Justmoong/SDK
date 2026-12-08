@@ -138,6 +138,8 @@ Iterate through the SDK in this directory with `./install.sh --qt-prefix /Volume
 
 Automatically discover `install.sh` or `CMakeLists.txt` in the directory immediately below. Empty directories, hidden directories, and build outputs are not installation targets. The current `LVRS/` directory contains only a `build/` tree and is not an installable source project. Retained LVRS and LVRS-Svelte sources live under `.Deprecated/`, which the batch installer skips because it ignores hidden directories. CMake's `project`, `find_package`, `find_dependency`, and namespace targets read local dependencies and perform topological sorting. Dependencies calculated as variables or projects without CMake can declare additional dependency directories for each project one per line in `install-dependencies.txt`. Unknown declarations and circular dependencies are treated as errors before installation.
 
+When iiFileProvider is discovered, a full installation and `--only` with dependencies install it and its discovered prerequisites first. This is the installer's output dependency, not a new dependency between SDK modules. The provider's native shared library must be included in its current installation manifest. `--only SDK --no-dependencies` instead reuses the installed provider unless iiFileProvider itself is selected.
+
 If `install.sh` already exists, execute its install·package·verify rules. Otherwise, process in the order: CMake configuration → build → CTest → install. The installer may skip tests; in such cases, run the full host test. If the installer has already run the full test, do not run it again. Existing `platforms/<host>` profiles are preserved by default: use `--refresh-host-prefix` only after checking their backend and ABI. Preserve the existing build's feature options, and update the CMake path of discovered dependencies to the new installer. Consumers of a failed SDK are not executed, but independent SDKs continue to install. If any step fails or is blocked, the exit code is not 0. Caches pointing to IDE inside Ninja/Make are restored to the same build tool in the current PATH. Generators and existing feature options are not changed, and if no alternative tool is available, the failure is recorded. Failure recovery using already-verified dependencies runs at `--only SDK --no-dependencies`. This option processes only the selected project, and the actual availability of installed dependencies is verified by CMake configuration and the project's tests. The dependency order between selected SDK is preserved.
 
 ```sh
@@ -151,7 +153,7 @@ python3 -B -m unittest discover -s tests -p 'test_install_all.py' -v
 
 If using the existing multi-platform installer during host reinstallation, set environment variables such as `*_INSTALL_PLATFORMS=macos` for the SDK. Other ABIs must be built separately using the platform's toolchain, and host verification success does not imply mobile or Wasm verification.
 
-Each run writes one status report under `resources/.state/install-all/<run timestamp>/`, outside build output. Failed project logs are kept there; successful project logs are removed by default, or retained with `--keep-logs`. The report records install manifests and file existence checks. Tests verify virtual SDK addition, dependency order, failure propagation, empty paths, and actual CMake installation. App and user model and storage data are not deleted.
+After iiFileProvider is ready, each run writes one status report under `resources/.state/install-all/<run timestamp>/`, outside build output. Bootstrap output and status are held in memory until then; a bootstrap failure prints the failed logs and report to standard error, while interruption before the provider is ready leaves no persisted report. Failed project logs are kept after initialization; successful project logs are removed by default, or retained with `--keep-logs`. The report records install manifests and file existence checks. Tests verify virtual SDK addition, dependency order, bootstrap and failure propagation, empty paths, and actual CMake installation. App and user model and storage data are not deleted.
 
 For a host refresh without starting CTest executables or custom native installers,
 use `./install.sh --no-tests --qt-prefix /Volumes/Archive/Qt/6.8.3/macos`.
@@ -162,8 +164,8 @@ installers cannot be controlled by this switch and are reported as failures;
 run them separately after reviewing their behavior. A manifest proves that its
 listed files exist, not that every consumer is ABI-compatible. The installed
 tree may be partially changed if an install fails; keep a backup before an
-in-place refresh. The report is saved before each operation with `pending` and
-`running` states, so interrupted runs can be identified and retried. Discovery
+in-place refresh. After provider initialization, the report is saved before each
+operation with `pending` and `running` states, so interrupted runs can be identified and retried. Discovery
 is a static approximation of remaining legacy dependencies, not proof that SDKs
 are independent. See [Installation operations](docs/Operations/Installation.md).
 

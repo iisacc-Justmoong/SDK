@@ -358,6 +358,8 @@ Congregation의 `Layer > Align` 및 `Distribute`는 iiSharedCanvas의 정렬·�
 
 Congregation의 `Layer > Group Layers`, `Ungroup Layers`, `Arrange`는 iiSharedCanvas의 그룹 관계·행 순서·원자적 이력을 조합한다. 빈 그룹의 다른 그룹 기준 위치는 IISC 1.46으로 보존한다. 이 모듈 배정은 별도 제안 SDK가 이미 구현되었다는 뜻이 아니며, 제품 제약과 검증은 [레이어 그룹 계약](../../../../Product/Congregation/docs/LAYER_GROUP_COMMANDS.md)을 따른다.
 
+2026-12-08 추가 연결: `Arrange > Reverse`는 iiSharedCanvas의 형제 행 순서 계획과 이력을 사용한다. `Rasterize`의 텍스트·채우기·스마트 오브젝트·선택 또는 전체 내용은 제품의 원자적 변환 계획과 iiSharedCanvas 자산·이력으로 처리하며, 텍스트 원본과 미리보기는 IISC 1.50이 보존한다. `Proof Setup`의 잉크 판과 RGB 프리셋은 iiColorManager 변환과 iiGUI의 창별 디스플레이 프로필을 조합한다. `New Mesh from Layer > Mesh Preset > Spherical Panorama`는 ii3DScene 메시와 제품 프리셋·장면 작업으로 연결한다. 이는 실제 구현된 책임 배정이며 별도의 파노라마 조작 화면이나 제안 모듈이 구현됐다는 뜻은 아니다. 각 제한과 보류 항목은 [제품 구현 문서](../../../../Product/Congregation/docs/GLOBAL_MENU_IMPLEMENTATION.md)를 따른다.
+
 2026-12-04 제품의 `Select > Modify > Feather…`는 iiSharedCanvas의 밀집·타일 마스크 페더와 선택 이력을 메뉴 및 독립 에이전트에 연결했다. 지원 범위와 알고리즘 차이는 제품의 [선택 영역 페더 계약](../../../../Product/Congregation/docs/SELECT_MODIFY_FEATHER.md)을 따른다.
 
 2026-12-04 제품의 `Select > Modify > Expand…`와 `Contract…`는 iiPaintEngine 형태학과 선택 이력을 연결했다. 정사각형 커널, 입력 범위 및 검증 제한은 제품의 [확장·축소 계약](../../../../Product/Congregation/docs/SELECT_MODIFY_EXPAND_CONTRACT.md)을 따른다.
@@ -387,3 +389,12 @@ Congregation의 `Layer > Group Layers`, `Ungroup Layers`, `Arrange`는 iiSharedC
 `Edit > Presets > Migrate Presets`는 제품 오케스트레이션에서 `iiPresetManager`의 이름·식별자 규칙, `iiPaintEngine` 브러시 값, `iiSharedCanvas` 패턴·도형 값과 `iiFileProvider`의 파일별 검사·원자적 게시를 조합한다. 세 카탈로그의 전체 검사는 먼저 수행하지만 전체 파일에 대한 단일 트랜잭션이나 외부 프로세스 잠금은 제공하지 않는다.
 
 2026-12-07 그룹 마스크의 소유·합성·이력·형식은 `iiSharedCanvas`가 담당하고, Congregation은 그룹 선택·메뉴와 기존 브러시 및 에이전트 호출을 연결한다. 그룹의 문서 좌표 벡터 마스크는 IISC 1.47에 저장되며 래스터 마스크와 독립적으로 소유된다. 보존 가능한 벡터 마스크만 그룹 래스터 마스크로 변환한다. 지원 제한과 현재 검증은 제품의 [마스크 명령](../../../../Product/Congregation/docs/LAYER_MASK_COMMANDS.md), [벡터 마스크 명령](../../../../Product/Congregation/docs/LAYER_VECTOR_MASK_COMMANDS.md), 모듈의 [그룹 마스크 계약](../../../iiSharedCanvas/docs/LayerGroupMasks.md)을 따른다. 이 연결은 별도의 신규 SDK가 구현되었다는 뜻이 아니다.
+
+
+2026-12-08 기능별 실제 연결과 제안 모듈의 구분은 다음과 같다.
+
+- `File > Import > Notes…`: `iiGeneralDocument`의 PDF/FDF 텍스트 주석 추출, `iiFileProvider`의 명시적 파일 읽기와 `iiSharedCanvas`의 문서 메모·이력을 제품이 조합한다. 메모 표시와 입력은 Congregation과 `iiGUI`가 소유한다. 상세 메모 편집 패널은 보류한다.
+- `View > Show > Artboard Names`, `Smart Guides`, `Count`: `iiSharedCanvas`는 아트보드·계층 및 IISC 1.49 Count 그룹과 문서 이력을 제공한다. 창별 표시, 범위가 제한된 경계·중심 정렬 안내선, 메뉴 투영은 Congregation과 `iiGUI`에서 구현한다. 표의 `iiViewport`는 계속 제안 모듈이다. Count 도구와 상세 그룹 편집 화면은 보류한다.
+- `Image > Analysis > Select Data Points`: 제품의 창 소유 프리셋 카탈로그는 `iiFileProvider`와 `iiJson`, `iiSharedCanvas`의 텍스트 검증을 사용한다. 기존 프리셋 선택과 독립 에이전트의 카탈로그 조작을 지원하며 사용자 지정 상세 화면과 측정 로그는 보류한다.
+
+구현 조건, 현재 자동 검사와 플랫폼 빌드의 범위는 [제품 구현 기록](../../../../Product/Congregation/docs/GLOBAL_MENU_IMPLEMENTATION.md), [보류 목록](../../../../Product/Congregation/docs/GLOBAL_MENU_UI_DEFERRALS.md), [검증 기록](../../../../Product/Congregation/docs/NATIVE_VERIFICATION.md)을 따른다.

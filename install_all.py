@@ -2,6 +2,7 @@
 """Discover, order, test and reinstall the SDK projects next to this script."""
 import argparse
 import datetime
+import io
 import json
 import os
 from pathlib import Path
@@ -67,6 +68,38 @@ def ordered(projects):
     return result
 
 
+def dependency_closure(projects, names):
+    """Return the selected projects and their transitive local prerequisites."""
+    selected = set(names)
+    pending = list(selected)
+    while pending:
+        for dependency in projects[pending.pop()]["dependencies"] - selected:
+            selected.add(dependency)
+            pending.append(dependency)
+    return selected
+
+
+def installation_order(projects, selected=(), reuse_dependencies=False):
+    """Place the output provider and its prerequisites before other projects.
+
+    The provider is an installer dependency, not an added dependency between
+    SDK modules. A targeted retry can explicitly reuse installed prerequisites.
+    """
+    order = ordered(projects)
+    if selected:
+        selected = set(selected)
+        if not reuse_dependencies:
+            if "iiFileProvider" in projects:
+                selected.add("iiFileProvider")
+            selected = dependency_closure(projects, selected)
+        order = [name for name in order if name in selected]
+    if "iiFileProvider" in order:
+        bootstrap = dependency_closure(projects, {"iiFileProvider"}) & set(order)
+        order = ([name for name in order if name in bootstrap]
+                 + [name for name in order if name not in bootstrap])
+    return order
+
+
 def parse_overrides(values, projects):
     result = {name: [] for name in projects}
     for value in values:
@@ -80,18 +113,45 @@ def parse_overrides(values, projects):
 def run(command, directory, environment, log):
     log.write("$ " + shlex.join(str(arg) for arg in command) + "\n")
     log.flush()
-    subprocess.run(command, cwd=directory, env=environment, stdout=log,
-                   stderr=subprocess.STDOUT, check=True)
+    if isinstance(log, io.StringIO):
+        # Before the provider exists there is no file descriptor for the log.
+        # Capture diagnostics in memory and preserve them even on failure.
+        result = subprocess.run(command, cwd=directory, env=environment,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                text=True, encoding="utf-8", errors="replace")
+        log.write(result.stdout)
+        result.check_returncode()
+    else:
+        subprocess.run(command, cwd=directory, env=environment, stdout=log,
+                       stderr=subprocess.STDOUT, check=True)
 
 
-def provider_operation(operation, path, content=""):
+def installed_provider_library(prefix):
+    """Find the host shared library in the just-installed provider prefix."""
+    name = ("iiFileProviderNative.dll" if os.name == "nt" else
+            "libiiFileProviderNative.dylib" if sys.platform == "darwin" else
+            "libiiFileProviderNative.so")
+    for directory in ("lib", "lib64", "bin"):
+        candidate = prefix / directory / name
+        if candidate.is_file():
+            return candidate
+    raise ValueError(f"iiFileProvider native shared library was not installed under {prefix}; "
+                     "enable IIFILEPROVIDER_BUILD_NATIVE_API and shared libraries")
+
+
+def provider_operation(operation, path, content="", native_library=None):
     """Use a short-lived provider process, including while its SDK is updated."""
     provider_python = Path(__file__).resolve().parent / "iiFileProvider" / "python"
     if not provider_python.is_dir():
         raise ValueError("iiFileProvider Python sources are required to create installer output")
     worker = '''import sys
+from pathlib import Path
 import ii_file_provider as fp
-operation, path = sys.argv[1:3]
+operation, path, expected_library = sys.argv[1:4]
+if expected_library:
+    selected = fp._native()._name
+    if not selected or Path(selected).resolve() != Path(expected_library).resolve():
+        raise RuntimeError("iiFileProvider did not load the selected native library")
 if operation == "mkdir":
     fp.mkdir(path, parents=True, exist_ok=True)
 elif operation == "create":
@@ -104,15 +164,22 @@ else:
 '''
     environment = os.environ.copy()
     environment["PYTHONPATH"] = str(provider_python) + (os.pathsep + environment["PYTHONPATH"] if environment.get("PYTHONPATH") else "")
-    result = subprocess.run([sys.executable, "-B", "-c", worker, operation, str(path)],
+    if native_library is not None:
+        environment["IIFILEPROVIDER_NATIVE_LIBRARY"] = str(native_library)
+    result = subprocess.run([sys.executable, "-B", "-c", worker, operation, str(path),
+                             str(native_library) if native_library is not None else ""],
                             input=content, text=True, capture_output=True, env=environment)
     if result.returncode:
         raise ValueError(f"iiFileProvider {operation} failed for {path}: {result.stderr.strip()}")
 
 
-def save_report(logs, report):
+def save_report(logs, report, native_library=None):
     # The provider stages and publishes the complete replacement atomically.
-    provider_operation("write", logs / "report.json", json.dumps(report, indent=2) + "\n")
+    content = json.dumps(report, indent=2) + "\n"
+    if native_library is None:
+        provider_operation("write", logs / "report.json", content)
+    else:
+        provider_operation("write", logs / "report.json", content, native_library=native_library)
 
 
 def check_manifest(build, name, expected_prefix):
@@ -225,6 +292,13 @@ def install_project(name, project, projects, args, environment, log, definitions
             run(["ctest", "--test-dir", str(build), "-C", args.configuration,
                  "--output-on-failure", "--no-tests=error"], directory, environment, log)
         primary_count = check_manifest(build, name, prefix)
+        if name == "iiFileProvider":
+            # A leftover library from an older install must not satisfy the
+            # bootstrap when this build did not actually install the native API.
+            library = installed_provider_library(prefix)
+            manifest = (build / "install_manifest.txt").read_text(encoding="utf-8").splitlines()
+            if str(library) not in manifest:
+                raise ValueError(f"{name}: native shared library is absent from the current install manifest")
         host = {"Darwin": "macos", "Linux": "linux", "Windows": "windows"}.get(platform.system())
         host_prefix = prefix / "platforms" / (host or "unknown")
         if args.refresh_host_prefix and host and host_prefix.is_dir():
@@ -282,15 +356,7 @@ def main(argv=None):
             parser.error(f"Unknown SDK: {name}")
     definitions = parse_overrides(args.define, projects)
     installer_args = parse_overrides(args.installer_arg, projects)
-    order = ordered(projects)
-    if args.only:
-        selected = set(args.only)
-        pending = list(selected)
-        while pending and not args.no_dependencies:
-            for dependency in projects[pending.pop()]["dependencies"] - selected:
-                selected.add(dependency)
-                pending.append(dependency)
-        order = [name for name in order if name in selected]
+    order = installation_order(projects, args.only, args.no_dependencies)
     report = {"started_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
               "root": str(args.root), "platform": platform.system(), "order": order,
               "skipped_directories": skipped, "projects": {}}
@@ -304,22 +370,48 @@ def main(argv=None):
         if path.is_symlink():
             raise ValueError("SDK install state cannot be a symlink")
     logs = args.root / "resources/.state/install-all" / datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-    provider_operation("mkdir", logs)
     report["projects"] = {name: {"status": "pending"} for name in order}
-    save_report(logs, report)
+    bootstrap_pending = "iiFileProvider" in order
+    bootstrap_logs = {}
+    native_library = None
+    if not bootstrap_pending:
+        provider_operation("mkdir", logs)
+        save_report(logs, report)
     environment = os.environ.copy()
     for variable in ("DYLD_LIBRARY_PATH", "DYLD_FRAMEWORK_PATH", "DYLD_FALLBACK_LIBRARY_PATH",
                      "QML_IMPORT_PATH", "QML2_IMPORT_PATH", "QT_QML_IMPORT_PATH", "CPATH",
                      "CPLUS_INCLUDE_PATH", "LIBRARY_PATH"):
         environment.pop(variable, None)
     prefixes = ([str(args.qt_prefix)] if args.qt_prefix else [])
-    prefixes += [str(args.prefix_root / name) for name in ordered(projects)]
+    prefixes += [str(args.prefix_root / name) for name in installation_order(projects)]
     prefixes += [value for value in environment.get("CMAKE_PREFIX_PATH", "").replace(os.pathsep, ";").split(";") if value]
     environment.update(CMAKE_PREFIX_PATH=";".join(dict.fromkeys(prefixes)),
                        CMAKE_BUILD_PARALLEL_LEVEL=str(args.jobs), CTEST_PARALLEL_LEVEL=str(args.test_jobs))
     if args.qt_prefix:
         environment.update(QT_PREFIX_PATH=str(args.qt_prefix), Qt6_DIR=str(args.qt_prefix / "lib/cmake/Qt6"))
-    print(f"Logs and report: {logs}", flush=True)
+    print(f"Logs and report: {logs}" + (" (after iiFileProvider bootstrap)" if bootstrap_pending else ""), flush=True)
+
+    def create_log(path, content=""):
+        """Create a provider-owned log and optionally append buffered output."""
+        if native_library is None:
+            provider_operation("create", path)
+        else:
+            provider_operation("create", path, native_library=native_library)
+        if content:
+            with os.fdopen(os.open(path, os.O_WRONLY | os.O_APPEND), "a", encoding="utf-8") as output:
+                output.write(content)
+
+    def bootstrap_failure(message):
+        """Expose the volatile report and failed logs when no provider exists."""
+        print(f"iiFileProvider bootstrap failed: {message}", file=sys.stderr, flush=True)
+        for project_name, content in bootstrap_logs.items():
+            if args.keep_logs or report["projects"][project_name]["status"] == "failed":
+                print(f"Bootstrap log for {project_name}:\n{content}", file=sys.stderr, flush=True)
+        report["finished_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        report["success"] = False
+        print("Bootstrap report (not persisted):\n" + json.dumps(report, indent=2), file=sys.stderr, flush=True)
+        return 1
+
     for name in order:
         failed_dependencies = [dep for dep in projects[name]["dependencies"]
                                if dep in report["projects"] and report["projects"][dep]["status"] != "installed"]
@@ -329,30 +421,54 @@ def main(argv=None):
             print(f"Installing {name}…", flush=True)
             logfile = logs / f"{name}.log"
             report["projects"][name] = {"status": "running", "log": str(logfile)}
-            save_report(logs, report)
+            if not bootstrap_pending:
+                save_report(logs, report, native_library)
+            buffered_log = io.StringIO() if bootstrap_pending else None
             try:
-                provider_operation("create", logfile)
-                # No O_CREAT: only the provider is allowed to create the file.
-                with os.fdopen(os.open(logfile, os.O_WRONLY | os.O_APPEND), "a", encoding="utf-8") as log:
+                if buffered_log is not None:
                     details = install_project(name, projects[name], projects, args, environment,
-                                              log, definitions[name], installer_args[name])
+                                              buffered_log, definitions[name], installer_args[name])
+                else:
+                    create_log(logfile)
+                    # No O_CREAT: only the provider is allowed to create the file.
+                    with os.fdopen(os.open(logfile, os.O_WRONLY | os.O_APPEND), "a", encoding="utf-8") as log:
+                        details = install_project(name, projects[name], projects, args, environment,
+                                                  log, definitions[name], installer_args[name])
                 result = {"status": "installed", **details}
                 if args.keep_logs:
                     result["log"] = str(logfile)
-                else:
+                elif buffered_log is None:
                     logfile.unlink()
             except (subprocess.CalledProcessError, OSError, ValueError) as error:
                 result = {"status": "failed", "error": str(error), "log": str(logfile)}
-                if logfile.is_file():
+                if buffered_log is not None:
+                    print(buffered_log.getvalue()[-3000:] or str(error), flush=True)
+                elif logfile.is_file():
                     print(logfile.read_text(encoding="utf-8", errors="replace")[-3000:], flush=True)
                 else:
                     print(str(error), flush=True)
+            if buffered_log is not None:
+                bootstrap_logs[name] = buffered_log.getvalue()
         report["projects"][name] = result
         print(f"{name}: {result['status']}", flush=True)
-        save_report(logs, report)
+        if bootstrap_pending and name == "iiFileProvider":
+            if result["status"] != "installed":
+                return bootstrap_failure(f"iiFileProvider is {result['status']}")
+            try:
+                native_library = installed_provider_library(args.prefix_root / name)
+                provider_operation("mkdir", logs, native_library=native_library)
+                for project_name, content in bootstrap_logs.items():
+                    if args.keep_logs or report["projects"][project_name]["status"] == "failed":
+                        create_log(logs / f"{project_name}.log", content)
+                save_report(logs, report, native_library)
+            except (OSError, ValueError) as error:
+                return bootstrap_failure(str(error))
+            bootstrap_pending = False
+        elif not bootstrap_pending:
+            save_report(logs, report, native_library)
     report["finished_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     report["success"] = all(result["status"] == "installed" for result in report["projects"].values())
-    save_report(logs, report)
+    save_report(logs, report, native_library)
     print(f"Report: {logs / 'report.json'}", flush=True)
     return 0 if report["success"] else 1
 
