@@ -1,0 +1,55 @@
+{
+  "format": "iisacc.agent-document-index",
+  "schema_version": 1,
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiTextServices",
+    "name": "iiTextServices",
+    "root": "SDK/iiTextServices",
+    "kind": "sdk"
+  },
+  "documentation_root": "docs",
+  "agent_schema": "docs/agent-document.schema.json",
+  "documents": [
+    {
+      "document_id": "urn:iisacc:document:369d25f4b583b667ec4ac030adfdbaa0592ad1ddf580cc8923decb4c2383a399",
+      "source": "README.md",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "source_sha256": "bcde42afe23ac609b22c101326ebd6216062cf5f0dfca9c30b0188890997e836",
+      "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:beb16d18a471e37b30c1018fca51c7ad34c6be112246b15e1733f710c6bdda9f",
+      "source": "AGENT.md",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "source_sha256": "c2ea31fa6f758678f9f8cba0d091905159541dede5b39aead6b0b42135fd984f",
+      "role": "instructions"
+    },
+    {
+      "document_id": "urn:iisacc:document:20b2f571ebb17f06495bb92eb0ecbd49921e95c3227615d1090122b79a5b7631",
+      "source": "docs/README.md",
+      "agent_json": "docs/README.agent.json",
+      "source_sha256": "bdfa9d1083d9a3cd59c33fb32e16d79d62acfce3ab2a2cbecb7c2bbf3067bb04",
+      "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:fbfedbd9ad1c675e17726ac98b91f808ff536f42e6f0155af0dd326b0169b68c",
+      "source": "docs/Contract.md",
+      "agent_json": "docs/Contract.agent.json",
+      "source_sha256": "aba32bdb7ff4ce5489ff25a55d08e0eb0c8cb158551703ef2147a63f263deef5",
+      "role": "guide"
+    }
+  ],
+  "layout": {
+    "human_entry": "README.md",
+    "agent_entry": "AGENT.md",
+    "human_format": "markdown",
+    "agent_format": "structured_json",
+    "source_authority": "markdown"
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "format": "iisacc.agent-document-index",
+  "schema_version": 1,
+  "project": {
+    "id": "urn:iisacc:project:SDK%2Fii3DScene",
+    "name": "ii3DScene",
+    "root": "SDK/ii3DScene",
+    "kind": "sdk"
+  },
+  "documentation_root": "docs",
+  "agent_schema": "docs/agent-document.schema.json",
+  "documents": [
+    {
+      "document_id": "urn:iisacc:document:d406b662bfede69da4b979683325951a1baadef61531a6c20c3e5b6e02091e95",
+      "source": "AGENT.md",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "source_sha256": "f1efa6b835ca716d16a3d1df09b2b37ce5dc792a912b45136028db0f769f2c64",
+      "role": "instructions"
+    },
+    {
+      "document_id": "urn:iisacc:document:f290e32d97ad12dc021aa32847ef843297fa751424390f1c802ebe38d859524a",
+      "source": "AGENTS.md",
+      "agent_json": "docs/Entrypoints/AGENTS.agent.json",
+      "source_sha256": "8e9f7d9276feb5783dc6ed90b7fb633ff8e479d5753a2de87594ce6d917c4f3d",
+      "role": "instructions"
+    },
+    {
+      "document_id": "urn:iisacc:document:046a2da08c2914f30cefc525cc104219d3360f89aa21bd6ba984b620323f9a14",
+      "source": "README.md",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "source_sha256": "2f02b7c24c095f801d084b4ea3865ad72c679da28bc9b893ba07ccc53c344d66",
+      "role": "readme"
+    },
+    {
+      "document_id": "urn:iisacc:document:34bda242e1284d8389c11f8f709cf134b336a18c74a030b135259d784170960f",
+      "source": "docs/contract.md",
+      "agent_json": "docs/contract.agent.json",
+      "source_sha256": "5e4df39f6676d27ed9c9f5b69a810b72651e7271fab4ba1333a96a58d8103cc6",
+      "role": "contract"
+    },
+    {
+      "document_id": "urn:iisacc:document:dd48acd083c5ea38c002518c562b3d7b71ff6a0a2282e286a55656136199c9ac",
+      "source": "docs/ground-packing.md",
+      "agent_json": "docs/ground-packing.agent.json",
+      "source_sha256": "8d96229b3a799d0c33fc93d1dd8f2523bfd8a3d1c3f1e8caec5ff4f134531cfc",
+      "role": "contract"
+    },
+    {
+      "document_id": "urn:iisacc:document:61d5bbbe1f9a6c52c20f1dd865a3b1103a6cbd84a2b583cb6681489642558b83",
+      "source": "docs/mesh-processing-decision.md",
+      "agent_json": "docs/mesh-processing-decision.agent.json",
+      "source_sha256": "f097a8b6d114370805dbf7cd3c5ff6f0ced52253a2d015681a2defe2fdaa821b",
+      "role": "decision"
+    }
+  ],
+  "layout": {
+    "human_entry": "README.md",
+    "agent_entry": "AGENT.md",
+    "human_format": "markdown",
+    "agent_format": "structured_json",
+    "source_authority": "markdown"
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

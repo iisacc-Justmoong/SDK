@@ -1,0 +1,366 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:83265a5699ffd749a80d64ad2dc8b5323ab4a0885a16caea70130664b27fdea7",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiTimelineRender",
+    "name": "iiTimelineRender",
+    "root": "SDK/iiTimelineRender",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "docs/Specification.md",
+    "sha256": "28562066cc85b3151623838836f444875cf975a772759dbc4da71058587cf1ce",
+    "bytes": 3924,
+    "line_count": 29,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "iiTimelineRender 동작 계약",
+    "role": "specification",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiTimelineRender 동작 계약\n",
+      "level": 1,
+      "title": "iiTimelineRender 동작 계약",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "heading",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "## 범위와 소유권\n",
+      "level": 2,
+      "title": "범위와 소유권",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "iiTimelineRender는 앱이 제공하는 문서 식별자, 입력 리비전, 렌더 설정 식별자와 반열림 프레임 범위에 대해 작업과 프레임별 렌더 파생물의 참조를 관리한다. iiSharedCanvas의 시퀀스·타임라인 모델과 FCPXML·PNG·WAV 교환은 재구현하지 않는다. 앱은 해당 모델을 읽어 범위, 리비전, 변경 구간과 렌더 작업을 연결한다.\n",
+      "id": "b000005"
+    },
+    {
+      "kind": "blank",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "\n",
+      "id": "b000006"
+    },
+    {
+      "kind": "heading",
+      "start_line": 7,
+      "end_line": 7,
+      "raw": "## 계획과 재사용\n",
+      "level": 2,
+      "title": "계획과 재사용",
+      "id": "b000007"
+    },
+    {
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n",
+      "id": "b000008"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 9,
+      "end_line": 9,
+      "raw": "작업 영역 또는 선택 영역은 호출자가 제공한 하나의 반열림 범위 `[begin, end)`이다. 프레임은 음수가 아니며 끝은 시작보다 크다. 같은 문서·설정·리비전의 파생물은 재사용한다. 직전 리비전을 명시하고 변경 구간의 완전한 목록을 제공한 경우에만, 직전 리비전의 변경 구간 밖 프레임을 새 리비전에 재사용한다. 목록의 완전성과 렌더 설정 식별자의 정확성은 호출자 책임이다. 직전 리비전이 없거나 변경 목록을 알 수 없으면 다른 리비전에서 재사용하지 않는다. 시작 시점의 캐시 세대가 바뀐 작업은 완료를 거부한다.\n",
+      "id": "b000009"
+    },
+    {
+      "kind": "blank",
+      "start_line": 10,
+      "end_line": 10,
+      "raw": "\n",
+      "id": "b000010"
+    },
+    {
+      "kind": "heading",
+      "start_line": 11,
+      "end_line": 11,
+      "raw": "## 실행과 취소\n",
+      "level": 2,
+      "title": "실행과 취소",
+      "id": "b000011"
+    },
+    {
+      "kind": "blank",
+      "start_line": 12,
+      "end_line": 12,
+      "raw": "\n",
+      "id": "b000012"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 13,
+      "end_line": 13,
+      "raw": "계획은 앱이 선택한 렌더러가 만들어야 하는 프레임 목록을 반환한다. 앱이 프레임을 그려 파생물 식별자와 함께 반환하면 하나의 작업으로 원자적으로 등록한다. 프레임이 빠지거나 중복되거나 범위 밖이면 등록하지 않는다. 취소는 새로운 캐시 세대와 취소된 계획을 반환해 그 이전 계획의 완료를 차단한다. 앱은 반환된 캐시와 계획을 현재 상태로 채택하고 렌더러에도 취소를 전달한다. 취소된 작업은 결과를 등록하지 않으며 호출자가 만든 미등록 파생물의 폐기 목록을 반환한다. 취소 후 늦게 도착한 파생물도 같은 취소 상태에 전달해 폐기 목록을 얻는다. 렌더러 호출, 스케줄링, 상태 직렬화, 파일 생성은 외부 실행자가 맡는다.\n",
+      "id": "b000013"
+    },
+    {
+      "kind": "blank",
+      "start_line": 14,
+      "end_line": 14,
+      "raw": "\n",
+      "id": "b000014"
+    },
+    {
+      "kind": "heading",
+      "start_line": 15,
+      "end_line": 15,
+      "raw": "## 무효화와 삭제\n",
+      "level": 2,
+      "title": "무효화와 삭제",
+      "id": "b000015"
+    },
+    {
+      "kind": "blank",
+      "start_line": 16,
+      "end_line": 16,
+      "raw": "\n",
+      "id": "b000016"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 17,
+      "end_line": 17,
+      "raw": "명시된 문서, 리비전, 렌더 설정과 프레임 범위에 일치하는 캐시 참조를 무효화한다. 무효화 또는 전체 캐시 비우기는 더 이상 어떤 캐시 참조에서도 사용하지 않는 파생물 식별자만 폐기 목록에 포함한다. 폐기는 앱이 소유한 파생물 저장소에서 수행한다. 원본 문서와 원본 미디어는 등록·삭제 대상이 아니다. 모듈은 파일 경로를 해석하거나 파일을 삭제하지 않는다. 동일 식별자의 수명과 다른 저장소와의 격리는 호출자 책임이다.\n",
+      "id": "b000017"
+    },
+    {
+      "kind": "blank",
+      "start_line": 18,
+      "end_line": 18,
+      "raw": "\n",
+      "id": "b000018"
+    },
+    {
+      "kind": "heading",
+      "start_line": 19,
+      "end_line": 19,
+      "raw": "## 실패와 동시성\n",
+      "level": 2,
+      "title": "실패와 동시성",
+      "id": "b000019"
+    },
+    {
+      "kind": "blank",
+      "start_line": 20,
+      "end_line": 20,
+      "raw": "\n",
+      "id": "b000020"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 21,
+      "end_line": 21,
+      "raw": "잘못된 범위와 식별자, 중복 파생물, 오래된 작업과 잘못된 완료 집합은 오류로 거부하고 입력 캐시를 변경하지 않는다. 공개 연산은 값을 받아 새 값을 반환하며 공유 전역 상태와 암묵적 I/O가 없다. 호출자는 캐시를 소유하고 같은 캐시의 작업 순서와 동시 접근을 직렬화한다.\n",
+      "id": "b000021"
+    },
+    {
+      "kind": "blank",
+      "start_line": 22,
+      "end_line": 22,
+      "raw": "\n",
+      "id": "b000022"
+    },
+    {
+      "kind": "heading",
+      "start_line": 23,
+      "end_line": 23,
+      "raw": "## iiSharedCanvas 조합 검증\n",
+      "level": 2,
+      "title": "iiSharedCanvas 조합 검증",
+      "id": "b000023"
+    },
+    {
+      "kind": "blank",
+      "start_line": 24,
+      "end_line": 24,
+      "raw": "\n",
+      "id": "b000024"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 25,
+      "end_line": 25,
+      "raw": "별도 `example/SharedCanvas` 소비자는 iiSharedCanvas의 `TimelineSequence.workArea`를 읽고 `renderFrame`이 실제로 반환한 픽셀을 앱 소유 저장소에 보관한다. 4프레임 작업 영역의 첫 리비전을 렌더한 뒤 변경된 두 프레임만 다시 렌더하고 이전 리비전의 공유 중인 파생물이 보존되는지 자동 테스트한다. 이 예제의 시간 기준은 1틱이 1프레임인 경우이며, 임의의 유리수 시간 기준 변환은 앱에서 수행해야 한다.\n",
+      "id": "b000025"
+    },
+    {
+      "kind": "blank",
+      "start_line": 26,
+      "end_line": 26,
+      "raw": "\n",
+      "id": "b000026"
+    },
+    {
+      "kind": "heading",
+      "start_line": 27,
+      "end_line": 27,
+      "raw": "## 검증 범위\n",
+      "level": 2,
+      "title": "검증 범위",
+      "id": "b000027"
+    },
+    {
+      "kind": "blank",
+      "start_line": 28,
+      "end_line": 28,
+      "raw": "\n",
+      "id": "b000028"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 29,
+      "end_line": 29,
+      "raw": "호스트의 공유·정적 빌드에서 리비전 재사용, 변경 프레임 재생성, 취소·늦은 결과·세대 충돌, 파생물 참조 삭제와 C++·Python 설치 소비자를 자동 검증했다. Windows와 WebAssembly 교차 컴파일러 검사는 핵심 구현의 구문만 확인한다.\n",
+      "id": "b000029"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiTimelineRender 동작 계약",
+      "anchor": "iitimelinerender-동작-계약",
+      "start_line": 1
+    },
+    {
+      "block_id": "b000003",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "범위와 소유권",
+      "anchor": "범위와-소유권",
+      "start_line": 3
+    },
+    {
+      "block_id": "b000007",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "계획과 재사용",
+      "anchor": "계획과-재사용",
+      "start_line": 7
+    },
+    {
+      "block_id": "b000011",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "실행과 취소",
+      "anchor": "실행과-취소",
+      "start_line": 11
+    },
+    {
+      "block_id": "b000015",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "무효화와 삭제",
+      "anchor": "무효화와-삭제",
+      "start_line": 15
+    },
+    {
+      "block_id": "b000019",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "실패와 동시성",
+      "anchor": "실패와-동시성",
+      "start_line": 19
+    },
+    {
+      "block_id": "b000023",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "iiSharedCanvas 조합 검증",
+      "anchor": "iisharedcanvas-조합-검증",
+      "start_line": 23
+    },
+    {
+      "block_id": "b000027",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "검증 범위",
+      "anchor": "검증-범위",
+      "start_line": 27
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000005",
+        "line": 5,
+        "text": "iiTimelineRender는 앱이 제공하는 문서 식별자, 입력 리비전, 렌더 설정 식별자와 반열림 프레임 범위에 대해 작업과 프레임별 렌더 파생물의 참조를 관리한다. iiSharedCanvas의 시퀀스·타임라인 모델과 FCPXML·PNG·WAV 교환은 재구현하지 않는다. 앱은 해당 모델을 읽어 범위, 리비전, 변경 구간과 렌더 작업을 연결한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000009",
+        "line": 9,
+        "text": "작업 영역 또는 선택 영역은 호출자가 제공한 하나의 반열림 범위 `[begin, end)`이다. 프레임은 음수가 아니며 끝은 시작보다 크다. 같은 문서·설정·리비전의 파생물은 재사용한다. 직전 리비전을 명시하고 변경 구간의 완전한 목록을 제공한 경우에만, 직전 리비전의 변경 구간 밖 프레임을 새 리비전에 재사용한다. 목록의 완전성과 렌더 설정 식별자의 정확성은 호출자 책임이다. 직전 리비전이 없거나 변경 목록을 알 수 없으면 다른 리비전에서 재사용하지 않는다. 시작 시점의 캐시 세대가 바뀐 작업은 완료를 거부한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000013",
+        "line": 13,
+        "text": "계획은 앱이 선택한 렌더러가 만들어야 하는 프레임 목록을 반환한다. 앱이 프레임을 그려 파생물 식별자와 함께 반환하면 하나의 작업으로 원자적으로 등록한다. 프레임이 빠지거나 중복되거나 범위 밖이면 등록하지 않는다. 취소는 새로운 캐시 세대와 취소된 계획을 반환해 그 이전 계획의 완료를 차단한다. 앱은 반환된 캐시와 계획을 현재 상태로 채택하고 렌더러에도 취소를 전달한다. 취소된 작업은 결과를 등록하지 않으며 호출자가 만든 미등록 파생물의 폐기 목록을 반환한다. 취소 후 늦게 도착한 파생물도 같은 취소 상태에 전달해 폐기 목록을 얻는다. 렌더러 호출, 스케줄링, 상태 직렬화, 파일 생성은 외부 실행자가 맡는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000017",
+        "line": 17,
+        "text": "명시된 문서, 리비전, 렌더 설정과 프레임 범위에 일치하는 캐시 참조를 무효화한다. 무효화 또는 전체 캐시 비우기는 더 이상 어떤 캐시 참조에서도 사용하지 않는 파생물 식별자만 폐기 목록에 포함한다. 폐기는 앱이 소유한 파생물 저장소에서 수행한다. 원본 문서와 원본 미디어는 등록·삭제 대상이 아니다. 모듈은 파일 경로를 해석하거나 파일을 삭제하지 않는다. 동일 식별자의 수명과 다른 저장소와의 격리는 호출자 책임이다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000021",
+        "line": 21,
+        "text": "잘못된 범위와 식별자, 중복 파생물, 오래된 작업과 잘못된 완료 집합은 오류로 거부하고 입력 캐시를 변경하지 않는다. 공개 연산은 값을 받아 새 값을 반환하며 공유 전역 상태와 암묵적 I/O가 없다. 호출자는 캐시를 소유하고 같은 캐시의 작업 순서와 동시 접근을 직렬화한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000025",
+        "line": 25,
+        "text": "별도 `example/SharedCanvas` 소비자는 iiSharedCanvas의 `TimelineSequence.workArea`를 읽고 `renderFrame`이 실제로 반환한 픽셀을 앱 소유 저장소에 보관한다. 4프레임 작업 영역의 첫 리비전을 렌더한 뒤 변경된 두 프레임만 다시 렌더하고 이전 리비전의 공유 중인 파생물이 보존되는지 자동 테스트한다. 이 예제의 시간 기준은 1틱이 1프레임인 경우이며, 임의의 유리수 시간 기준 변환은 앱에서 수행해야 한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

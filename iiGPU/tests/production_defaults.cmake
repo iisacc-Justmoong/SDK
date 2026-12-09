@@ -6,7 +6,7 @@ if(EXISTS "${probe}")
     message(FATAL_ERROR "Refusing to overwrite an existing probe: ${probe}")
 endif()
 execute_process(COMMAND "${CMAKE_COMMAND}" -S "${SOURCE_ROOT}" -B "${probe}"
-    -DIIGPU_WEBGPU=OFF RESULT_VARIABLE status OUTPUT_QUIET)
+    -DIIGPU_WEBGPU=OFF "-DiiSDKCore_DIR=${CORE_PACKAGE_DIR}" RESULT_VARIABLE status OUTPUT_QUIET)
 if(NOT status EQUAL 0)
     message(FATAL_ERROR "Default configuration failed")
 endif()

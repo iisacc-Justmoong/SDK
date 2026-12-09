@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.24)
+project(iiDocumentSessionConsumer LANGUAGES CXX)
+find_package(iiDocumentSession 0.1 CONFIG REQUIRED)
+add_executable(consumer main.cpp)
+iiDocumentSession_use(consumer)
+include(CTest)
+add_test(NAME installed_consumer COMMAND consumer)

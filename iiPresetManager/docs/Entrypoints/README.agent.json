@@ -1,0 +1,93 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:e541789eb5a00a6b2a327dcf296d7a9740f31c4a44df011d58fba0458e777622",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiPresetManager",
+    "name": "iiPresetManager",
+    "root": "SDK/iiPresetManager",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "README.md",
+    "sha256": "f5ed93e2426b94af20d7e8486c43e693e4d16b469e748bdf3009c7b7ed562db4",
+    "bytes": 818,
+    "line_count": 14,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "iiPresetManager",
+    "role": "overview",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiPresetManager\n",
+      "level": 1,
+      "title": "iiPresetManager",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 6,
+      "raw": "Stable identities, names, categories, versions, and explicit collision policies\nfor pattern and custom-shape presets. Applications own payloads and persistence.\nThe C++23 entry point is `<iiPresetManager>` and its CMake target is\n`iiPresetManager::iiPresetManager`. See [the contract](docs/Contract.md).\n",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 7,
+      "end_line": 7,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 8,
+      "end_line": 14,
+      "raw": "The optional Python API (`IIPRESETMANAGER_BUILD_PYTHON=ON`) uses pybind11 3 and\ninstalls under `lib/iiPresetManager/python`. Both interfaces return a proposed\ncatalog and leave committing it to the host. `install.sh` builds through\niiSDKBuilder; set `IISDK_BUILDER`, `IISDK_CORE_PREFIX`, `PYBIND11_PREFIX`, and\n`IISDK_PREFIX` when those paths differ from the defaults.\nThe installed package includes its Apache-2.0 license and the pybind11\nBSD-3-Clause notice when Python bindings are enabled.\n",
+      "id": "b000005"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiPresetManager",
+      "anchor": "iipresetmanager",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "the contract",
+        "target": "docs/Contract.md",
+        "kind": "relative",
+        "line": 6
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

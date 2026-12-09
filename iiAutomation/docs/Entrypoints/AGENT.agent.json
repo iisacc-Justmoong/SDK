@@ -1,0 +1,104 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:405c6abe717b025afc4850c5bd560084dd87e932bd26d5c45acf7b755a974e16",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiAutomation",
+    "name": "iiAutomation",
+    "root": "SDK/iiAutomation",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "AGENT.md",
+    "sha256": "1bd287d3fe599e36f3851d400979bb3fdbd36a65e8a66a81d1f176154f3c1a1a",
+    "bytes": 312,
+    "line_count": 5,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "iiAutomation 작업 지침",
+    "role": "instructions",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiAutomation 작업 지침\n",
+      "level": 1,
+      "title": "iiAutomation 작업 지침",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "list",
+      "start_line": 3,
+      "end_line": 5,
+      "raw": "- 명령 실행은 외부에서 수행하고 사건과 결과를 명시적으로 전달한다.\n- 에이전트 인터페이스, 스크립트 런타임, iiJob 영속 저장소를 중복 구현하지 않는다.\n- [계약](docs/Contract.md)과 구조화된 JSON을 함께 갱신한다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "명령 실행은 외부에서 수행하고 사건과 결과를 명시적으로 전달한다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "에이전트 인터페이스, 스크립트 런타임, iiJob 영속 저장소를 중복 구현하지 않는다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "[계약](docs/Contract.md)과 구조화된 JSON을 함께 갱신한다.",
+          "checked": null
+        }
+      ],
+      "id": "b000003"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiAutomation 작업 지침",
+      "anchor": "iiautomation-작업-지침",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000003",
+        "line": 4,
+        "text": "- 에이전트 인터페이스, 스크립트 런타임, iiJob 영속 저장소를 중복 구현하지 않는다.",
+        "basis": "lexical_match",
+        "context": "list"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "계약",
+        "target": "docs/Contract.md",
+        "kind": "relative",
+        "line": 5
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

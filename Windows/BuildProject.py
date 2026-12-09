@@ -21,8 +21,11 @@ RUN.mkdir(parents=True, exist_ok=True)
 ctypes.windll.kernel32.SetErrorMode(0x8003)
 PYTHON = Path(sys.executable)
 
-QT_LVRS_CONSUMERS = {'SDK/iiAccountManager', 'SDK/iiLicenseManager',
-                     'SDK/iiSocietyHelper', 'SDK/iiPhotoLibrary', 'Product/Dreamscapes'}
+LEGACY_VIEW_OPTIONS = {
+    'iiAccountManager': 'IIACCOUNTMANAGER_BUILD_QUICK',
+    'iiLicenseManager': 'IILICENSEMANAGER_BUILD_VIEW_TESTS',
+    'iiPhotoLibrary': 'IIPHOTOLIBRARY_TEST_LEGACY_QML',
+}
 
 
 def environment(key, build=None, qt_lvrs=False):
@@ -30,7 +33,8 @@ def environment(key, build=None, qt_lvrs=False):
     env['CL'] = '/Zc:__cplusplus /bigobj /DNOMINMAX' if key == 'SDK/iiVoiceOver' else '/utf-8 /Zc:__cplusplus /bigobj /DNOMINMAX'
     build = build or ROOT / key / 'build'
     sdk_root = Path(os.environ['USERPROFILE']) / '.local/SDK'
-    installed = {path.name: path for path in (sdk_root.iterdir() if sdk_root.is_dir() else ()) if path.is_dir() and path.name != 'node_modules' and 'onnx' not in path.name.casefold()}
+    installed = {path.name: path for path in (sdk_root.iterdir() if sdk_root.is_dir() else ()) if path.is_dir() and path.name != 'node_modules' and 'onnx' not in path.name.casefold()
+                 and (qt_lvrs or path.name.casefold() not in {'lvrs', 'lvrs-svelte'})}
     projects = json.loads(Path(__file__).with_name('projects.json').read_text(encoding='utf-8'))
     pending = set(installed) & set(projects)
     prefixes = []
@@ -55,7 +59,7 @@ def environment(key, build=None, qt_lvrs=False):
     for name in tuple(env):
         if 'onnx' in name.casefold():
             env.pop(name)
-    use_qt = qt_lvrs or key in QT_LVRS_CONSUMERS
+    use_qt = qt_lvrs
     def selected(path):
         return path/'qt' if use_qt and path.name == 'LVRS' else path
     inherited_prefixes = [item for item in env.get('CMAKE_PREFIX_PATH', '').split(';') if item]
@@ -161,8 +165,9 @@ def configure(key, extras, *, source=None, build=None, prefix=None, phase='confi
         command.append('-DQt6_DIR=' + qt_dir)
     if source.name == 'iiDecision':
         command += ['-UIIDECISION_ONNX', '-UIIDECISION_LAYA', '-UONNXRuntime_*']
-    if key in QT_LVRS_CONSUMERS:
-        command += ['-DLVRS_DIR='+(Path(os.environ['USERPROFILE'])/'.local/SDK/LVRS/qt/lib/cmake/LVRS').as_posix()]
+    if source.name in LEGACY_VIEW_OPTIONS:
+        # Override stale caches. Explicit caller options below may opt in.
+        command.append('-D' + LEGACY_VIEW_OPTIONS[source.name] + ':BOOL=OFF')
     command += extras
     result = run(key, phase, command, env=env)
     if result['exit_code'] == 0:

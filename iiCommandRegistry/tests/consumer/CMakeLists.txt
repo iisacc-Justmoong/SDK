@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.24)
+project(iiCommandRegistryConsumer LANGUAGES CXX)
+find_package(iiCommandRegistry 0.1 CONFIG REQUIRED)
+add_executable(consumer main.cpp)
+iiCommandRegistry_use(consumer)
+include(CTest)
+add_test(NAME installed_consumer COMMAND consumer)

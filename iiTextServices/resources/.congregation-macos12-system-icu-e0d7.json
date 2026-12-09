@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "mode": "library",
+  "project": {
+    "name": "iiTextServices",
+    "source": "..",
+    "targets": [
+      "iiTextServices"
+    ],
+    "cache": {
+      "BUILD_SHARED_LIBS": "OFF",
+      "BUILD_TESTING": "OFF",
+      "IITEXTSERVICES_BUILD_PYTHON": "OFF",
+      "IITEXTSERVICES_BUILD_EXAMPLE": "OFF",
+      "CMAKE_OSX_DEPLOYMENT_TARGET": "12.0",
+      "iiSDKCore_DIR": "/Volumes/Workspace/SDK/iiSDKCore/build/canvas-consumer-core-stage/lib/cmake/iiSDKCore",
+      "ICU_INCLUDE_DIR": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include",
+      "ICU_UC_LIBRARY_RELEASE": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libicucore.tbd",
+      "ICU_I18N_LIBRARY_RELEASE": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libicucore.tbd"
+    }
+  },
+  "kits": [
+    {
+      "id": "macos-arm64",
+      "platform": "macos",
+      "architecture": "arm64",
+      "generator": "Ninja",
+      "prefixes": [
+        "/Volumes/Workspace/SDK/iiSDKCore/build/canvas-consumer-core-stage"
+      ]
+    }
+  ],
+  "configuration": "Release",
+  "jobs": 1,
+  "parallelKits": 1,
+  "timeoutSeconds": 14400
+}

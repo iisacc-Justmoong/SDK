@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "e1f5f058c1dcdc367d6b72fc6f9e17687accdff98464a0095d0d904047f6d4c3",
-    "bytes": 1704,
-    "line_count": 41,
+    "sha256": "e033991bfa978d9ec4873976dad5eb716ee4ea652e03984386f397a752cc3112",
+    "bytes": 1937,
+    "line_count": 48,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -39,11 +39,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000003",
       "kind": "paragraph",
       "start_line": 3,
       "end_line": 6,
-      "raw": "iiCompression provides bounded, in-memory gzip operations for C++23\napplications. It has no Qt or other iiSDK dependency; its implementation uses\nzlib. Applications can compose it with independent format and storage SDKs.\nSee [the gzip contract](docs/Gzip.md) and [dependency notice](NOTICE.md).\n"
+      "raw": "iiCompression provides bounded, in-memory gzip operations for C++23\napplications. It uses iiSDKCore Contracts and zlib without depending on Qt or\nother SDK modules. Applications can compose it with independent format and storage SDKs.\nSee [the gzip contract](docs/Gzip.md) and [dependency notice](NOTICE.md).\n",
+      "id": "b000003"
     },
     {
       "id": "b000004",
@@ -199,6 +199,64 @@
       "start_line": 41,
       "end_line": 41,
       "raw": "<!-- workspace-docs:readme:end -->\n"
+    },
+    {
+      "id": "b000022",
+      "kind": "blank",
+      "start_line": 42,
+      "end_line": 42,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 43,
+      "end_line": 43,
+      "raw": "---\n",
+      "id": "b000023"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 44,
+      "end_line": 44,
+      "raw": "수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리\n",
+      "id": "b000024"
+    },
+    {
+      "id": "b000025",
+      "kind": "blank",
+      "start_line": 45,
+      "end_line": 45,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 46,
+      "end_line": 46,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000026"
+    },
+    {
+      "id": "b000027",
+      "kind": "blank",
+      "start_line": 47,
+      "end_line": 47,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 48,
+      "end_line": 48,
+      "raw": "- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.",
+          "checked": null
+        }
+      ],
+      "id": "b000028"
     }
   ],
   "outline": [
@@ -225,10 +283,33 @@
       "title": "Documentation entry points",
       "anchor": "documentation-entry-points",
       "start_line": 35
+    },
+    {
+      "block_id": "b000026",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 46
     }
   ],
   "indexes": {
-    "directive_candidates": [],
+    "directive_candidates": [
+      {
+        "block_id": "b000007",
+        "line": 14,
+        "text": "The default build includes the library and its tests. To build only the library,",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000009",
+        "line": 23,
+        "text": "CMake generates a build-only forwarding header to preserve the public include.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
     "commands": [
       {
         "block_id": "b000005",
@@ -290,7 +371,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

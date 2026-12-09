@@ -1,0 +1,291 @@
+{
+  "format": "iiDocumentSession.document-projection.v1",
+  "role": "overview",
+  "source": {
+    "path": "README.md",
+    "sha256": "0a73a0ba43cec20309c33fee81a23d2d8d6290e8a85eaba21fcf054fe398abb8",
+    "bytes": 2531,
+    "line_count": 54,
+    "language": "en",
+    "encoding": "utf-8"
+  },
+  "headings": [
+    {
+      "line": 1,
+      "level": 1,
+      "title": "iiDocumentSession"
+    }
+  ],
+  "lines": [
+    {
+      "line": 1,
+      "kind": "heading",
+      "raw": "# iiDocumentSession\n"
+    },
+    {
+      "line": 2,
+      "kind": "blank",
+      "raw": "\n"
+    },
+    {
+      "line": 3,
+      "kind": "text",
+      "raw": "A native C++23 state machine for open document identities, activation, recent\n"
+    },
+    {
+      "line": 4,
+      "kind": "text",
+      "raw": "paths, dirty state, and host-orchestrated save/discard/cancel flows. Documents,\n"
+    },
+    {
+      "line": 5,
+      "kind": "text",
+      "raw": "edit history, dialogs, storage, and file writes remain host responsibilities.\n"
+    },
+    {
+      "line": 6,
+      "kind": "text",
+      "raw": "The [behavior and concurrency contract](docs/Contract.md) describes each effect,\n"
+    },
+    {
+      "line": 7,
+      "kind": "text",
+      "raw": "partial close, expected revision, and failure path.\n"
+    },
+    {
+      "line": 8,
+      "kind": "blank",
+      "raw": "\n"
+    },
+    {
+      "line": 9,
+      "kind": "fence",
+      "raw": "```cpp\n"
+    },
+    {
+      "line": 10,
+      "kind": "code",
+      "raw": "#include <iiDocumentSession>\n"
+    },
+    {
+      "line": 11,
+      "kind": "code",
+      "raw": "using namespace ii::document;\n"
+    },
+    {
+      "line": 12,
+      "kind": "code",
+      "raw": "\n"
+    },
+    {
+      "line": 13,
+      "kind": "code",
+      "raw": "Session session;\n"
+    },
+    {
+      "line": 14,
+      "kind": "code",
+      "raw": "Request open;\n"
+    },
+    {
+      "line": 15,
+      "kind": "code",
+      "raw": "open.operation = Operation::open;\n"
+    },
+    {
+      "line": 16,
+      "kind": "code",
+      "raw": "open.document = {.id=\"document-1\", .path=\"/artwork\", .dirty=true};\n"
+    },
+    {
+      "line": 17,
+      "kind": "code",
+      "raw": "Result state = session.execute(open);\n"
+    },
+    {
+      "line": 18,
+      "kind": "code",
+      "raw": "\n"
+    },
+    {
+      "line": 19,
+      "kind": "code",
+      "raw": "Request close;\n"
+    },
+    {
+      "line": 20,
+      "kind": "code",
+      "raw": "close.operation = Operation::close_all;\n"
+    },
+    {
+      "line": 21,
+      "kind": "code",
+      "raw": "state = session.execute(close); // decide_close: host asks the user\n"
+    },
+    {
+      "line": 22,
+      "kind": "code",
+      "raw": "Request decision;\n"
+    },
+    {
+      "line": 23,
+      "kind": "code",
+      "raw": "decision.operation = Operation::decide;\n"
+    },
+    {
+      "line": 24,
+      "kind": "code",
+      "raw": "decision.token = state.effect.token;\n"
+    },
+    {
+      "line": 25,
+      "kind": "code",
+      "raw": "decision.decision = Decision::save;\n"
+    },
+    {
+      "line": 26,
+      "kind": "code",
+      "raw": "state = session.execute(decision); // save: host writes a consistent snapshot\n"
+    },
+    {
+      "line": 27,
+      "kind": "code",
+      "raw": "Request reply;\n"
+    },
+    {
+      "line": 28,
+      "kind": "code",
+      "raw": "reply.operation = Operation::complete;\n"
+    },
+    {
+      "line": 29,
+      "kind": "code",
+      "raw": "reply.token = state.effect.token;\n"
+    },
+    {
+      "line": 30,
+      "kind": "code",
+      "raw": "reply.outcome = Outcome::failure;\n"
+    },
+    {
+      "line": 31,
+      "kind": "code",
+      "raw": "state = session.execute(reply); // failed: document remains open and dirty\n"
+    },
+    {
+      "line": 32,
+      "kind": "fence",
+      "raw": "```\n"
+    },
+    {
+      "line": 33,
+      "kind": "blank",
+      "raw": "\n"
+    },
+    {
+      "line": 34,
+      "kind": "text",
+      "raw": "The equivalent Python API is `ii_document_session`; see the\n"
+    },
+    {
+      "line": 35,
+      "kind": "text",
+      "raw": "[tested example](example/example.py). Both APIs use the same native state machine.\n"
+    },
+    {
+      "line": 36,
+      "kind": "text",
+      "raw": "For Revert, the host must compare the effect's expected revision and atomically\n"
+    },
+    {
+      "line": 37,
+      "kind": "text",
+      "raw": "replace its data only if it still matches. A successful Save a Copy never\n"
+    },
+    {
+      "line": 38,
+      "kind": "text",
+      "raw": "changes the source path or dirty state.\n"
+    },
+    {
+      "line": 39,
+      "kind": "blank",
+      "raw": "\n"
+    },
+    {
+      "line": 40,
+      "kind": "text",
+      "raw": "After a normal save or Save As, the host submits `Operation::mark_saved` with\n"
+    },
+    {
+      "line": 41,
+      "kind": "text",
+      "raw": "the document ID, actual saved path and the session revision captured before\n"
+    },
+    {
+      "line": 42,
+      "kind": "text",
+      "raw": "writing. It keeps the document open, records the new source and recent path,\n"
+    },
+    {
+      "line": 43,
+      "kind": "text",
+      "raw": "and marks it clean only if the revision still matches. An empty or conflicting\n"
+    },
+    {
+      "line": 44,
+      "kind": "text",
+      "raw": "path, a concurrent edit, or another pending operation leaves state unchanged.\n"
+    },
+    {
+      "line": 45,
+      "kind": "blank",
+      "raw": "\n"
+    },
+    {
+      "line": 46,
+      "kind": "text",
+      "raw": "Run `./install.sh [prefix]` with an iiSDKBuilder supporting\n"
+    },
+    {
+      "line": 47,
+      "kind": "text",
+      "raw": "`--project-build-directory` and iiSDKCore 0.20 installed. The default prefix is\n"
+    },
+    {
+      "line": 48,
+      "kind": "text",
+      "raw": "`build/install`; `IISDK_BUILDER` selects a builder executable. CMake consumers use\n"
+    },
+    {
+      "line": 49,
+      "kind": "text",
+      "raw": "`find_package(iiDocumentSession CONFIG REQUIRED)` and either\n"
+    },
+    {
+      "line": 50,
+      "kind": "text",
+      "raw": "`target_link_libraries(app PRIVATE iiDocumentSession::iiDocumentSession)` or\n"
+    },
+    {
+      "line": 51,
+      "kind": "text",
+      "raw": "`iiDocumentSession_use(app)`. The short public include is `<iiDocumentSession>`.\n"
+    },
+    {
+      "line": 52,
+      "kind": "text",
+      "raw": "`IIDOCUMENTSESSION_BUILD_PYTHON` and `IIDOCUMENTSESSION_BUILD_EXAMPLES` control\n"
+    },
+    {
+      "line": 53,
+      "kind": "text",
+      "raw": "optional components. Add `<prefix>/share/iiDocumentSession/python` to\n"
+    },
+    {
+      "line": 54,
+      "kind": "text",
+      "raw": "`PYTHONPATH` to use the installed Python module.\n"
+    }
+  ]
+}

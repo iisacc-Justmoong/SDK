@@ -1,0 +1,55 @@
+{
+  "format": "iisacc.agent-document-index",
+  "schema_version": 1,
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiPrint",
+    "name": "iiPrint",
+    "root": "SDK/iiPrint",
+    "kind": "sdk"
+  },
+  "documentation_root": "docs",
+  "agent_schema": "docs/agent-document.schema.json",
+  "documents": [
+    {
+      "document_id": "urn:iisacc:document:f27868f1a7b9a9dd0dd3819be4231b29a2880cbd61b066834cf7079fc350a9d9",
+      "source": "README.md",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "source_sha256": "80acc930991c5fd00a967c6a33e27920b646be0880cf84af05e520d1850b5749",
+      "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:4e66e6e474e92c0037a722eceb73f74390abbd28c55d23c20de33cc42fee925f",
+      "source": "AGENT.md",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "source_sha256": "193e0845c69c5e6d4cda01fb282781b342184ce86c811c94a0269a6ae41d2072",
+      "role": "instructions"
+    },
+    {
+      "document_id": "urn:iisacc:document:54ec582be0511e32bfef11bd74eaba42a2a084585a4d3e3ce3f670954c1e335c",
+      "source": "docs/README.md",
+      "agent_json": "docs/README.agent.json",
+      "source_sha256": "d775013e594f550bae6b925373a4c4faaa7b1d53340d959175be23af94e67303",
+      "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:2a237b33fac0ba53691fda1006cd2edecbcb5988536f1c4ae6ced9f7608cb561",
+      "source": "docs/Contract.md",
+      "agent_json": "docs/Contract.agent.json",
+      "source_sha256": "f6beb0c00511bd3796bf7e9ac65eb4ab86fccac5404870716c33631bfa4037aa",
+      "role": "guide"
+    }
+  ],
+  "layout": {
+    "human_entry": "README.md",
+    "agent_entry": "AGENT.md",
+    "human_format": "markdown",
+    "agent_format": "structured_json",
+    "source_authority": "markdown"
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

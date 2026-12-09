@@ -16,7 +16,7 @@ Metal and Vulkan share this contract; the optional `iiGPU::Runtime` target
 observes completion using a scheduler supplied by the application. Applications
 may compose it with iiSDKCore's EventLoop. Applications compose iiDecision's
 GPU evidence adapter with iiGPU independently. See
-[the GPU ownership boundary](docs/GPU.md).
+[the GPU ownership boundary](docs/Architecture/GPU.md).
 
 [`iiCompression`](iiCompression/README.md) provides bounded in-memory gzip
 compression and single-member decompression without Qt or other SDK
@@ -35,6 +35,18 @@ snapshot, tetrahedral and surface meshes, weighted material particles, and
 separate solver interfaces without cross-SDK dependencies. Its built-in
 authoring and discretization path currently covers boxes.
 
+[`ii3DScene`](ii3DScene/README.md), [`ii3DRender`](ii3DRender/README.md) and
+[`ii3DPrinting`](ii3DPrinting/README.md) separate editable hierarchy and paint
+targets, single-image rendering, and print-job preparation. Applications
+compose their interfaces and existing codecs. The conditional surface-mesh
+processing boundary is documented in the scene module.
+
+[`iiTextServices`](iiTextServices/README.md), [`iiPresetManager`](iiPresetManager/README.md),
+[`iiDocumentVariables`](iiDocumentVariables/README.md), [`iiPrint`](iiPrint/README.md), and
+[`iiAutomation`](iiAutomation/README.md) provide independent document-oriented
+services. Applications own document edits, preset storage, print adapters, and
+command execution; each module returns explicit plans or results.
+
 Public headers live beside their implementations under each module's `src/`,
 organized by responsibility without repeating the project name. Existing modules
 are being migrated; their installed include names remain stable.
@@ -42,9 +54,9 @@ are being migrated; their installed include names remain stable.
 SDK modules are being migrated to independently built packages. Applications
 compose them through caller-owned interfaces and link each selected module
 directly; the transition and remaining dependency audit are documented in
-[SDK independence](docs/SDKIndependence.md).
+[SDK independence](docs/Architecture/SDKIndependence.md).
 Separate authored `include/` trees are prohibited; public include names and
-installed package layouts remain compatible. See [the source layout contract](docs/HeaderLayout.md)
+installed package layouts remain compatible. See [the source layout contract](docs/Architecture/HeaderLayout.md)
 and run `python3 -B tests/test_source_header_layout.py` from this directory.
 
 Follow [Windows SDK verification](Windows/README.md) for dependency-ordered Windows builds, complete execution checks and installation. Each SDK README links to that project's Windows build and execution instructions.
@@ -117,49 +129,51 @@ size taper, bounded post correction, generated bristle tips and final pixel tile
 The lower engine and canvas document keep their streaming/pixel contracts. It is
 an optional component in the iiPaintEngine repository; the legacy iiBrushTools
 package name remains available as a compatibility alias.
-See [the authoring boundary and delivery contract](docs/BRUSH_AUTHORING.md).
+See [the authoring boundary and delivery contract](docs/Guides/BRUSH_AUTHORING.md).
 
-The [module consolidation guide](docs/ModuleConsolidation.md) records component
+The [module consolidation guide](docs/Architecture/ModuleConsolidation.md) records component
 ownership, compatibility aliases, remaining overlap and validation boundaries.
 
-Iterate through the SDK in this directory with `./install.sh --qt-prefix /Volumes/Storage/Qt/6.8.3/macos` to update the host installation. Python 3 standard libraries and existing SDK installer, CMake /CTest are reused, and SDK name or installation order arrays are not embedded in code.
+Iterate through the SDK in this directory with `./install.sh --qt-prefix /Volumes/Archive/Qt/6.8.3/macos` to update the host installation. Python 3 standard libraries and existing SDK installer, CMake /CTest are reused, and SDK name or installation order arrays are not embedded in code.
 
-Automatically discover `install.sh` or `CMakeLists.txt` in the directory immediately below. Empty directories, hidden directories, and build outputs are not installation targets. CMake's `project`, `find_package`, `find_dependency`, and namespace targets read local dependencies and perform topological sorting. Dependencies calculated as variables or projects without CMake can declare additional dependency directories for each project one per line in `install-dependencies.txt`. Unknown declarations and circular dependencies are treated as errors before installation.
+Automatically discover `install.sh` or `CMakeLists.txt` in the directory immediately below. Empty directories, hidden directories, and build outputs are not installation targets. The current `LVRS/` directory contains only a `build/` tree and is not an installable source project. Retained LVRS and LVRS-Svelte sources live under `.Deprecated/`, which the batch installer skips because it ignores hidden directories. CMake's `project`, `find_package`, `find_dependency`, and namespace targets read local dependencies and perform topological sorting. Dependencies calculated as variables or projects without CMake can declare additional dependency directories for each project one per line in `install-dependencies.txt`. Unknown declarations and circular dependencies are treated as errors before installation.
 
-If `install.sh` already exists, execute its install·package·verify rules, except that LVRS uses the CMake route to preserve other builds and platforms. Otherwise, process in the order: CMake configuration → build → CTest → install. The installer may skip tests; in such cases, run the full host test. If the installer has already run the full test, do not run it again. Existing `platforms/<host>` profiles are preserved by default: use `--refresh-host-prefix` only after checking their backend and ABI. Preserve the existing build's feature options, and update the CMake path of discovered dependencies to the new installer. Consumers of a failed SDK are not executed, but independent SDKs continue to install. If any step fails or is blocked, the exit code is not 0. Caches pointing to IDE inside Ninja/Make are restored to the same build tool in the current PATH. Generators and existing feature options are not changed, and if no alternative tool is available, the failure is recorded. Failure recovery using already-verified dependencies runs at `--only SDK --no-dependencies`. This option processes only the selected project, and the actual availability of installed dependencies is verified by CMake configuration and the project's tests. The dependency order between selected SDK is preserved.
+When iiFileProvider is discovered, a full installation and `--only` with dependencies install it and its discovered prerequisites first. This is the installer's output dependency, not a new dependency between SDK modules. The provider's native shared library must be included in its current installation manifest. `--only SDK --no-dependencies` instead reuses the installed provider unless iiFileProvider itself is selected.
+
+If `install.sh` already exists, execute its install·package·verify rules. Otherwise, process in the order: CMake configuration → build → CTest → install. The installer may skip tests; in such cases, run the full host test. If the installer has already run the full test, do not run it again. Existing `platforms/<host>` profiles are preserved by default: use `--refresh-host-prefix` only after checking their backend and ABI. Preserve the existing build's feature options, and update the CMake path of discovered dependencies to the new installer. Consumers of a failed SDK are not executed, but independent SDKs continue to install. If any step fails or is blocked, the exit code is not 0. Caches pointing to IDE inside Ninja/Make are restored to the same build tool in the current PATH. Generators and existing feature options are not changed, and if no alternative tool is available, the failure is recorded. Failure recovery using already-verified dependencies runs at `--only SDK --no-dependencies`. This option processes only the selected project, and the actual availability of installed dependencies is verified by CMake configuration and the project's tests. The dependency order between selected SDK is preserved.
 
 ```sh
 ./install.sh --dry-run
-./install.sh --jobs 2 --qt-prefix /Volumes/Storage/Qt/6.8.3/macos
-./install.sh --only iiSocietyHelper --qt-prefix /Volumes/Storage/Qt/6.8.3/macos
+./install.sh --jobs 2 --qt-prefix /Volumes/Archive/Qt/6.8.3/macos
+./install.sh --only iiSocietyHelper --qt-prefix /Volumes/Archive/Qt/6.8.3/macos
 python3 -B -m unittest discover -s tests -p 'test_install_all.py' -v
 ```
 
-`--cmake SDK` applies the standard CMake procedure instead of the existing installer for a specific SDK. Build concurrency is set to `--jobs` (default 2), and CTest concurrency is set to `--test-jobs` (default 1). Tests run serially by default to avoid resource contention with GUI·local network tests. Individual installers specifying their own `ctest --parallel` take precedence. For example, LVRS's existing CLI removes all platform installers and `build/`, so `--cmake LVRS` is used for host updates that preserve existing platform and task outputs. Additional CMake arguments are specified as `--define SDK=-DKEY=VALUE`, and installer arguments are specified as `--installer-arg SDK=ARGUMENT`. The default install path is `~/.local/SDK/<directory name>`. The existing installer preserves its prefix environment variable and platform selection policy, so it follows the SDK's documentation. `--prefix-root` applies to CMake direct install and dependency paths and does not override the existing installer's dedicated settings.
+`--cmake SDK` applies the standard CMake procedure instead of the existing installer for a specific SDK. Build concurrency is set to `--jobs` (default 2), and CTest concurrency is set to `--test-jobs` (default 1). Tests run serially by default to avoid resource contention with GUI·local network tests. Individual installers specifying their own `ctest --parallel` take precedence. The former `--cmake LVRS` exception applied when LVRS sources lived at `LVRS/`; that tree is no longer an installable source project. Additional CMake arguments are specified as `--define SDK=-DKEY=VALUE`, and installer arguments are specified as `--installer-arg SDK=ARGUMENT`. The default install path is `~/.local/SDK/<directory name>`. The existing installer preserves its prefix environment variable and platform selection policy, so it follows the SDK's documentation. `--prefix-root` applies to CMake direct install and dependency paths and does not override the existing installer's dedicated settings.
 
 If using the existing multi-platform installer during host reinstallation, set environment variables such as `*_INSTALL_PLATFORMS=macos` for the SDK. Other ABIs must be built separately using the platform's toolchain, and host verification success does not imply mobile or Wasm verification.
 
-Each run writes one status report under `resources/.state/install-all/<run timestamp>/`, outside build output. Failed project logs are kept there; successful project logs are removed by default, or retained with `--keep-logs`. The report records install manifests and file existence checks. Tests verify virtual SDK addition, dependency order, failure propagation, empty paths, and actual CMake installation. App and user model and storage data are not deleted.
+After iiFileProvider is ready, each run writes one status report under `resources/.state/install-all/<run timestamp>/`, outside build output. Bootstrap output and status are held in memory until then; a bootstrap failure prints the failed logs and report to standard error, while interruption before the provider is ready leaves no persisted report. Failed project logs are kept after initialization; successful project logs are removed by default, or retained with `--keep-logs`. The report records install manifests and file existence checks. Tests verify virtual SDK addition, dependency order, bootstrap and failure propagation, empty paths, and actual CMake installation. App and user model and storage data are not deleted.
 
 For a host refresh without starting CTest executables or custom native installers,
-use `./install.sh --no-tests --qt-prefix /Volumes/Storage/Qt/6.8.3/macos`.
-This uses CMake for each native project, including LVRS, disables CMake's
+use `./install.sh --no-tests --qt-prefix /Volumes/Archive/Qt/6.8.3/macos`.
+This uses CMake for each native project, disables CMake's
 test targets and recognized example, benchmark and demo options, and records
 `tests: not_run`; it is build and installation evidence only. Non-CMake
 installers cannot be controlled by this switch and are reported as failures;
 run them separately after reviewing their behavior. A manifest proves that its
 listed files exist, not that every consumer is ABI-compatible. The installed
 tree may be partially changed if an install fails; keep a backup before an
-in-place refresh. The report is saved before each operation with `pending` and
-`running` states, so interrupted runs can be identified and retried. Discovery
+in-place refresh. After provider initialization, the report is saved before each
+operation with `pending` and `running` states, so interrupted runs can be identified and retried. Discovery
 is a static approximation of remaining legacy dependencies, not proof that SDKs
-are independent. See [Installation operations](docs/Installation.md).
+are independent. See [Installation operations](docs/Operations/Installation.md).
 
 ## 2026-10-19 patch release
 
 The [SDK patch release](PatchRelease-20261019.md) increments all 35 installable
-packages except LVRS by one patch. LVRS-Svelte is included as an independent
-package. The release records host builds, tests, reinstalls and remote commits
+packages except LVRS by one patch. LVRS-Svelte was included as an independent
+package at that time. LVRS-Svelte has since been moved to `.Deprecated/LVRS-Svelte` and is not part of the current install set. The retained LVRS tree is `.Deprecated/LVRS`. The release records host builds, tests, reinstalls and remote commits
 separately; LVRS installer recovery is tracked as a subsequent operation.
 
 <a id="2026-10-20-windows-sdk-검증"></a>
@@ -201,8 +215,7 @@ The copyright notice is `Copyright (c) 2026 iisacc`. Attribution for this
 distribution is in [NOTICE](NOTICE). The Korean statement of the same policy
 is [docs/License.md](docs/License.md).
 
-iisacc products under Product are licensed under the GNU Affero General
-Public License (AGPL).
+Each product is governed by its own license documentation.
 
 Third-party and vendored code, libraries, fonts, tools, and model weights
 keep their original licenses.
@@ -218,25 +231,32 @@ keep their original licenses.
 ### Child projects
 
 - [`SDK/Flamewall`](Flamewall/README.md)
-- [`SDK/LVRS`](LVRS/README.md)
-- [`SDK/LVRS-Svelte`](LVRS-Svelte/README.md)
+- [`SDK/.Deprecated/LVRS`](.Deprecated/LVRS/README.md)
+- [`SDK/.Deprecated/LVRS-Svelte`](.Deprecated/LVRS-Svelte/README.md)
 - [`SDK/LVUI`](LVUI/README.md)
 - [`SDK/Silentlocked`](Silentlocked/README.md)
 - [`SDK/Windows`](Windows/README.md)
 - [`SDK/ii3DGen`](ii3DGen/README.md)
+- [`SDK/ii3DPrinting`](ii3DPrinting/README.md)
+- [`SDK/ii3DRender`](ii3DRender/README.md)
+- [`SDK/ii3DScene`](ii3DScene/README.md)
 - [`SDK/iiAccountManager`](iiAccountManager/README.md)
 - [`SDK/iiActorObject`](iiActorObject/README.md)
 - [`SDK/iiAudioGen`](iiAudioGen/README.md)
+- [`SDK/iiAudioProcessing`](iiAudioProcessing/README.md)
+- [`SDK/iiAutomation`](iiAutomation/README.md)
 - [`SDK/iiCSMIDI`](iiCSMIDI/README.md)
-- [`SDK/iiCalendar`](iiCalendar/README.md)
+- [`SDK/iiCalendarIntegration`](iiCalendarIntegration/README.md)
 - [`SDK/iiCameraIntegration`](iiCameraIntegration/README.md)
 - [`SDK/iiColorManager`](iiColorManager/README.md)
+- [`SDK/iiCommandRegistry`](iiCommandRegistry/README.md)
 - [`SDK/iiCompression`](iiCompression/README.md)
 - [`SDK/iiComputerHistory`](iiComputerHistory/README.md)
 - [`SDK/iiComputerUse`](iiComputerUse/README.md)
 - [`SDK/iiDecision`](iiDecision/README.md)
 - [`SDK/iiDeviceMultimedia`](iiDeviceMultimedia/README.md)
-- [`SDK/iiEmailClient`](iiEmailClient/README.md)
+- [`SDK/iiDocumentSession`](iiDocumentSession/README.md)
+- [`SDK/iiDocumentVariables`](iiDocumentVariables/README.md)
 - [`SDK/iiFileProvider`](iiFileProvider/README.md)
 - [`SDK/iiGPU`](iiGPU/README.md)
 - [`SDK/iiGUI`](iiGUI/README.md)
@@ -252,12 +272,17 @@ keep their original licenses.
 - [`SDK/iiPBRMaterial`](iiPBRMaterial/README.md)
 - [`SDK/iiPaintEngine`](iiPaintEngine/README.md)
 - [`SDK/iiPhotoLibrary`](iiPhotoLibrary/README.md)
+- [`SDK/iiPresetManager`](iiPresetManager/README.md)
+- [`SDK/iiPrint`](iiPrint/README.md)
 - [`SDK/iiSDKBuilder`](iiSDKBuilder/README.md)
 - [`SDK/iiSDKCore`](iiSDKCore/README.md)
 - [`SDK/iiSharedCanvas`](iiSharedCanvas/README.md)
 - [`SDK/iiSocialIntegration`](iiSocialIntegration/README.md)
 - [`SDK/iiSocietyContainer`](iiSocietyContainer/README.md)
 - [`SDK/iiSocietyHelper`](iiSocietyHelper/README.md)
+- [`SDK/iiSpeechRecognition`](iiSpeechRecognition/README.md)
+- [`SDK/iiTextServices`](iiTextServices/README.md)
+- [`SDK/iiTimelineRender`](iiTimelineRender/README.md)
 - [`SDK/iiUpdateManager`](iiUpdateManager/README.md)
 - [`SDK/iiVirtualizer`](iiVirtualizer/README.md)
 - [`SDK/iiVisualCodec`](iiVisualCodec/README.md)
@@ -272,3 +297,10 @@ keep their original licenses.
 [`iiSystemHardware`](iiSystemHardware/README.md) provides explicit native driver
 discovery, device-control sessions, firmware and register access. It is
 independent of the device-multimedia module and the Core runtime.
+
+---
+수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.

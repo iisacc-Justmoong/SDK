@@ -1,0 +1,93 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:20b2f571ebb17f06495bb92eb0ecbd49921e95c3227615d1090122b79a5b7631",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiTextServices",
+    "name": "iiTextServices",
+    "root": "SDK/iiTextServices",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "docs/README.md",
+    "sha256": "bdfa9d1083d9a3cd59c33fb32e16d79d62acfce3ab2a2cbecb7c2bbf3067bb04",
+    "bytes": 224,
+    "line_count": 5,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "iiTextServices Documentation",
+    "role": "overview",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiTextServices Documentation\n",
+      "level": 1,
+      "title": "iiTextServices Documentation",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 5,
+      "raw": "The maintained [contract](Contract.md) has a source-traceable\n[agent projection](Contract.agent.json). The [document index](agent-index.json)\nalso links the root human and agent entry points.\n",
+      "id": "b000003"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiTextServices Documentation",
+      "anchor": "iitextservices-documentation",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "contract",
+        "target": "Contract.md",
+        "kind": "relative",
+        "line": 3
+      },
+      {
+        "block_id": "b000003",
+        "label": "agent projection",
+        "target": "Contract.agent.json",
+        "kind": "relative",
+        "line": 4
+      },
+      {
+        "block_id": "b000003",
+        "label": "document index",
+        "target": "agent-index.json",
+        "kind": "relative",
+        "line": 4
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

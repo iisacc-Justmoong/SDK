@@ -671,8 +671,8 @@
     "tables": []
   },
   "provenance": {
-    "generator": "codex-lossless-projection",
-    "version": "1.0.0-compatible",
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true
   }

@@ -1,0 +1,226 @@
+{
+  "format": "iiCommandRegistry.document-projection.v1",
+  "role": "overview",
+  "source": {
+    "path": "README.md",
+    "sha256": "f4b4d8779dc7aa343d7622a4b161c5cb83318ac7bc24215d2bd03f3aeabbec2a",
+    "bytes": 1875,
+    "line_count": 41,
+    "language": "en",
+    "encoding": "utf-8"
+  },
+  "headings": [
+    {
+      "line": 1,
+      "level": 1,
+      "title": "iiCommandRegistry"
+    }
+  ],
+  "lines": [
+    {
+      "line": 1,
+      "kind": "heading",
+      "raw": "# iiCommandRegistry\n"
+    },
+    {
+      "line": 2,
+      "kind": "blank",
+      "raw": "\n"
+    },
+    {
+      "line": 3,
+      "kind": "text",
+      "raw": "A native C++23 command catalogue for stable identities, explicit availability,\n"
+    },
+    {
+      "line": 4,
+      "kind": "text",
+      "raw": "focus-sensitive targets, shortcut conflicts, metadata search, and menu/toolbar\n"
+    },
+    {
+      "line": 5,
+      "kind": "text",
+      "raw": "placements. The caller owns dispatch and all UI. No menu renderer or document\n"
+    },
+    {
+      "line": 6,
+      "kind": "text",
+      "raw": "text search is included. [Behavior and concurrency contract](docs/Contract.md).\n"
+    },
+    {
+      "line": 7,
+      "kind": "blank",
+      "raw": "\n"
+    },
+    {
+      "line": 8,
+      "kind": "fence",
+      "raw": "```cpp\n"
+    },
+    {
+      "line": 9,
+      "kind": "code",
+      "raw": "#include <iiCommandRegistry>\n"
+    },
+    {
+      "line": 10,
+      "kind": "code",
+      "raw": "using namespace ii::command;\n"
+    },
+    {
+      "line": 11,
+      "kind": "code",
+      "raw": "\n"
+    },
+    {
+      "line": 12,
+      "kind": "code",
+      "raw": "Registry registry;\n"
+    },
+    {
+      "line": 13,
+      "kind": "code",
+      "raw": "Request add;\n"
+    },
+    {
+      "line": 14,
+      "kind": "code",
+      "raw": "add.operation = Operation::add;\n"
+    },
+    {
+      "line": 15,
+      "kind": "code",
+      "raw": "add.command = {.id=\"view.rulers\", .title=\"Rulers\",\n"
+    },
+    {
+      "line": 16,
+      "kind": "code",
+      "raw": "               .routes={{\"\", \"main-editor\", {}}},\n"
+    },
+    {
+      "line": 17,
+      "kind": "code",
+      "raw": "               .shortcuts={{.key=\"r\", .meta=true}},\n"
+    },
+    {
+      "line": 18,
+      "kind": "code",
+      "raw": "               .placements={{\"menu\", \"View\", 10}}};\n"
+    },
+    {
+      "line": 19,
+      "kind": "code",
+      "raw": "Result registered = registry.execute(add);\n"
+    },
+    {
+      "line": 20,
+      "kind": "code",
+      "raw": "\n"
+    },
+    {
+      "line": 21,
+      "kind": "code",
+      "raw": "Request choose;\n"
+    },
+    {
+      "line": 22,
+      "kind": "code",
+      "raw": "choose.operation = Operation::resolve_shortcut;\n"
+    },
+    {
+      "line": 23,
+      "kind": "code",
+      "raw": "choose.shortcut = {.key=\"r\", .meta=true};\n"
+    },
+    {
+      "line": 24,
+      "kind": "code",
+      "raw": "Result result = registry.execute(choose);\n"
+    },
+    {
+      "line": 25,
+      "kind": "code",
+      "raw": "// Dispatch result.matches[0] only if result.status == Status::ok.\n"
+    },
+    {
+      "line": 26,
+      "kind": "fence",
+      "raw": "```\n"
+    },
+    {
+      "line": 27,
+      "kind": "blank",
+      "raw": "\n"
+    },
+    {
+      "line": 28,
+      "kind": "text",
+      "raw": "In Python, import `ii_command_registry`, construct the corresponding `Command`,\n"
+    },
+    {
+      "line": 29,
+      "kind": "text",
+      "raw": "`Route`, `Shortcut`, and `Request` values, and call `Registry.execute`. See\n"
+    },
+    {
+      "line": 30,
+      "kind": "text",
+      "raw": "[the tested example](example/example.py). Both APIs use the same native code;\n"
+    },
+    {
+      "line": 31,
+      "kind": "text",
+      "raw": "Python requires the extension built for the host interpreter.\n"
+    },
+    {
+      "line": 32,
+      "kind": "blank",
+      "raw": "\n"
+    },
+    {
+      "line": 33,
+      "kind": "text",
+      "raw": "Run `./install.sh [prefix]` with an iiSDKBuilder supporting\n"
+    },
+    {
+      "line": 34,
+      "kind": "text",
+      "raw": "`--project-build-directory` and iiSDKCore 0.20 installed. The default prefix is\n"
+    },
+    {
+      "line": 35,
+      "kind": "text",
+      "raw": "`build/install`; `IISDK_BUILDER` selects a builder executable. CMake consumers use\n"
+    },
+    {
+      "line": 36,
+      "kind": "text",
+      "raw": "`find_package(iiCommandRegistry CONFIG REQUIRED)` and either\n"
+    },
+    {
+      "line": 37,
+      "kind": "text",
+      "raw": "`target_link_libraries(app PRIVATE iiCommandRegistry::iiCommandRegistry)` or\n"
+    },
+    {
+      "line": 38,
+      "kind": "text",
+      "raw": "`iiCommandRegistry_use(app)`. The short public include is `<iiCommandRegistry>`.\n"
+    },
+    {
+      "line": 39,
+      "kind": "text",
+      "raw": "`IICOMMANDREGISTRY_BUILD_PYTHON` and `IICOMMANDREGISTRY_BUILD_EXAMPLES` control\n"
+    },
+    {
+      "line": 40,
+      "kind": "text",
+      "raw": "optional components. Add `<prefix>/share/iiCommandRegistry/python` to\n"
+    },
+    {
+      "line": 41,
+      "kind": "text",
+      "raw": "`PYTHONPATH` to use the installed Python module.\n"
+    }
+  ]
+}

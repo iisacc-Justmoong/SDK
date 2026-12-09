@@ -1,0 +1,93 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:f009686db2ca6aed0d56fe66fe5176aecd023626b31f4b5925255519f70a8181",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiAudioProcessing",
+    "name": "iiAudioProcessing",
+    "root": "SDK/iiAudioProcessing",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "AGENT.md",
+    "sha256": "5c4abe29bd2ed5308952ea38656fda3236099bca21ef92c5240d75718f0d4cc2",
+    "bytes": 398,
+    "line_count": 5,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "iiAudioProcessing 에이전트 지침",
+    "role": "instructions",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiAudioProcessing 에이전트 지침\n",
+      "level": 1,
+      "title": "iiAudioProcessing 에이전트 지침",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "[동작 계약](docs/Specification.md)을 먼저 읽는다. PCM 처리와 파일·장치·코덱 경계를 지키고 테스트 및 문서 쌍을 함께 갱신한다. 빌드에는 iiSDKBuilder와 이 프로젝트의 `build/`를 사용한다.\n",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "Markdown 변경 후 `python3 -B tools/sync_docs.py`로 구조화 문서를 갱신하고 `--check`로 확인한다.\n",
+      "id": "b000005"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiAudioProcessing 에이전트 지침",
+      "anchor": "iiaudioprocessing-에이전트-지침",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "동작 계약",
+        "target": "docs/Specification.md",
+        "kind": "relative",
+        "line": 3
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

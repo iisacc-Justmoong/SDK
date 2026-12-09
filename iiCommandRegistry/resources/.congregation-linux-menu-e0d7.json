@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "mode": "library",
+  "project": {
+    "name": "iiCommandRegistry",
+    "source": "..",
+    "targets": [
+      "iiCommandRegistry"
+    ],
+    "cache": {
+      "BUILD_TESTING": "OFF",
+      "IICOMMANDREGISTRY_BUILD_PYTHON": "OFF",
+      "IICOMMANDREGISTRY_BUILD_EXAMPLES": "OFF",
+      "iiSDKCore_DIR": "/Volumes/Workspace/SDK/iiSDKCore/build/congregation-linux-cross-e0d7/kits/linux-x64/Release/prefix/iiSDKCore/lib/cmake/iiSDKCore"
+    }
+  },
+  "kits": [
+    {
+      "id": "linux-x64",
+      "platform": "linux",
+      "generator": "Ninja",
+      "toolchain": "/Volumes/Workspace/SDK/iiSDKBuilder/resources/.congregation-linux-sysroot-e0d7/linux-wayland-x86_64.cmake",
+      "prefixes": [
+        "/Volumes/Workspace/SDK/iiSDKCore/build/congregation-linux-cross-e0d7/kits/linux-x64/Release/prefix/iiSDKCore"
+      ]
+    }
+  ],
+  "configuration": "Release",
+  "jobs": 1,
+  "parallelKits": 1,
+  "timeoutSeconds": 3600
+}

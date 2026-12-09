@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 project(iiCompression VERSION 0.1.0 LANGUAGES CXX)
 set(iiCompression_SPDX_LICENSE "Apache-2.0")
+include(./cmake/ModuleImports.cmake)
 option(BUILD_SHARED_LIBS "Build iiCompression shared libraries" ON)
 
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT AND DEFINED ENV{HOME} AND NOT "$ENV{HOME}" STREQUAL "")
@@ -9,6 +10,7 @@ endif()
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 include(CTest)
+find_package(iiSDKCore 0.20 CONFIG REQUIRED COMPONENTS Contracts)
 find_package(ZLIB REQUIRED)
 
 # The source tree is flat, while CMake consumers keep the installed include
@@ -23,7 +25,7 @@ target_include_directories(iiCompression PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
-target_link_libraries(iiCompression PUBLIC ZLIB::ZLIB)
+target_link_libraries(iiCompression PUBLIC ZLIB::ZLIB iiSDKCore::Contracts)
 set_target_properties(iiCompression PROPERTIES CXX_EXTENSIONS OFF POSITION_INDEPENDENT_CODE ON)
 
 if(BUILD_SHARED_LIBS)

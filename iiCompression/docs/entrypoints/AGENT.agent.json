@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "AGENT.md",
-    "sha256": "1828212d2f831b8f13d7d316fba4ec5322c049c5682f5fdb3c990bb04adac9c3",
-    "bytes": 2134,
-    "line_count": 26,
+    "sha256": "df4608d57425823618aa26a15724df917d5db5e8fd1cae406e125cd4a9923914",
+    "bytes": 2398,
+    "line_count": 33,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -39,11 +39,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000003",
       "kind": "paragraph",
       "start_line": 3,
       "end_line": 8,
-      "raw": "C++23 표준 값으로 메모리 압축 경계를 유지한다. Qt와 다른 iiSDK를 직접 찾거나\n링크하지 않는다. zlib는 gzip 구현에만 사용하고 앱이 파일 I/O와 SDK 조합을 맡는다.\ngzip의 헤더와 소스는 함께 `src/`에 둔다. 빌드 시 생성되는 전달 헤더와 설치된\n공개 헤더는 기존 `<iiCompression/Gzip.h>` 경로를 유지한다. 빌드·테스트·설치 검증은 `build/`\n아래에서 수행하고, 코드 변경 시 테스트와 사람용·에이전트용 문서를 함께 갱신한다.\n기존 파일과 다른 작업을 보존한다. README는 영어, docs 문서는 한국어로 유지한다.\n"
+      "raw": "C++23 표준 값으로 메모리 압축 경계를 유지한다. 공통 iiSDKCore Contracts를 사용하며 Qt와 그 외 iiSDK는 직접 찾거나\n링크하지 않는다. zlib는 gzip 구현에만 사용하고 앱이 파일 I/O와 SDK 조합을 맡는다.\ngzip의 헤더와 소스는 함께 `src/`에 둔다. 빌드 시 생성되는 전달 헤더와 설치된\n공개 헤더는 기존 `<iiCompression/Gzip.h>` 경로를 유지한다. 빌드·테스트·설치 검증은 `build/`\n아래에서 수행하고, 코드 변경 시 테스트와 사람용·에이전트용 문서를 함께 갱신한다.\n기존 파일과 다른 작업을 보존한다. README는 영어, docs 문서는 한국어로 유지한다.\n",
+      "id": "b000003"
     },
     {
       "id": "b000004",
@@ -156,6 +156,64 @@
       "start_line": 26,
       "end_line": 26,
       "raw": "<!-- workspace-docs:agent:end -->\n"
+    },
+    {
+      "id": "b000014",
+      "kind": "blank",
+      "start_line": 27,
+      "end_line": 27,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 28,
+      "end_line": 28,
+      "raw": "---\n",
+      "id": "b000015"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 29,
+      "end_line": 29,
+      "raw": "수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리\n",
+      "id": "b000016"
+    },
+    {
+      "id": "b000017",
+      "kind": "blank",
+      "start_line": 30,
+      "end_line": 30,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 31,
+      "end_line": 31,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000018"
+    },
+    {
+      "id": "b000019",
+      "kind": "blank",
+      "start_line": 32,
+      "end_line": 32,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 33,
+      "end_line": 33,
+      "raw": "- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.",
+          "checked": null
+        }
+      ],
+      "id": "b000020"
     }
   ],
   "outline": [
@@ -174,6 +232,14 @@
       "title": "문서 구조와 에이전트 탐색",
       "anchor": "문서-구조와-에이전트-탐색",
       "start_line": 11
+    },
+    {
+      "block_id": "b000018",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 31
     }
   ],
   "indexes": {
@@ -186,9 +252,30 @@
         "context": "paragraph"
       },
       {
+        "block_id": "b000003",
+        "line": 8,
+        "text": "기존 파일과 다른 작업을 보존한다. README는 영어, docs 문서는 한국어로 유지한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
         "block_id": "b000008",
         "line": 16,
         "text": "- JSON의 규칙 후보는 검색용 어휘 일치 결과이다. 과거 기록·예제·실패 상태를 현재 지시나 검증 완료로 자동 해석하지 않는다.",
+        "basis": "lexical_match",
+        "context": "list"
+      },
+      {
+        "block_id": "b000008",
+        "line": 17,
+        "text": "- 기존 프로젝트별 규칙, 동결된 증거, 라이선스, 외부 원본, 사용자 데이터와 다른 작업의 변경을 보존한다.",
+        "basis": "lexical_match",
+        "context": "list"
+      },
+      {
+        "block_id": "b000008",
+        "line": 19,
+        "text": "- 문서를 수정하면 JSON 쌍·색인을 함께 갱신하고 검증한다. 기존 소스 변경에 대한 빌드·테스트 규칙은 계속 따른다.",
         "basis": "lexical_match",
         "context": "list"
       }
@@ -212,7 +299,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

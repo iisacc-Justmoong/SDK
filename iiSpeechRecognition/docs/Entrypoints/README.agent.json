@@ -1,0 +1,264 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:bb4f2ea3288fbe6e44ed6a131ee4da111820f49885dec74b6bd6b963434889b3",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiSpeechRecognition",
+    "name": "iiSpeechRecognition",
+    "root": "SDK/iiSpeechRecognition",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "README.md",
+    "sha256": "61d8ef567ae10d46beeccd554359718695c9979d410ab37b107d7961ab0601f7",
+    "bytes": 3092,
+    "line_count": 21,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "iiSpeechRecognition",
+    "role": "overview",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiSpeechRecognition\n",
+      "level": 1,
+      "title": "iiSpeechRecognition",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "A C++23 SDK for backend-neutral speech jobs and validated, time-aligned text segments. The application supplies interleaved PCM, a language, and the backend; it maps returned audio-relative times to a sequence and creates captions. A backend that accepts audio is not assumed to provide time alignment. [The specification](docs/Specification.md) defines validation, cancellation, and ownership.\n",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "heading",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "## C++ and Python\n",
+      "level": 2,
+      "title": "C++ and Python",
+      "id": "b000005"
+    },
+    {
+      "kind": "blank",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "\n",
+      "id": "b000006"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 7,
+      "end_line": 7,
+      "raw": "`#include <iiSpeechRecognition>` exposes `Request`, `start`, `BackendResponse`, `finish`, and `cancel`. A backend response must explicitly state whether it provides time alignment; the SDK checks identity, UTF-8, interval order, finite times, and audio duration. The application forwards cancellation to the selected backend and must retain the returned current job state.\n",
+      "id": "b000007"
+    },
+    {
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n",
+      "id": "b000008"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 9,
+      "end_line": 9,
+      "raw": "`find_package(iiSpeechRecognition CONFIG REQUIRED)` provides `iiSpeechRecognition::iiSpeechRecognition` and `iiSpeechRecognition_use(target)`. The native Python module provides the same values and operations from the installation's `lib/iiSpeechRecognition/python` directory.\n",
+      "id": "b000009"
+    },
+    {
+      "kind": "blank",
+      "start_line": 10,
+      "end_line": 10,
+      "raw": "\n",
+      "id": "b000010"
+    },
+    {
+      "kind": "heading",
+      "start_line": 11,
+      "end_line": 11,
+      "raw": "## Example local backend\n",
+      "level": 2,
+      "title": "Example local backend",
+      "id": "b000011"
+    },
+    {
+      "kind": "blank",
+      "start_line": 12,
+      "end_line": 12,
+      "raw": "\n",
+      "id": "b000012"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 13,
+      "end_line": 13,
+      "raw": "The separate [Whisper example](example/Whisper/CMakeLists.txt) demonstrates an application-owned backend. Configure it with the installed SDK and compatible whisper.cpp package (`whisper_DIR`, and `ggml_DIR` if needed). Its C++ and `iiWhisperBackend` Python APIs accept explicit model bytes and 16 kHz mono PCM. `WhisperCancellation` provides cooperative cancellation; `WhisperOptions` selects worker count and GPU use, subject to the supplied backend build. The SDK itself neither links whisper.cpp nor downloads models.\n",
+      "id": "b000013"
+    },
+    {
+      "kind": "blank",
+      "start_line": 14,
+      "end_line": 14,
+      "raw": "\n",
+      "id": "b000014"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 15,
+      "end_line": 15,
+      "raw": "Upstream whisper.cpp and ggml use process-global logging and environment variables and can activate additional backends. Applications must isolate this external backend in a controlled execution environment with explicit output permissions. The example's `src/worker.py` accepts model and PCM data through application-owned pipes and emits a backend response for `finish`. Build the example with iiSDKBuilder's library mode and its own `build/`; `tests/WhisperInferenceTest.py` illustrates the isolated protocol. The example was compiled with whisper.cpp 1.9.6 and tested on macOS with the tiny.en model and an English speech sample padded with silence. This verifies one coarse segment-alignment case, not word-level timing, broad recognition accuracy, or other platforms.\n",
+      "id": "b000015"
+    },
+    {
+      "kind": "blank",
+      "start_line": 16,
+      "end_line": 16,
+      "raw": "\n",
+      "id": "b000016"
+    },
+    {
+      "kind": "heading",
+      "start_line": 17,
+      "end_line": 17,
+      "raw": "## Build\n",
+      "level": 2,
+      "title": "Build",
+      "id": "b000017"
+    },
+    {
+      "kind": "blank",
+      "start_line": 18,
+      "end_line": 18,
+      "raw": "\n",
+      "id": "b000018"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 19,
+      "end_line": 19,
+      "raw": "Use iiSDKBuilder in library mode with `--project-build-directory --platform host`; build outputs stay in `build/`. The project uses iiSDKCore Contracts. `IISPEECHRECOGNITION_BUILD_PYTHON` controls the Python extension and defaults on for host builds; `IISPEECHRECOGNITION_BUILD_EXAMPLE` enables the example; `BUILD_TESTING` and `BUILD_SHARED_LIBS` are standard CMake options. Run `ctest --test-dir build --output-on-failure`. `install.sh` installs to `~/.local/SDK/iiSpeechRecognition` unless `IISDK_INSTALL_PREFIX` is set.\n",
+      "id": "b000019"
+    },
+    {
+      "kind": "blank",
+      "start_line": 20,
+      "end_line": 20,
+      "raw": "\n",
+      "id": "b000020"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 21,
+      "end_line": 21,
+      "raw": "Run `python3 -B tools/sync_docs.py` after editing Markdown, and `python3 -B tools/sync_docs.py --check` to verify all indexed JSON projections.\n",
+      "id": "b000021"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiSpeechRecognition",
+      "anchor": "iispeechrecognition",
+      "start_line": 1
+    },
+    {
+      "block_id": "b000005",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "C++ and Python",
+      "anchor": "c-and-python",
+      "start_line": 5
+    },
+    {
+      "block_id": "b000011",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "Example local backend",
+      "anchor": "example-local-backend",
+      "start_line": 11
+    },
+    {
+      "block_id": "b000017",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "Build",
+      "anchor": "build",
+      "start_line": 17
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000007",
+        "line": 7,
+        "text": "`#include <iiSpeechRecognition>` exposes `Request`, `start`, `BackendResponse`, `finish`, and `cancel`. A backend response must explicitly state whether it provides time alignment; the SDK checks identity, UTF-8, interval order, finite times, and audio duration. The application forwards cancellation to the selected backend and must retain the returned current job state.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000009",
+        "line": 9,
+        "text": "`find_package(iiSpeechRecognition CONFIG REQUIRED)` provides `iiSpeechRecognition::iiSpeechRecognition` and `iiSpeechRecognition_use(target)`. The native Python module provides the same values and operations from the installation's `lib/iiSpeechRecognition/python` directory.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000015",
+        "line": 15,
+        "text": "Upstream whisper.cpp and ggml use process-global logging and environment variables and can activate additional backends. Applications must isolate this external backend in a controlled execution environment with explicit output permissions. The example's `src/worker.py` accepts model and PCM data through application-owned pipes and emits a backend response for `finish`. Build the example with iiSDKBuilder's library mode and its own `build/`; `tests/WhisperInferenceTest.py` illustrates the isolated protocol. The example was compiled with whisper.cpp 1.9.6 and tested on macOS with the tiny.en model and an English speech sample padded with silence. This verifies one coarse segment-alignment case, not word-level timing, broad recognition accuracy, or other platforms.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "The specification",
+        "target": "docs/Specification.md",
+        "kind": "relative",
+        "line": 3
+      },
+      {
+        "block_id": "b000013",
+        "label": "Whisper example",
+        "target": "example/Whisper/CMakeLists.txt",
+        "kind": "relative",
+        "line": 13
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

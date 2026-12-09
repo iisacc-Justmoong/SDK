@@ -27,7 +27,7 @@ the two packages, strong color-boundary Auto Mask, alpha-zero source handling,
 fractional correction strength, detached output, and failure on invalid masks.
 
 An optional source comparison accepts
-`-DPHOTOSHOP_RECONSTRUCTION_ROOT=/Volumes/Storage/Workspace/Engineering/Projects/Adobe/Photoshop`.
+`-DPHOTOSHOP_RECONSTRUCTION_ROOT=/Volumes/Archive/Clones/Projects/Adobe/Photoshop`.
 It builds the workspace's pinned, independently authored Average/Solarize
 reconstruction only into a test executable, and compares every Solarize integer
 input plus tiled/strided selected Average cases to the installed SDK. This is

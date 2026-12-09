@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "mode": "library",
+  "project": {
+    "name": "iiTextServices",
+    "source": "..",
+    "targets": [
+      "iiTextServices"
+    ],
+    "cache": {
+      "BUILD_SHARED_LIBS": "OFF",
+      "BUILD_TESTING": "OFF",
+      "IITEXTSERVICES_BUILD_PYTHON": "OFF",
+      "IITEXTSERVICES_BUILD_EXAMPLE": "OFF",
+      "iiSDKCore_DIR": "/Volumes/Workspace/SDK/iiSDKCore/build/process-quote-windows/prefix/lib/cmake/iiSDKCore",
+      "ICU_INCLUDE_DIR": "/Volumes/Workspace/SDK/iiTextServices/resources/.congregation-windows-icu-e0d7/mingw64/include",
+      "ICU_UC_LIBRARY_RELEASE": "/Volumes/Workspace/SDK/iiTextServices/resources/.congregation-windows-icu-e0d7/mingw64/lib/libicuuc.dll.a",
+      "ICU_I18N_LIBRARY_RELEASE": "/Volumes/Workspace/SDK/iiTextServices/resources/.congregation-windows-icu-e0d7/mingw64/lib/libicuin.dll.a"
+    }
+  },
+  "kits": [
+    {
+      "id": "windows-x64",
+      "platform": "windows",
+      "generator": "Ninja",
+      "toolchain": "/Volumes/Workspace/SDK/iiSDKBuilder/resources/.congregation-windows-sysroot-e0d7/mingw-x64.cmake",
+      "prefixes": [
+        "/Volumes/Workspace/SDK/iiSDKCore/build/process-quote-windows/prefix",
+        "/Volumes/Workspace/SDK/iiTextServices/resources/.congregation-windows-icu-e0d7/mingw64"
+      ]
+    }
+  ],
+  "configuration": "Release",
+  "jobs": 1,
+  "parallelKits": 1,
+  "timeoutSeconds": 14400
+}

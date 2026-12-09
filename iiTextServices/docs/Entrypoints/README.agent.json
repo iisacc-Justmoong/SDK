@@ -1,0 +1,121 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:369d25f4b583b667ec4ac030adfdbaa0592ad1ddf580cc8923decb4c2383a399",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiTextServices",
+    "name": "iiTextServices",
+    "root": "SDK/iiTextServices",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "README.md",
+    "sha256": "bcde42afe23ac609b22c101326ebd6216062cf5f0dfca9c30b0188890997e836",
+    "bytes": 1106,
+    "line_count": 20,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "iiTextServices",
+    "role": "overview",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiTextServices\n",
+      "level": 1,
+      "title": "iiTextServices",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 5,
+      "raw": "Document-scoped Unicode search, non-mutating replacement plans, and spelling\nsuggestions over an explicitly supplied dictionary. The application owns its\ndocument, revision checks, edit transaction, undo history, and dictionary.\n",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 7,
+      "end_line": 9,
+      "raw": "The C++23 entry point is `<iiTextServices>` and its CMake target is\n`iiTextServices::iiTextServices`. The module uses iiSDKCore Contracts and ICU.\nSee [the contract](docs/Contract.md) for offset, locale, and ownership rules.\n",
+      "id": "b000005"
+    },
+    {
+      "kind": "blank",
+      "start_line": 10,
+      "end_line": 10,
+      "raw": "\n",
+      "id": "b000006"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 11,
+      "end_line": 14,
+      "raw": "With `IITEXTSERVICES_BUILD_PYTHON=ON` the package also installs `iiTextServices.py`\nand its native extension under `lib/iiTextServices/python`. Add that directory to\n`PYTHONPATH` to use `search`, `plan_replacements`, and `suggest`. Invalid input\nraises `ValueError`; ICU failures raise `RuntimeError`.\n",
+      "id": "b000007"
+    },
+    {
+      "kind": "blank",
+      "start_line": 15,
+      "end_line": 15,
+      "raw": "\n",
+      "id": "b000008"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 16,
+      "end_line": 20,
+      "raw": "`install.sh` uses iiSDKBuilder, runs the CTest suite, and installs to\n`~/.local/SDK/iiTextServices`. Set `IISDK_BUILDER`, `IISDK_CORE_PREFIX`,\n`IITEXTSERVICES_ICU_PREFIX`, or `IISDK_PREFIX` to select explicit paths.\nThe module's Apache-2.0 license is installed with the package. ICU is supplied\nseparately under its own license.\n",
+      "id": "b000009"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiTextServices",
+      "anchor": "iitextservices",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000005",
+        "label": "the contract",
+        "target": "docs/Contract.md",
+        "kind": "relative",
+        "line": 9
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

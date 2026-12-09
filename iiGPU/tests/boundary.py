@@ -13,9 +13,10 @@ for path in headers:
 for path in (root/'src').rglob('*'):
     if path.suffix not in ('.h','.cpp','.mm'): continue
     assert not re.search(r'#\s*(?:include|import)\s*[<"]iiSDKCore/',path.read_text()),path
-for path in (root/'CMakeLists.txt',root/'cmake/iiGPUConfig.cmake.in'):
+for path,command in ((root/'CMakeLists.txt','package'),(root/'cmake/iiGPUConfig.cmake.in','dependency')):
     text=path.read_text()
-    assert not re.search(r'find_(?:package|dependency)\s*\(\s*iiSDKCore\b|iiSDKCore::',text),path
+    assert re.search(rf'find_{command}\s*\(\s*iiSDKCore\s+0\.20\s+CONFIG[^)]*COMPONENTS\s+Contracts',text),path
+    assert not re.search(r'iiSDKCore::(?!Contracts\b)',text),path
 bootstrap=ast.parse((root/'tools/fetch_dawn.py').read_text())
 for node in ast.walk(bootstrap):
     if isinstance(node,ast.Import):

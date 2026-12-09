@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "mode": "library",
+  "project": {
+    "name": "DocumentSessionInstalledConsumer",
+    "source": "/Volumes/Workspace/SDK/iiDocumentSession/resources/.congregation-save-state-consumer-e0d7",
+    "targets": [
+      "all"
+    ],
+    "cache": {
+      "iiDocumentSession_DIR": "/Users/ymy/.local/SDK/iiDocumentSession-0.1.1/lib/cmake/iiDocumentSession",
+      "iiSDKCore_DIR": "/Volumes/Workspace/SDK/iiSDKCore/build/canvas-consumer-core-stage/lib/cmake/iiSDKCore"
+    }
+  },
+  "kits": [
+    {
+      "id": "macos",
+      "platform": "macos",
+      "generator": "Ninja",
+      "architecture": "arm64",
+      "prefixes": [
+        "/Users/ymy/.local/SDK/iiDocumentSession-0.1.1",
+        "/Volumes/Workspace/SDK/iiSDKCore/build/canvas-consumer-core-stage"
+      ]
+    }
+  ],
+  "configuration": "Release",
+  "jobs": 1,
+  "parallelKits": 1,
+  "timeoutSeconds": 600,
+  "projectBuildDirectory": false
+}

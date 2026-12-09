@@ -1,0 +1,93 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:9002080277dbb3b10776a92bb59b0893ae1f15faca8fe4f7ea9e5479d27d33d3",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiDocumentVariables",
+    "name": "iiDocumentVariables",
+    "root": "SDK/iiDocumentVariables",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "docs/README.md",
+    "sha256": "e15f37bbd86bfc500774b14a8210622ac244b1c37c39cd4826870110b0fb8aad",
+    "bytes": 159,
+    "line_count": 4,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "iiDocumentVariables Documentation",
+    "role": "overview",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiDocumentVariables Documentation\n",
+      "level": 1,
+      "title": "iiDocumentVariables Documentation",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 4,
+      "raw": "See [the contract](Contract.md), its [agent projection](Contract.agent.json),\nand the [document index](agent-index.json).\n",
+      "id": "b000003"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiDocumentVariables Documentation",
+      "anchor": "iidocumentvariables-documentation",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "the contract",
+        "target": "Contract.md",
+        "kind": "relative",
+        "line": 3
+      },
+      {
+        "block_id": "b000003",
+        "label": "agent projection",
+        "target": "Contract.agent.json",
+        "kind": "relative",
+        "line": 3
+      },
+      {
+        "block_id": "b000003",
+        "label": "document index",
+        "target": "agent-index.json",
+        "kind": "relative",
+        "line": 4
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

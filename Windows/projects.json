@@ -6,7 +6,7 @@
   "iiAccountManager": {
     "kind": "cmake",
     "dependencies": [
-      "LVRS",
+      "iiSDKCore",
       "iiJson"
     ]
   },
@@ -16,11 +16,17 @@
       "iiJson"
     ]
   },
+  "iiAgentApplicationInterface": {
+    "kind": "cmake",
+    "dependencies": [
+      "iiSDKCore"
+    ]
+  },
   "iiAudioGen": {
     "kind": "cmake",
     "dependencies": []
   },
-  "iiCalendar": {
+  "iiCalendarIntegration": {
     "kind": "cmake",
     "dependencies": []
   },
@@ -33,6 +39,10 @@
     "dependencies": []
   },
   "iiCompression": {
+    "kind": "cmake",
+    "dependencies": []
+  },
+  "iiComputerUse": {
     "kind": "cmake",
     "dependencies": []
   },
@@ -96,6 +106,10 @@
       "iiFileProvider"
     ]
   },
+  "iiLocalizer": {
+    "kind": "cmake",
+    "dependencies": []
+  },
   "iiLocalLLM": {
     "kind": "cmake",
     "dependencies": [
@@ -127,13 +141,17 @@
   "iiPhotoLibrary": {
     "kind": "cmake",
     "dependencies": [
-      "LVRS",
+      "iiSDKCore",
       "iiFileProvider",
       "iiSocietyContainer",
       "iiSocietyHelper"
     ]
   },
   "iiProjectManager": {
+    "kind": "cmake",
+    "dependencies": []
+  },
+  "iiResource": {
     "kind": "cmake",
     "dependencies": []
   },
@@ -180,6 +198,10 @@
       "iiLocalDiffusion"
     ]
   },
+  "iiSystemHardware": {
+    "kind": "cmake",
+    "dependencies": []
+  },
   "iiUpdateManager": {
     "kind": "cmake",
     "dependencies": [
@@ -215,21 +237,6 @@
   },
   "iiXml": {
     "kind": "cmake",
-    "dependencies": []
-  },
-  "LVRS": {
-    "kind": "cmake",
-    "dependencies": [
-      "iiFileProvider",
-      "iiGUI",
-      "iiSDKCore",
-      "iiJson",
-      "iiNetwork",
-      "iiVisualCodec"
-    ]
-  },
-  "LVRS-Svelte": {
-    "kind": "npm",
     "dependencies": []
   },
   "LVUI": {

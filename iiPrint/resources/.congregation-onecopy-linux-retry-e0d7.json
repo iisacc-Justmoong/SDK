@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "mode": "library",
+  "project": {
+    "name": "iiPrint",
+    "source": "/Volumes/Workspace/SDK/iiPrint",
+    "targets": [
+      "iiPrint"
+    ],
+    "cache": {
+      "BUILD_TESTING": "OFF",
+      "BUILD_SHARED_LIBS": "OFF",
+      "IIPRINT_BUILD_PYTHON": "OFF",
+      "IIPRINT_BUILD_EXAMPLE": "OFF",
+      "iiSDKCore_DIR": "/Volumes/Workspace/SDK/iiSDKCore/build/congregation-linux-cross-e0d7/kits/linux-x64/Release/prefix/iiSDKCore/lib/cmake/iiSDKCore"
+    }
+  },
+  "kits": [
+    {
+      "id": "linux-x64",
+      "platform": "linux",
+      "generator": "Ninja",
+      "toolchain": "/Volumes/Workspace/SDK/iiSDKBuilder/resources/.congregation-linux-cross-e0d7/linux-x86_64.cmake",
+      "prefixes": [
+        "/Volumes/Workspace/SDK/iiSDKCore/build/congregation-linux-cross-e0d7/kits/linux-x64/Release/prefix/iiSDKCore"
+      ]
+    }
+  ],
+  "configuration": "Release",
+  "jobs": 1,
+  "parallelKits": 1,
+  "timeoutSeconds": 3600,
+  "projectBuildDirectory": false
+}

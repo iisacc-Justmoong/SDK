@@ -1,0 +1,48 @@
+{
+  "format": "iisacc.agent-document-index",
+  "schema_version": 1,
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiTimelineRender",
+    "name": "iiTimelineRender",
+    "root": "SDK/iiTimelineRender",
+    "kind": "sdk"
+  },
+  "documentation_root": "docs",
+  "agent_schema": "docs/agent-document.schema.json",
+  "documents": [
+    {
+      "document_id": "urn:iisacc:document:734f6901d94634e97b2f7c12c7341f3460e4119ae7d211c85aed48a2bd5a03ec",
+      "source": "AGENT.md",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "source_sha256": "a71b7ac07064d3e4a021ee2a827d7a102f25fac6cfd118c3811915be035829f0",
+      "role": "instructions"
+    },
+    {
+      "document_id": "urn:iisacc:document:a1a71d205e6ef739df80f4fde5b7146ba20c85578b9ec2e01e5b02b583ca48f7",
+      "source": "README.md",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "source_sha256": "34d1ccce5e60682c5b4e0ad3077b71d57b04cfb59ad9f0f76b70e176358b7dc6",
+      "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:83265a5699ffd749a80d64ad2dc8b5323ab4a0885a16caea70130664b27fdea7",
+      "source": "docs/Specification.md",
+      "agent_json": "docs/Specification.agent.json",
+      "source_sha256": "28562066cc85b3151623838836f444875cf975a772759dbc4da71058587cf1ce",
+      "role": "specification"
+    }
+  ],
+  "layout": {
+    "human_entry": "README.md",
+    "agent_entry": "AGENT.md",
+    "human_format": "markdown",
+    "agent_format": "structured_json",
+    "source_authority": "markdown"
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

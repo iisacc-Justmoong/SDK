@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/README.md",
-    "sha256": "02d523e27642d79ca9a8f55a0e79b2e33b99655494e85a22e9a0e6b3f0b55696",
-    "bytes": 3957,
-    "line_count": 63,
+    "sha256": "835a22eddc594d66a2727dcb3c9291dd452f034d715190d0b6b74e42e8ef18ea",
+    "bytes": 4186,
+    "line_count": 61,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -55,11 +55,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000005",
       "kind": "paragraph",
       "start_line": 5,
       "end_line": 14,
-      "raw": "The project inventory includes the independent `ii3DGen` and `iiJob` CMake\nprojects. A user's SDK directory can be absent on a first installation. The\nbuild driver uses the current Python interpreter and retains caller-supplied\nCMake search paths and `Qt6_DIR`. `VCPKG_ROOT` selects the x64 package prefix,\ntoolchain and verification fingerprint; set custom values after sourcing the\ndevelopment-shell helper, which initializes defaults. It forwards `DOKAN_ROOT` only for\niiSocietyContainer when provided; otherwise that project's own discovery and\nerrors apply. Existing test and installation failure conditions are unchanged.\nLVRS-Svelte uses Node.js on `PATH`; `NPM_CLI_JS` can select an npm CLI outside\nthe Node.js installation directory.\n"
+      "raw": "The project inventory includes the independent `ii3DGen` and `iiJob` CMake\nprojects. A user's SDK directory can be absent on a first installation. The\nbuild driver uses the current Python interpreter and retains caller-supplied\nCMake search paths and `Qt6_DIR`. `VCPKG_ROOT` selects the x64 package prefix,\ntoolchain and verification fingerprint; set custom values after sourcing the\ndevelopment-shell helper, which initializes defaults. It forwards `DOKAN_ROOT` only for\niiSocietyContainer when provided; otherwise that project's own discovery and\nerrors apply. Existing test and installation failure conditions are unchanged.\nLVRS and LVRS-Svelte are archived under `SDK/.Deprecated/` and excluded from\nthe active Windows build procedure. Legacy LVRS view checks are opt-in.\n",
+      "id": "b000005"
     },
     {
       "id": "b000006",
@@ -69,11 +69,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000007",
       "kind": "paragraph",
       "start_line": 16,
       "end_line": 22,
-      "raw": "The default build inventory orders iiJson before iiActorObject and\niiAccountManager, iiJob before iiSocietyContainer, and iiColorManager before\nLVUI and iiGUI. These entries record dependencies already required by their\ncurrent configurations; native LVRS also requires iiJson, iiNetwork and\niiVisualCodec. Optional features can require additional packages.\n`iiSocialPublish` is a compatibility symlink to iiSocialIntegration and is\nbuilt through that canonical project rather than as a duplicate installation.\n"
+      "raw": "The default build inventory orders iiJson before iiActorObject and\niiAccountManager, iiJob before iiSocietyContainer, and iiColorManager before\nLVUI and iiGUI. These entries record dependencies already required by their\ncurrent configurations. iiAccountManager and iiPhotoLibrary require iiSDKCore\nfor their presentation components. Optional features can require additional packages.\n`iiSocialPublish` is a compatibility symlink to iiSocialIntegration and is\nbuilt through that canonical project rather than as a duplicate installation.\n",
+      "id": "b000007"
     },
     {
       "id": "b000008",
@@ -163,66 +163,73 @@
     },
     {
       "id": "b000020",
-      "kind": "table",
       "start_line": 50,
-      "end_line": 62,
-      "raw": "| Document | Agent JSON |\n| --- | --- |\n| [`AGENT.md`](../AGENT.md) | [JSON](entrypoints/AGENT.agent.json) |\n| [`Publication-20261025.md`](../Publication-20261025.md) | [JSON](entrypoints/Publication-20261025.agent.json) |\n| [`README.md`](../README.md) | [JSON](entrypoints/README.agent.json) |\n| [`Verification-20261020.md`](../Verification-20261020.md) | [JSON](entrypoints/Verification-20261020.agent.json) |\n| [`Verification-20261024.md`](../Verification-20261024.md) | [JSON](entrypoints/Verification-20261024.agent.json) |\n| [`docs/GPU.md`](GPU.md) | [JSON](GPU.agent.json) |\n| [`docs/Publication-20261025.md`](Publication-20261025.md) | [JSON](Publication-20261025.agent.json) |\n| [`docs/RuntimeRetirement.md`](RuntimeRetirement.md) | [JSON](RuntimeRetirement.agent.json) |\n| [`docs/Verification-20261020.md`](Verification-20261020.md) | [JSON](Verification-20261020.agent.json) |\n| [`docs/Verification-20261024.md`](Verification-20261024.md) | [JSON](Verification-20261024.agent.json) |\n| [`docs/documentation-structure.md`](documentation-structure.md) | [JSON](documentation-structure.agent.json) |\n",
-      "columns": [
-        "Document",
-        "Agent JSON"
-      ],
-      "rows": [
-        [
-          "[`AGENT.md`](../AGENT.md)",
-          "[JSON](entrypoints/AGENT.agent.json)"
-        ],
-        [
-          "[`Publication-20261025.md`](../Publication-20261025.md)",
-          "[JSON](entrypoints/Publication-20261025.agent.json)"
-        ],
-        [
-          "[`README.md`](../README.md)",
-          "[JSON](entrypoints/README.agent.json)"
-        ],
-        [
-          "[`Verification-20261020.md`](../Verification-20261020.md)",
-          "[JSON](entrypoints/Verification-20261020.agent.json)"
-        ],
-        [
-          "[`Verification-20261024.md`](../Verification-20261024.md)",
-          "[JSON](entrypoints/Verification-20261024.agent.json)"
-        ],
-        [
-          "[`docs/GPU.md`](GPU.md)",
-          "[JSON](GPU.agent.json)"
-        ],
-        [
-          "[`docs/Publication-20261025.md`](Publication-20261025.md)",
-          "[JSON](Publication-20261025.agent.json)"
-        ],
-        [
-          "[`docs/RuntimeRetirement.md`](RuntimeRetirement.md)",
-          "[JSON](RuntimeRetirement.agent.json)"
-        ],
-        [
-          "[`docs/Verification-20261020.md`](Verification-20261020.md)",
-          "[JSON](Verification-20261020.agent.json)"
-        ],
-        [
-          "[`docs/Verification-20261024.md`](Verification-20261024.md)",
-          "[JSON](Verification-20261024.agent.json)"
-        ],
-        [
-          "[`docs/documentation-structure.md`](documentation-structure.md)",
-          "[JSON](documentation-structure.agent.json)"
-        ]
+      "end_line": 60,
+      "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)\n- Document: [`Publication-20261025.md`](../Publication-20261025.md); Agent JSON: [JSON](Entrypoints/Publication-20261025.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)\n- Document: [`Verification-20261020.md`](../Verification-20261020.md); Agent JSON: [JSON](Entrypoints/Verification-20261020.agent.json)\n- Document: [`Verification-20261024.md`](../Verification-20261024.md); Agent JSON: [JSON](Entrypoints/Verification-20261024.agent.json)\n- Document: [`docs/GPU.md`](GPU.md); Agent JSON: [JSON](GPU.agent.json)\n- Document: [`docs/Publication-20261025.md`](Publication-20261025.md); Agent JSON: [JSON](Publication-20261025.agent.json)\n- Document: [`docs/RuntimeRetirement.md`](RuntimeRetirement.md); Agent JSON: [JSON](RuntimeRetirement.agent.json)\n- Document: [`docs/Verification-20261020.md`](Verification-20261020.md); Agent JSON: [JSON](Verification-20261020.agent.json)\n- Document: [`docs/Verification-20261024.md`](Verification-20261024.md); Agent JSON: [JSON](Verification-20261024.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`Publication-20261025.md`](../Publication-20261025.md); Agent JSON: [JSON](Entrypoints/Publication-20261025.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`Verification-20261020.md`](../Verification-20261020.md); Agent JSON: [JSON](Entrypoints/Verification-20261020.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`Verification-20261024.md`](../Verification-20261024.md); Agent JSON: [JSON](Entrypoints/Verification-20261024.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/GPU.md`](GPU.md); Agent JSON: [JSON](GPU.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/Publication-20261025.md`](Publication-20261025.md); Agent JSON: [JSON](Publication-20261025.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/RuntimeRetirement.md`](RuntimeRetirement.md); Agent JSON: [JSON](RuntimeRetirement.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/Verification-20261020.md`](Verification-20261020.md); Agent JSON: [JSON](Verification-20261020.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/Verification-20261024.md`](Verification-20261024.md); Agent JSON: [JSON](Verification-20261024.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000021",
       "kind": "html",
-      "start_line": 63,
-      "end_line": 63,
+      "start_line": 61,
+      "end_line": 61,
       "raw": "<!-- workspace-docs:document-map:end -->\n"
     }
   ],
@@ -255,6 +262,13 @@
   "indexes": {
     "directive_candidates": [
       {
+        "block_id": "b000005",
+        "line": 10,
+        "text": "development-shell helper, which initializes defaults. It forwards `DOKAN_ROOT` only for",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
         "block_id": "b000007",
         "line": 18,
         "text": "LVUI and iiGUI. These entries record dependencies already required by their",
@@ -269,214 +283,160 @@
         "label": "`AGENT.md`",
         "target": "../AGENT.md",
         "kind": "relative",
-        "line": 52
+        "line": 50
       },
       {
         "block_id": "b000020",
         "label": "JSON",
-        "target": "entrypoints/AGENT.agent.json",
+        "target": "Entrypoints/AGENT.agent.json",
         "kind": "relative",
-        "line": 52
+        "line": 50
       },
       {
         "block_id": "b000020",
         "label": "`Publication-20261025.md`",
         "target": "../Publication-20261025.md",
         "kind": "relative",
-        "line": 53
+        "line": 51
       },
       {
         "block_id": "b000020",
         "label": "JSON",
-        "target": "entrypoints/Publication-20261025.agent.json",
+        "target": "Entrypoints/Publication-20261025.agent.json",
         "kind": "relative",
-        "line": 53
+        "line": 51
       },
       {
         "block_id": "b000020",
         "label": "`README.md`",
         "target": "../README.md",
         "kind": "relative",
-        "line": 54
+        "line": 52
       },
       {
         "block_id": "b000020",
         "label": "JSON",
-        "target": "entrypoints/README.agent.json",
+        "target": "Entrypoints/README.agent.json",
         "kind": "relative",
-        "line": 54
+        "line": 52
       },
       {
         "block_id": "b000020",
         "label": "`Verification-20261020.md`",
         "target": "../Verification-20261020.md",
         "kind": "relative",
-        "line": 55
+        "line": 53
       },
       {
         "block_id": "b000020",
         "label": "JSON",
-        "target": "entrypoints/Verification-20261020.agent.json",
+        "target": "Entrypoints/Verification-20261020.agent.json",
         "kind": "relative",
-        "line": 55
+        "line": 53
       },
       {
         "block_id": "b000020",
         "label": "`Verification-20261024.md`",
         "target": "../Verification-20261024.md",
         "kind": "relative",
-        "line": 56
+        "line": 54
       },
       {
         "block_id": "b000020",
         "label": "JSON",
-        "target": "entrypoints/Verification-20261024.agent.json",
+        "target": "Entrypoints/Verification-20261024.agent.json",
         "kind": "relative",
-        "line": 56
+        "line": 54
       },
       {
         "block_id": "b000020",
         "label": "`docs/GPU.md`",
         "target": "GPU.md",
         "kind": "relative",
-        "line": 57
+        "line": 55
       },
       {
         "block_id": "b000020",
         "label": "JSON",
         "target": "GPU.agent.json",
         "kind": "relative",
-        "line": 57
+        "line": 55
       },
       {
         "block_id": "b000020",
         "label": "`docs/Publication-20261025.md`",
         "target": "Publication-20261025.md",
         "kind": "relative",
-        "line": 58
+        "line": 56
       },
       {
         "block_id": "b000020",
         "label": "JSON",
         "target": "Publication-20261025.agent.json",
         "kind": "relative",
-        "line": 58
+        "line": 56
       },
       {
         "block_id": "b000020",
         "label": "`docs/RuntimeRetirement.md`",
         "target": "RuntimeRetirement.md",
         "kind": "relative",
-        "line": 59
+        "line": 57
       },
       {
         "block_id": "b000020",
         "label": "JSON",
         "target": "RuntimeRetirement.agent.json",
         "kind": "relative",
-        "line": 59
+        "line": 57
       },
       {
         "block_id": "b000020",
         "label": "`docs/Verification-20261020.md`",
         "target": "Verification-20261020.md",
         "kind": "relative",
-        "line": 60
+        "line": 58
       },
       {
         "block_id": "b000020",
         "label": "JSON",
         "target": "Verification-20261020.agent.json",
         "kind": "relative",
-        "line": 60
+        "line": 58
       },
       {
         "block_id": "b000020",
         "label": "`docs/Verification-20261024.md`",
         "target": "Verification-20261024.md",
         "kind": "relative",
-        "line": 61
+        "line": 59
       },
       {
         "block_id": "b000020",
         "label": "JSON",
         "target": "Verification-20261024.agent.json",
         "kind": "relative",
-        "line": 61
+        "line": 59
       },
       {
         "block_id": "b000020",
         "label": "`docs/documentation-structure.md`",
         "target": "documentation-structure.md",
         "kind": "relative",
-        "line": 62
+        "line": 60
       },
       {
         "block_id": "b000020",
         "label": "JSON",
         "target": "documentation-structure.agent.json",
         "kind": "relative",
-        "line": 62
+        "line": 60
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000020",
-        "columns": [
-          "Document",
-          "Agent JSON"
-        ],
-        "rows": [
-          [
-            "[`AGENT.md`](../AGENT.md)",
-            "[JSON](entrypoints/AGENT.agent.json)"
-          ],
-          [
-            "[`Publication-20261025.md`](../Publication-20261025.md)",
-            "[JSON](entrypoints/Publication-20261025.agent.json)"
-          ],
-          [
-            "[`README.md`](../README.md)",
-            "[JSON](entrypoints/README.agent.json)"
-          ],
-          [
-            "[`Verification-20261020.md`](../Verification-20261020.md)",
-            "[JSON](entrypoints/Verification-20261020.agent.json)"
-          ],
-          [
-            "[`Verification-20261024.md`](../Verification-20261024.md)",
-            "[JSON](entrypoints/Verification-20261024.agent.json)"
-          ],
-          [
-            "[`docs/GPU.md`](GPU.md)",
-            "[JSON](GPU.agent.json)"
-          ],
-          [
-            "[`docs/Publication-20261025.md`](Publication-20261025.md)",
-            "[JSON](Publication-20261025.agent.json)"
-          ],
-          [
-            "[`docs/RuntimeRetirement.md`](RuntimeRetirement.md)",
-            "[JSON](RuntimeRetirement.agent.json)"
-          ],
-          [
-            "[`docs/Verification-20261020.md`](Verification-20261020.md)",
-            "[JSON](Verification-20261020.agent.json)"
-          ],
-          [
-            "[`docs/Verification-20261024.md`](Verification-20261024.md)",
-            "[JSON](Verification-20261024.agent.json)"
-          ],
-          [
-            "[`docs/documentation-structure.md`](documentation-structure.md)",
-            "[JSON](documentation-structure.agent.json)"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

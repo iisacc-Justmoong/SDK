@@ -1,0 +1,93 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:ec1e9369316956624eab8020907244016b000b8d4b1ff5dfd69ad5677e5d0eec",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiAutomation",
+    "name": "iiAutomation",
+    "root": "SDK/iiAutomation",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "docs/README.md",
+    "sha256": "18189a1443c53facac09483eaac6e66e1c91fe4c5812887ca8692c457ee3ddeb",
+    "bytes": 152,
+    "line_count": 4,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "iiAutomation Documentation",
+    "role": "overview",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiAutomation Documentation\n",
+      "level": 1,
+      "title": "iiAutomation Documentation",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 4,
+      "raw": "See [the contract](Contract.md), its [agent projection](Contract.agent.json),\nand the [document index](agent-index.json).\n",
+      "id": "b000003"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiAutomation Documentation",
+      "anchor": "iiautomation-documentation",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "the contract",
+        "target": "Contract.md",
+        "kind": "relative",
+        "line": 3
+      },
+      {
+        "block_id": "b000003",
+        "label": "agent projection",
+        "target": "Contract.agent.json",
+        "kind": "relative",
+        "line": 3
+      },
+      {
+        "block_id": "b000003",
+        "label": "document index",
+        "target": "agent-index.json",
+        "kind": "relative",
+        "line": 4
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

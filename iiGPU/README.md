@@ -10,7 +10,7 @@ desktop C ABI and Python wrapper provide the same resource controls.
 `ii::gpu::Session` retains validated device-specific dispatch configurations.
 Prepare a pipeline and bindings once, then use the returned token to record
 subsequent dispatches with new constants without revalidating those fixed inputs.
-Sessions are bounded, explicit, and independent of iiSDKCore; recorded or
+Sessions are bounded, explicit, and independent of the iiSDKCore runtime; recorded or
 submitted work retains the resources it needs after a session closes.
 `ii::gpu::ComputeManager` partitions independent array elements across selected
 physical GPU devices and returns ordered host results. Applications provide
@@ -27,7 +27,7 @@ that waits for native GPU completion without periodic polling. Its fixed worker
 pool is independent of the application's CPU workers. It also retains the
 caller-supplied scheduler observer for existing consumers. An application can
 post completion to an iiSDKCore EventLoop or another executor without making
-iiGPU depend on either implementation.
+iiGPU depend on either runtime implementation.
 The base API lives under `src/`, with platform backends in `src/Backends/`,
 completion observation in `src/Runtime/`, and WebGPU in `src/WebGPUComponent/`. Existing
 `<iiGPU/...>` and `<iiWebGPU/...>` public include names remain unchanged.
@@ -44,7 +44,7 @@ The separate workspace utility `../tools/fetch_gpu_dawn.py` supplies
 iiFileProvider to the resource preparation API. No GPU
 backend or shader format is silently substituted for another.
 
-The base library does not depend on iiGUI, iiDecision, iiSDKCore or an interpreter.
+The base library uses iiSDKCore Contracts but does not depend on iiGUI, iiDecision, the Core runtime or an interpreter.
 iiDecision uses it for exact integer evidence filtering. Graphics widgets,
 presentation, model runtimes and probability calculations remain in their own
 modules. `native_access` permits platform extensions through borrowed native
@@ -154,3 +154,10 @@ WebGPU source, migration and verification: [contract](docs/WebGPUContract.md), [
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+---
+수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.

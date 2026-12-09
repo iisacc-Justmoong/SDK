@@ -1,10 +1,13 @@
 """Execution contracts for the SDK installer with resource-owned fixtures."""
 import importlib.util
+import contextlib
+import io
 import json
 import os
 import re
 from pathlib import Path
 import subprocess
+import sys
 import resource_workspace
 import unittest
 from unittest.mock import patch
@@ -20,6 +23,10 @@ class InstallAllTest(unittest.TestCase):
         projects, _ = installer.discover(ROOT)
         self.assertNotIn('iiSDKCore', projects['iiGPU']['dependencies'])
         self.assertNotIn('iiGPU', projects['iiDecision']['dependencies'])
+        order = installer.installation_order(projects)
+        self.assertEqual(order[0], 'iiFileProvider')
+        self.assertLess(order.index('iiFileProvider'), order.index('iiSDKBuilder'))
+        self.assertLess(order.index('iiSDKCore'), order.index('iiSDKBuilder'))
 
     @unittest.skipUnless(os.name == "nt", "Windows shell selection")
     def test_windows_shell_selection_never_starts_wsl(self):
@@ -121,6 +128,164 @@ class InstallAllTest(unittest.TestCase):
         self.assertEqual(projects["FolderA"]["dependencies"], {"FolderB"})
         self.assertEqual(installer.main(["--root", str(self.root), "--dry-run"]), 0)
         self.assertFalse((a / "installed.txt").exists())
+
+    def test_provider_and_its_prerequisites_bootstrap_before_targeted_install(self):
+        self.project("A Consumer")
+        self.project("A Unselected")
+        self.project("iiFileProvider", ["Z Foundation"])
+        self.project("Z Foundation")
+        prefix = self.root / ".installation"
+        calls = []
+        provider_calls = []
+
+        def install(name, project, projects, args, environment, log, definitions, installer_args):
+            calls.append(name)
+            if name != "A Consumer":
+                self.assertEqual(provider_calls, [])
+            log.write(f"built {name}\n")
+            if name == "iiFileProvider":
+                library_name = ("iiFileProviderNative.dll" if os.name == "nt" else
+                                "libiiFileProviderNative.dylib" if sys.platform == "darwin" else
+                                "libiiFileProviderNative.so")
+                library = prefix / name / "lib" / library_name
+                library.parent.mkdir(parents=True)
+                library.write_bytes(b"test provider")
+            return {}
+
+        def provider(operation, path, content="", native_library=None):
+            self.assertIn("iiFileProvider", calls)
+            self.assertIsNotNone(native_library)
+            self.assertTrue(Path(native_library).is_relative_to(prefix / "iiFileProvider"))
+            provider_calls.append(operation)
+            if operation == "mkdir":
+                path.mkdir(parents=True, exist_ok=True)
+            elif operation == "create":
+                path.touch(exist_ok=False)
+            elif operation == "write":
+                path.write_text(content, encoding="utf-8")
+            else:
+                self.fail(operation)
+
+        with patch.object(installer, "install_project", side_effect=install), \
+             patch.object(installer, "provider_operation", side_effect=provider):
+            self.assertEqual(installer.main(["--root", str(self.root), "--prefix-root", str(prefix),
+                                             "--only", "A Consumer", "--keep-logs"]), 0)
+        self.assertEqual(calls, ["Z Foundation", "iiFileProvider", "A Consumer"])
+        report_path = next((self.root / "resources/.state/install-all").glob("*/report.json"))
+        report = json.loads(report_path.read_text())
+        self.assertEqual(report["order"], calls)
+        self.assertTrue(report["success"])
+        self.assertEqual((report_path.parent / "iiFileProvider.log").read_text(), "built iiFileProvider\n")
+
+    def test_failed_provider_prerequisite_reports_without_using_provider(self):
+        self.project("Consumer")
+        self.project("iiFileProvider", ["Foundation"])
+        self.project("Foundation")
+        calls = []
+        stderr = io.StringIO()
+
+        def install(name, project, projects, args, environment, log, definitions, installer_args):
+            calls.append(name)
+            log.write("bootstrap diagnostics\n")
+            raise ValueError("foundation failed")
+
+        with patch.object(installer, "install_project", side_effect=install), \
+             patch.object(installer, "provider_operation") as provider, \
+             contextlib.redirect_stderr(stderr):
+            self.assertEqual(installer.main(["--root", str(self.root), "--only", "Consumer"]), 1)
+        self.assertEqual(calls, ["Foundation"])
+        provider.assert_not_called()
+        self.assertIn("bootstrap diagnostics", stderr.getvalue())
+        self.assertIn('"status": "blocked"', stderr.getvalue())
+        self.assertIn('"success": false', stderr.getvalue())
+        self.assertFalse((self.root / "resources/.state/install-all").exists())
+
+    def test_failed_provider_install_stops_other_projects(self):
+        self.project("Consumer")
+        self.project("iiFileProvider")
+        stderr = io.StringIO()
+        calls = []
+
+        def install(name, project, projects, args, environment, log, definitions, installer_args):
+            calls.append(name)
+            log.write("provider diagnostics\n")
+            raise ValueError("provider build failed")
+
+        with patch.object(installer, "install_project", side_effect=install), \
+             patch.object(installer, "provider_operation") as provider, \
+             contextlib.redirect_stderr(stderr):
+            self.assertEqual(installer.main(["--root", str(self.root)]), 1)
+        self.assertEqual(calls, ["iiFileProvider"])
+        provider.assert_not_called()
+        self.assertIn("provider diagnostics", stderr.getvalue())
+        self.assertIn("provider build failed", stderr.getvalue())
+
+    def test_targeted_retry_can_reuse_provider_without_reinstalling_it(self):
+        self.project("Consumer")
+        self.project("iiFileProvider")
+        projects, _ = installer.discover(self.root)
+        self.assertEqual(installer.installation_order(projects, ["Consumer"], True), ["Consumer"])
+        self.assertEqual(installer.installation_order(projects, ["Consumer"]), ["iiFileProvider", "Consumer"])
+
+    def test_buffered_command_keeps_output_on_failure(self):
+        log = io.StringIO()
+        with self.assertRaises(subprocess.CalledProcessError):
+            installer.run([sys.executable, "-c", "import sys; print('diagnostic'); sys.exit(3)"],
+                          self.root, os.environ.copy(), log)
+        self.assertIn("diagnostic", log.getvalue())
+
+    def test_provider_worker_uses_the_new_install_prefix(self):
+        library = self.root / "custom-prefix/lib/provider"
+        result = subprocess.CompletedProcess([], 0, stdout="", stderr="")
+        with patch.object(installer.subprocess, "run", return_value=result) as run:
+            installer.provider_operation("mkdir", self.root / "logs", native_library=library)
+        self.assertEqual(run.call_args.kwargs["env"]["IIFILEPROVIDER_NATIVE_LIBRARY"], str(library))
+
+    def test_provider_worker_accepts_the_selected_native_library(self):
+        library = Path(resource_workspace.provider._native()._name)
+        logs = self.root / "selected-provider-logs"
+        installer.provider_operation("mkdir", logs, native_library=library)
+        installer.provider_operation("write", logs / "report.json", "selected\n", native_library=library)
+        self.assertEqual((logs / "report.json").read_text(), "selected\n")
+
+    def test_provider_worker_rejects_a_fallback_library(self):
+        adapter = self.root / "iiFileProvider/python/ii_file_provider.py"
+        adapter.parent.mkdir(parents=True)
+        adapter.write_text('''from types import SimpleNamespace
+def _native():
+    return SimpleNamespace(_name=__file__ + ".old-library")
+def mkdir(path, parents=False, exist_ok=False):
+    raise AssertionError("must not write with the fallback")
+''', encoding="utf-8")
+        with patch.object(installer, "__file__", str(self.root / "install_all.py")):
+            with self.assertRaisesRegex(ValueError, "did not load the selected native library"):
+                installer.provider_operation("mkdir", self.root / "logs",
+                                             native_library=self.root / "new-library")
+        self.assertFalse((self.root / "logs").exists())
+
+    def test_old_provider_library_is_not_accepted_as_the_current_install(self):
+        project = self.project("iiFileProvider")
+        (project / "CMakeLists.txt").write_text("project(iiFileProvider NONE)\n")
+        build = project / "build"
+        build.mkdir()
+        (build / "install_manifest.txt").write_text("/unrelated/current-install\n")
+        prefix = self.root / ".installation"
+        library_name = ("iiFileProviderNative.dll" if os.name == "nt" else
+                        "libiiFileProviderNative.dylib" if sys.platform == "darwin" else
+                        "libiiFileProviderNative.so")
+        stale = prefix / "iiFileProvider/lib" / library_name
+        stale.parent.mkdir(parents=True)
+        stale.write_bytes(b"old provider")
+        stderr = io.StringIO()
+        with patch.object(installer, "run"), \
+             patch.object(installer, "check_manifest", return_value=1), \
+             patch.object(installer, "provider_operation") as provider, \
+             contextlib.redirect_stderr(stderr):
+            self.assertEqual(installer.main(["--root", str(self.root), "--prefix-root", str(prefix),
+                                             "--no-tests"]), 1)
+        provider.assert_not_called()
+        self.assertIn("absent from the current install manifest", stderr.getvalue())
+        self.assertEqual(stale.read_bytes(), b"old provider")
 
     def test_cmake_fallback_really_builds_tests_and_installs(self):
         path = self.root / "NewNative"
@@ -256,7 +421,7 @@ install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt" DESTINATION share)
         self.assertEqual(installer.main(["--root", str(self.root), "--prefix-root", str(self.root / ".installation")]), 0)
 
     def test_sdk_package_cache_variants_are_cleared_before_explicit_overrides(self):
-        path = self.root / "iiFileProvider"
+        path = self.root / "ProviderFixture"
         path.mkdir()
         (path / "CMakeLists.txt").write_text('''cmake_minimum_required(VERSION 3.21)
 project(iiFileProvider NONE)
@@ -267,7 +432,7 @@ install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt" DESTINATION share)
         def record(command, directory, environment, log):
             commands.append(command)
         with patch.object(installer, "run", side_effect=record), patch.object(installer, "check_manifest", return_value=1):
-            self.assertEqual(installer.main(["--root", str(self.root), "--prefix-root", str(self.root / ".installation"), "--no-tests", "--define=iiFileProvider=-DiiFileProviderNative_DIR=/explicit"]), 0)
+            self.assertEqual(installer.main(["--root", str(self.root), "--prefix-root", str(self.root / ".installation"), "--no-tests", "--define=ProviderFixture=-DiiFileProviderNative_DIR=/explicit"]), 0)
         configure = commands[0]
         self.assertIn("-Uii*_DIR", configure)
         self.assertLess(configure.index("-UiiFileProvider*_DIR"), configure.index("-DiiFileProviderNative_DIR=/explicit"))

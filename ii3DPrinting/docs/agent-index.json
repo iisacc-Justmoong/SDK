@@ -1,0 +1,48 @@
+{
+  "format": "iisacc.agent-document-index",
+  "schema_version": 1,
+  "project": {
+    "id": "urn:iisacc:project:SDK%2Fii3DPrinting",
+    "name": "ii3DPrinting",
+    "root": "SDK/ii3DPrinting",
+    "kind": "sdk"
+  },
+  "documentation_root": "docs",
+  "agent_schema": "docs/agent-document.schema.json",
+  "documents": [
+    {
+      "document_id": "urn:iisacc:document:3d3eddd1f5667f6bfcf90139167f58a28bfb57afbe0ee18763cb275e8b466681",
+      "source": "AGENT.md",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "source_sha256": "558a6b6e04fcc897ebd0429a5d64060b4227845421ad3aa1a1a397bbd65a4d78",
+      "role": "instructions"
+    },
+    {
+      "document_id": "urn:iisacc:document:f9faf13ebca8a4273a5c08e2d3f748c2c39d18b8d5a118193dedbc08a8533f98",
+      "source": "README.md",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "source_sha256": "afbdff67e6591ce6c7784a6ca6bdc2a8fb8433634bf85834fb08d0844c4ce991",
+      "role": "readme"
+    },
+    {
+      "document_id": "urn:iisacc:document:d83608a184b727dffea342a4d34f3e7c23f7a225c19c33e8229c1fc11d925af0",
+      "source": "docs/contract.md",
+      "agent_json": "docs/contract.agent.json",
+      "source_sha256": "fefbcb48d231bb7e2555d9af5bdd417f61ee871b69b0da513bafb6e0d20f959b",
+      "role": "contract"
+    }
+  ],
+  "layout": {
+    "human_entry": "README.md",
+    "agent_entry": "AGENT.md",
+    "human_format": "markdown",
+    "agent_format": "structured_json",
+    "source_authority": "markdown"
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

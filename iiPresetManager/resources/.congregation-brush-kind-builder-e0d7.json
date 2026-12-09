@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "mode": "library",
+  "project": {
+    "name": "iiPresetManager",
+    "source": "/Volumes/Workspace/SDK/iiPresetManager/build/congregation-brush-kind-work-e0d7",
+    "targets": [
+      "iiPresetManagerTests",
+      "iiPresetManagerPython"
+    ],
+    "cache": {
+      "BUILD_TESTING": "ON",
+      "BUILD_SHARED_LIBS": "ON",
+      "IIPRESETMANAGER_BUILD_PYTHON": "ON",
+      "IIPRESETMANAGER_BUILD_EXAMPLE": "OFF",
+      "CMAKE_OSX_DEPLOYMENT_TARGET": "12.0",
+      "pybind11_DIR": "/Volumes/Workspace/SDK/resources/dependencies/pybind11-3.1.0/pybind11/share/cmake/pybind11"
+    }
+  },
+  "kits": [
+    {
+      "id": "host",
+      "platform": "macos",
+      "generator": "Ninja",
+      "architecture": "arm64",
+      "prefixes": [
+        "/Volumes/Workspace/SDK/iiSDKCore/build/canvas-consumer-core-stage"
+      ]
+    }
+  ],
+  "configuration": "Release",
+  "jobs": 1,
+  "parallelKits": 1,
+  "timeoutSeconds": 3600,
+  "projectBuildDirectory": false
+}

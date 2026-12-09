@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "mode": "library",
+  "project": {
+    "name": "iiTextServices",
+    "source": "..",
+    "targets": [
+      "iiTextServices"
+    ],
+    "cache": {
+      "BUILD_SHARED_LIBS": "OFF",
+      "BUILD_TESTING": "OFF",
+      "IITEXTSERVICES_BUILD_PYTHON": "OFF",
+      "IITEXTSERVICES_BUILD_EXAMPLE": "OFF",
+      "CMAKE_OSX_DEPLOYMENT_TARGET": "12.0",
+      "iiSDKCore_DIR": "/Volumes/Workspace/SDK/iiSDKCore/build/canvas-consumer-core-stage/lib/cmake/iiSDKCore",
+      "ICU_INCLUDE_DIR": "/Volumes/Workspace/SDK/iiTextServices/build/congregation-icu-macos12-e0d7/prefix/include",
+      "ICU_UC_LIBRARY_RELEASE": "/Volumes/Workspace/SDK/iiTextServices/build/congregation-icu-macos12-e0d7/prefix/lib/libicuuc.dylib",
+      "ICU_I18N_LIBRARY_RELEASE": "/Volumes/Workspace/SDK/iiTextServices/build/congregation-icu-macos12-e0d7/prefix/lib/libicui18n.dylib",
+      "ICU_ROOT": "/Volumes/Workspace/SDK/iiTextServices/build/congregation-icu-macos12-e0d7/prefix"
+    }
+  },
+  "kits": [
+    {
+      "id": "macos-arm64",
+      "platform": "macos",
+      "architecture": "arm64",
+      "generator": "Ninja",
+      "prefixes": [
+        "/Volumes/Workspace/SDK/iiSDKCore/build/canvas-consumer-core-stage",
+        "/Volumes/Workspace/SDK/iiTextServices/build/congregation-icu-macos12-e0d7/prefix"
+      ]
+    }
+  ],
+  "configuration": "Release",
+  "jobs": 1,
+  "parallelKits": 1,
+  "timeoutSeconds": 14400
+}

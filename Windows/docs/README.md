@@ -10,14 +10,14 @@ toolchain and verification fingerprint; set custom values after sourcing the
 development-shell helper, which initializes defaults. It forwards `DOKAN_ROOT` only for
 iiSocietyContainer when provided; otherwise that project's own discovery and
 errors apply. Existing test and installation failure conditions are unchanged.
-LVRS-Svelte uses Node.js on `PATH`; `NPM_CLI_JS` can select an npm CLI outside
-the Node.js installation directory.
+LVRS and LVRS-Svelte are archived under `SDK/.Deprecated/` and excluded from
+the active Windows build procedure. Legacy LVRS view checks are opt-in.
 
 The default build inventory orders iiJson before iiActorObject and
 iiAccountManager, iiJob before iiSocietyContainer, and iiColorManager before
 LVUI and iiGUI. These entries record dependencies already required by their
-current configurations; native LVRS also requires iiJson, iiNetwork and
-iiVisualCodec. Optional features can require additional packages.
+current configurations. iiAccountManager and iiPhotoLibrary require iiSDKCore
+for their presentation components. Optional features can require additional packages.
 `iiSocialPublish` is a compatibility symlink to iiSocialIntegration and is
 built through that canonical project rather than as a duplicate installation.
 
@@ -47,17 +47,15 @@ actual execution remain separate prerequisites.
 
 Markdown is the maintained human source. Agent JSON is a structured, source-traceable projection.
 
-| Document | Agent JSON |
-| --- | --- |
-| [`AGENT.md`](../AGENT.md) | [JSON](entrypoints/AGENT.agent.json) |
-| [`Publication-20261025.md`](../Publication-20261025.md) | [JSON](entrypoints/Publication-20261025.agent.json) |
-| [`README.md`](../README.md) | [JSON](entrypoints/README.agent.json) |
-| [`Verification-20261020.md`](../Verification-20261020.md) | [JSON](entrypoints/Verification-20261020.agent.json) |
-| [`Verification-20261024.md`](../Verification-20261024.md) | [JSON](entrypoints/Verification-20261024.agent.json) |
-| [`docs/GPU.md`](GPU.md) | [JSON](GPU.agent.json) |
-| [`docs/Publication-20261025.md`](Publication-20261025.md) | [JSON](Publication-20261025.agent.json) |
-| [`docs/RuntimeRetirement.md`](RuntimeRetirement.md) | [JSON](RuntimeRetirement.agent.json) |
-| [`docs/Verification-20261020.md`](Verification-20261020.md) | [JSON](Verification-20261020.agent.json) |
-| [`docs/Verification-20261024.md`](Verification-20261024.md) | [JSON](Verification-20261024.agent.json) |
-| [`docs/documentation-structure.md`](documentation-structure.md) | [JSON](documentation-structure.agent.json) |
+- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)
+- Document: [`Publication-20261025.md`](../Publication-20261025.md); Agent JSON: [JSON](Entrypoints/Publication-20261025.agent.json)
+- Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)
+- Document: [`Verification-20261020.md`](../Verification-20261020.md); Agent JSON: [JSON](Entrypoints/Verification-20261020.agent.json)
+- Document: [`Verification-20261024.md`](../Verification-20261024.md); Agent JSON: [JSON](Entrypoints/Verification-20261024.agent.json)
+- Document: [`docs/GPU.md`](GPU.md); Agent JSON: [JSON](GPU.agent.json)
+- Document: [`docs/Publication-20261025.md`](Publication-20261025.md); Agent JSON: [JSON](Publication-20261025.agent.json)
+- Document: [`docs/RuntimeRetirement.md`](RuntimeRetirement.md); Agent JSON: [JSON](RuntimeRetirement.agent.json)
+- Document: [`docs/Verification-20261020.md`](Verification-20261020.md); Agent JSON: [JSON](Verification-20261020.agent.json)
+- Document: [`docs/Verification-20261024.md`](Verification-20261024.md); Agent JSON: [JSON](Verification-20261024.agent.json)
+- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)
 <!-- workspace-docs:document-map:end -->

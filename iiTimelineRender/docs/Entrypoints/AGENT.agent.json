@@ -1,0 +1,101 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:734f6901d94634e97b2f7c12c7341f3460e4119ae7d211c85aed48a2bd5a03ec",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiTimelineRender",
+    "name": "iiTimelineRender",
+    "root": "SDK/iiTimelineRender",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "AGENT.md",
+    "sha256": "a71b7ac07064d3e4a021ee2a827d7a102f25fac6cfd118c3811915be035829f0",
+    "bytes": 440,
+    "line_count": 5,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "iiTimelineRender 에이전트 지침",
+    "role": "instructions",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiTimelineRender 에이전트 지침\n",
+      "level": 1,
+      "title": "iiTimelineRender 에이전트 지침",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "[동작 계약](docs/Specification.md)을 먼저 읽는다. 원본 문서와 미디어를 삭제하거나 iiSharedCanvas의 모델과 교환 기능을 복제하지 않는다. 테스트와 문서 쌍을 함께 갱신하며 iiSDKBuilder와 이 프로젝트의 `build/`를 사용한다.\n",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "Markdown 변경 후 `python3 -B tools/sync_docs.py`로 구조화 문서를 갱신하고 `--check`로 확인한다.\n",
+      "id": "b000005"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiTimelineRender 에이전트 지침",
+      "anchor": "iitimelinerender-에이전트-지침",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000003",
+        "line": 3,
+        "text": "[동작 계약](docs/Specification.md)을 먼저 읽는다. 원본 문서와 미디어를 삭제하거나 iiSharedCanvas의 모델과 교환 기능을 복제하지 않는다. 테스트와 문서 쌍을 함께 갱신하며 iiSDKBuilder와 이 프로젝트의 `build/`를 사용한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "동작 계약",
+        "target": "docs/Specification.md",
+        "kind": "relative",
+        "line": 3
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

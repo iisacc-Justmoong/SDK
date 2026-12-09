@@ -1,5 +1,10 @@
 @PACKAGE_INIT@
 set(iiPBRMaterial_SPDX_LICENSE "Apache-2.0")
+include(CMakeFindDependencyMacro)
+find_dependency(iiSDKCore 0.20 CONFIG COMPONENTS Contracts)
+if(@IIPBR_WITH_MATERIALX@ AND NOT @BUILD_SHARED_LIBS@)
+    find_dependency(MaterialX 1.39.5 EXACT CONFIG)
+endif()
 if(EMSCRIPTEN AND @BUILD_SHARED_LIBS@)
     # Emscripten's CMake toolchain defaults to static libraries even when the
     # installed SDK was deliberately built as a WebAssembly side module.

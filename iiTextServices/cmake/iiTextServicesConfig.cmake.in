@@ -1,0 +1,6 @@
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+find_dependency(iiSDKCore CONFIG COMPONENTS Contracts)
+find_dependency(ICU COMPONENTS uc i18n)
+include("${CMAKE_CURRENT_LIST_DIR}/iiTextServicesTargets.cmake")
+check_required_components(iiTextServices)

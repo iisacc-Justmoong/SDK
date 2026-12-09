@@ -1,0 +1,462 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:3318bc056c3b140a18805f2ce1b5f33bbc33f9b6a9abbac1cb32e19d7450f57a",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiSpeechRecognition",
+    "name": "iiSpeechRecognition",
+    "root": "SDK/iiSpeechRecognition",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "docs/Specification.md",
+    "sha256": "cf9fcbd21e9722d2775b3027604f9678577f9096cddd9dd55dba484910cffafa",
+    "bytes": 6293,
+    "line_count": 39,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "iiSpeechRecognition 동작 계약",
+    "role": "specification",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiSpeechRecognition 동작 계약\n",
+      "level": 1,
+      "title": "iiSpeechRecognition 동작 계약",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "heading",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "## 범위\n",
+      "level": 2,
+      "title": "범위",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "iiSpeechRecognition은 호출자가 제공한 오디오와 언어 설정의 전사 작업 및 시작·종료 시간이 있는 텍스트 구간을 관리한다. PCM은 샘플 레이트와 채널 수가 명시된 인터리브 부동소수점이고, 구간의 시간은 전달한 오디오 시작을 기준으로 하는 초이다. 시퀀스 시간 매핑과 캡션 생성은 앱의 책임이다.\n",
+      "id": "b000005"
+    },
+    {
+      "kind": "blank",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "\n",
+      "id": "b000006"
+    },
+    {
+      "kind": "heading",
+      "start_line": 7,
+      "end_line": 7,
+      "raw": "## 교체 가능한 실행 경계\n",
+      "level": 2,
+      "title": "교체 가능한 실행 경계",
+      "id": "b000007"
+    },
+    {
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n",
+      "id": "b000008"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 9,
+      "end_line": 9,
+      "raw": "작업 시작은 오디오·언어·작업 식별자와 선택한 백엔드 식별자를 포함한 명령을 반환한다. 앱이 백엔드를 선택하고 명령을 전달하며, 백엔드는 성공 구간 또는 실패를 반환한다. 모듈은 백엔드 객체나 모델의 소유권, I/O 또는 스레드를 획득하지 않는다. 로컬 모델이 오디오를 받을 수 있다는 사실과 시작·종료 시간이 있는 정렬 결과를 제공한다는 사실은 다른 기능이며 후자를 확인하지 않고 전사 결과를 정렬된 것으로 표시하지 않는다.\n",
+      "id": "b000009"
+    },
+    {
+      "kind": "blank",
+      "start_line": 10,
+      "end_line": 10,
+      "raw": "\n",
+      "id": "b000010"
+    },
+    {
+      "kind": "heading",
+      "start_line": 11,
+      "end_line": 11,
+      "raw": "## 검증과 취소\n",
+      "level": 2,
+      "title": "검증과 취소",
+      "id": "b000011"
+    },
+    {
+      "kind": "blank",
+      "start_line": 12,
+      "end_line": 12,
+      "raw": "\n",
+      "id": "b000012"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 13,
+      "end_line": 13,
+      "raw": "오디오는 비어 있지 않고 채널 수와 샘플 레이트가 양수이며 샘플은 유한해야 한다. 언어와 식별자는 비어 있지 않아야 한다. 성공 응답의 구간에는 빈 문자열이 아닌 UTF-8 텍스트와 유한한 시간이 있어야 하며 `0 <= start < end <= audio_duration`이어야 한다. 구간은 시작 시간 오름차순이어야 하며 중첩은 허용한다. 빈 성공 결과는 무음 등에서 허용한다. 잘못된 결과, 다른 작업 또는 백엔드의 응답, 취소 이후의 늦은 응답은 수용하지 않는다.\n",
+      "id": "b000013"
+    },
+    {
+      "kind": "blank",
+      "start_line": 14,
+      "end_line": 14,
+      "raw": "\n",
+      "id": "b000014"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 15,
+      "end_line": 15,
+      "raw": "취소는 대기 작업을 취소 상태로 바꾸고 앱이 해당 백엔드에 전달할 취소 명령을 반환한다. 백엔드의 중단 여부는 별도이며 취소 후 결과는 공개하지 않는다. 백엔드 실패는 명시적인 실패 상태와 메시지로 반환한다.\n",
+      "id": "b000015"
+    },
+    {
+      "kind": "blank",
+      "start_line": 16,
+      "end_line": 16,
+      "raw": "\n",
+      "id": "b000016"
+    },
+    {
+      "kind": "heading",
+      "start_line": 17,
+      "end_line": 17,
+      "raw": "## 상태와 동시성\n",
+      "level": 2,
+      "title": "상태와 동시성",
+      "id": "b000017"
+    },
+    {
+      "kind": "blank",
+      "start_line": 18,
+      "end_line": 18,
+      "raw": "\n",
+      "id": "b000018"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 19,
+      "end_line": 19,
+      "raw": "작업 상태는 값이며 앱이 수명과 실행 순서 및 동시 접근을 관리한다. 공개 연산은 새로운 결과를 반환하고 기존 입력을 변경하지 않는다. 모델 실행, 파일 접근, 네트워크 및 공유 전역 상태는 사용하지 않는다.\n",
+      "id": "b000019"
+    },
+    {
+      "kind": "blank",
+      "start_line": 20,
+      "end_line": 20,
+      "raw": "\n",
+      "id": "b000020"
+    },
+    {
+      "kind": "heading",
+      "start_line": 21,
+      "end_line": 21,
+      "raw": "## 선택형 로컬 백엔드\n",
+      "level": 2,
+      "title": "선택형 로컬 백엔드",
+      "id": "b000021"
+    },
+    {
+      "kind": "blank",
+      "start_line": 22,
+      "end_line": 22,
+      "raw": "\n",
+      "id": "b000022"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 23,
+      "end_line": 23,
+      "raw": "선택형 whisper.cpp 어댑터는 SDK 본체와 별도로 앱이 선택하는 `example/Whisper` 소비자이다. 앱이 전달한 모델 바이트와 16 kHz 모노 PCM을 사용하며 앱이 변환·모델 취득·모델 수명을 관리한다. 앱은 백엔드의 계산 스레드 수와 GPU 사용 여부를 명시한다. 인식 중 취소는 호출자가 소유한 원자적 취소 데이터로 요청하며 백엔드가 취소 지점에서 관찰하는 협력적 취소이다. 어댑터는 세그먼트 시작과 끝을 백엔드 단위인 10 ms에서 초로 바꿔 반환하고 SDK 검증기는 이를 다시 점검한다.\n",
+      "id": "b000023"
+    },
+    {
+      "kind": "blank",
+      "start_line": 24,
+      "end_line": 24,
+      "raw": "\n",
+      "id": "b000024"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 25,
+      "end_line": 25,
+      "raw": "upstream whisper.cpp와 ggml은 프로세스 전역 진단과 환경 변수에 접근하고, 환경에 따라 추가 백엔드를 활성화할 수 있다. 따라서 앱은 이 외부 백엔드를 통제된 환경과 출력 권한을 가진 별도 실행 경계에 배치해야 한다. SDK 본체는 이 라이브러리를 링크하거나 그 전역 상태를 변경하지 않는다.\n",
+      "id": "b000025"
+    },
+    {
+      "kind": "blank",
+      "start_line": 26,
+      "end_line": 26,
+      "raw": "\n",
+      "id": "b000026"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 27,
+      "end_line": 27,
+      "raw": "예제 `example/Whisper/src/worker.py`는 앱이 제공한 별도 프로세스와 명시적 표준 입출력 파이프에서 단일 요청을 수행한다. 입력은 리틀엔디언 4바이트 JSON 헤더 길이, UTF-8 헤더, 헤더가 지정한 모델 바이트와 32비트 PCM 순서이며, 선택적인 `C` 제어 바이트는 협력적 취소를 요청한다. 출력은 백엔드 응답 JSON이고 앱이 이를 SDK의 `finish`에 전달한다. 실행 환경, 진단 스트림, 프로세스 수명과 순서는 앱이 소유한다. 제어 파이프를 연 채로 작업이 완료되어도 워커가 정상 종료해야 한다.\n",
+      "id": "b000027"
+    },
+    {
+      "kind": "blank",
+      "start_line": 28,
+      "end_line": 28,
+      "raw": "\n",
+      "id": "b000028"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 29,
+      "end_line": 29,
+      "raw": "어댑터는 입력 앞뒤의 연속된 정확히 0인 PCM 프레임만 제거해 모델에 전달하고 결과 시간에 제거한 앞 무음의 길이를 더한다. 이는 원래 전달된 오디오를 기준으로 구간을 반환하기 위한 처리이며 일반적인 음성 활동 검출이나 작은 비영점 소음 제거는 아니다. 전부 0인 오디오는 모델을 초기화하지 않고 빈 정렬 결과를 반환한다.\n",
+      "id": "b000029"
+    },
+    {
+      "kind": "blank",
+      "start_line": 30,
+      "end_line": 30,
+      "raw": "\n",
+      "id": "b000030"
+    },
+    {
+      "kind": "heading",
+      "start_line": 31,
+      "end_line": 31,
+      "raw": "## 어댑터 검증 범위\n",
+      "level": 2,
+      "title": "어댑터 검증 범위",
+      "id": "b000031"
+    },
+    {
+      "kind": "blank",
+      "start_line": 32,
+      "end_line": 32,
+      "raw": "\n",
+      "id": "b000032"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 33,
+      "end_line": 33,
+      "raw": "선택형 어댑터는 whisper.cpp 1.9.6의 공개 C API와 컴파일·링크했다. 테스트 대역은 PCM과 언어 전달, 타임스탬프 활성화, 10 ms 시간 단위 변환, 실패 및 협력적 취소를 검사한다. 설치된 Python 모듈의 취소 시험은 모델을 초기화하거나 추론하지 않는다.\n",
+      "id": "b000033"
+    },
+    {
+      "kind": "blank",
+      "start_line": 34,
+      "end_line": 34,
+      "raw": "\n",
+      "id": "b000034"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 35,
+      "end_line": 35,
+      "raw": "호스트의 공유·정적 빌드에서 C++ 및 Python 작업 상태, 입력과 결과 검증, 설치 소비자, 모의 whisper.cpp 경계와 명시적 취소를 자동 검증했다. Windows와 WebAssembly 교차 컴파일러 검사는 핵심 구현과 어댑터의 구문만 확인한다.\n",
+      "id": "b000035"
+    },
+    {
+      "kind": "blank",
+      "start_line": 36,
+      "end_line": 36,
+      "raw": "\n",
+      "id": "b000036"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 37,
+      "end_line": 37,
+      "raw": "실제 모델 검증용 `tests/WhisperInferenceTest.py`는 기본 CTest에 포함하지 않는다. 사용자의 명시적 허용 후 macOS CPU에서 [ggml-tiny.en](https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.en.bin) 모델과 [JFK 음성](https://github.com/ggml-org/whisper.cpp/blob/96ec4d9823e9d0211944172da35f9f29134af990/samples/jfk.wav)을 사용했다. 모델 SHA-1은 `c78c86eb1a8faa21b369bcd33207cc90d64ae9df`, 16 kHz 모노 11초 음성의 SHA-256은 `59dfb9a4acb36fe2a2affc14bacbee2920ff435cb13cc314a08c13f66ba7860e`이다.\n",
+      "id": "b000037"
+    },
+    {
+      "kind": "blank",
+      "start_line": 38,
+      "end_line": 38,
+      "raw": "\n",
+      "id": "b000038"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 39,
+      "end_line": 39,
+      "raw": "원본 음성 앞뒤에 2초 무음을 붙이고 제한된 환경의 워커 프로세스에 전달한 시험에서 모델의 오디오 입력과 전사가 성공했고, 두 구간의 전체 범위는 약 2.04초부터 12.99초까지였다. 기대 음성 범위는 2초부터 13초까지이므로 이 사례의 거친 구간 정렬도 별도로 통과했다. 제어 파이프로 추론 시작 전 취소를 전달하는 시험도 통과했다. 이는 단어 단위 정렬, 다국어 인식 정확도, 다른 음성이나 다른 플랫폼 전체의 정확도, 실제 추론 중 취소 지연을 입증하지 않는다. 모델과 샘플은 테스트 후 임시 자원에서 정리한다.\n",
+      "id": "b000039"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiSpeechRecognition 동작 계약",
+      "anchor": "iispeechrecognition-동작-계약",
+      "start_line": 1
+    },
+    {
+      "block_id": "b000003",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "범위",
+      "anchor": "범위",
+      "start_line": 3
+    },
+    {
+      "block_id": "b000007",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "교체 가능한 실행 경계",
+      "anchor": "교체-가능한-실행-경계",
+      "start_line": 7
+    },
+    {
+      "block_id": "b000011",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "검증과 취소",
+      "anchor": "검증과-취소",
+      "start_line": 11
+    },
+    {
+      "block_id": "b000017",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "상태와 동시성",
+      "anchor": "상태와-동시성",
+      "start_line": 17
+    },
+    {
+      "block_id": "b000021",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "선택형 로컬 백엔드",
+      "anchor": "선택형-로컬-백엔드",
+      "start_line": 21
+    },
+    {
+      "block_id": "b000031",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "어댑터 검증 범위",
+      "anchor": "어댑터-검증-범위",
+      "start_line": 31
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000009",
+        "line": 9,
+        "text": "작업 시작은 오디오·언어·작업 식별자와 선택한 백엔드 식별자를 포함한 명령을 반환한다. 앱이 백엔드를 선택하고 명령을 전달하며, 백엔드는 성공 구간 또는 실패를 반환한다. 모듈은 백엔드 객체나 모델의 소유권, I/O 또는 스레드를 획득하지 않는다. 로컬 모델이 오디오를 받을 수 있다는 사실과 시작·종료 시간이 있는 정렬 결과를 제공한다는 사실은 다른 기능이며 후자를 확인하지 않고 전사 결과를 정렬된 것으로 표시하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000013",
+        "line": 13,
+        "text": "오디오는 비어 있지 않고 채널 수와 샘플 레이트가 양수이며 샘플은 유한해야 한다. 언어와 식별자는 비어 있지 않아야 한다. 성공 응답의 구간에는 빈 문자열이 아닌 UTF-8 텍스트와 유한한 시간이 있어야 하며 `0 <= start < end <= audio_duration`이어야 한다. 구간은 시작 시간 오름차순이어야 하며 중첩은 허용한다. 빈 성공 결과는 무음 등에서 허용한다. 잘못된 결과, 다른 작업 또는 백엔드의 응답, 취소 이후의 늦은 응답은 수용하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000015",
+        "line": 15,
+        "text": "취소는 대기 작업을 취소 상태로 바꾸고 앱이 해당 백엔드에 전달할 취소 명령을 반환한다. 백엔드의 중단 여부는 별도이며 취소 후 결과는 공개하지 않는다. 백엔드 실패는 명시적인 실패 상태와 메시지로 반환한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000019",
+        "line": 19,
+        "text": "작업 상태는 값이며 앱이 수명과 실행 순서 및 동시 접근을 관리한다. 공개 연산은 새로운 결과를 반환하고 기존 입력을 변경하지 않는다. 모델 실행, 파일 접근, 네트워크 및 공유 전역 상태는 사용하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000025",
+        "line": 25,
+        "text": "upstream whisper.cpp와 ggml은 프로세스 전역 진단과 환경 변수에 접근하고, 환경에 따라 추가 백엔드를 활성화할 수 있다. 따라서 앱은 이 외부 백엔드를 통제된 환경과 출력 권한을 가진 별도 실행 경계에 배치해야 한다. SDK 본체는 이 라이브러리를 링크하거나 그 전역 상태를 변경하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000027",
+        "line": 27,
+        "text": "예제 `example/Whisper/src/worker.py`는 앱이 제공한 별도 프로세스와 명시적 표준 입출력 파이프에서 단일 요청을 수행한다. 입력은 리틀엔디언 4바이트 JSON 헤더 길이, UTF-8 헤더, 헤더가 지정한 모델 바이트와 32비트 PCM 순서이며, 선택적인 `C` 제어 바이트는 협력적 취소를 요청한다. 출력은 백엔드 응답 JSON이고 앱이 이를 SDK의 `finish`에 전달한다. 실행 환경, 진단 스트림, 프로세스 수명과 순서는 앱이 소유한다. 제어 파이프를 연 채로 작업이 완료되어도 워커가 정상 종료해야 한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000033",
+        "line": 33,
+        "text": "선택형 어댑터는 whisper.cpp 1.9.6의 공개 C API와 컴파일·링크했다. 테스트 대역은 PCM과 언어 전달, 타임스탬프 활성화, 10 ms 시간 단위 변환, 실패 및 협력적 취소를 검사한다. 설치된 Python 모듈의 취소 시험은 모델을 초기화하거나 추론하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000037",
+        "line": 37,
+        "text": "실제 모델 검증용 `tests/WhisperInferenceTest.py`는 기본 CTest에 포함하지 않는다. 사용자의 명시적 허용 후 macOS CPU에서 [ggml-tiny.en](https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.en.bin) 모델과 [JFK 음성](https://github.com/ggml-org/whisper.cpp/blob/96ec4d9823e9d0211944172da35f9f29134af990/samples/jfk.wav)을 사용했다. 모델 SHA-1은 `c78c86eb1a8faa21b369bcd33207cc90d64ae9df`, 16 kHz 모노 11초 음성의 SHA-256은 `59dfb9a4acb36fe2a2affc14bacbee2920ff435cb13cc314a08c13f66ba7860e`이다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000039",
+        "line": 39,
+        "text": "원본 음성 앞뒤에 2초 무음을 붙이고 제한된 환경의 워커 프로세스에 전달한 시험에서 모델의 오디오 입력과 전사가 성공했고, 두 구간의 전체 범위는 약 2.04초부터 12.99초까지였다. 기대 음성 범위는 2초부터 13초까지이므로 이 사례의 거친 구간 정렬도 별도로 통과했다. 제어 파이프로 추론 시작 전 취소를 전달하는 시험도 통과했다. 이는 단어 단위 정렬, 다국어 인식 정확도, 다른 음성이나 다른 플랫폼 전체의 정확도, 실제 추론 중 취소 지연을 입증하지 않는다. 모델과 샘플은 테스트 후 임시 자원에서 정리한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000037",
+        "label": "ggml-tiny.en",
+        "target": "https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.en.bin",
+        "kind": "external",
+        "line": 37
+      },
+      {
+        "block_id": "b000037",
+        "label": "JFK 음성",
+        "target": "https://github.com/ggml-org/whisper.cpp/blob/96ec4d9823e9d0211944172da35f9f29134af990/samples/jfk.wav",
+        "kind": "external",
+        "line": 37
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

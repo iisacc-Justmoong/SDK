@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "mode": "library",
+  "project": {
+    "name": "iiPrint",
+    "source": "/Volumes/Workspace/SDK/iiPrint",
+    "targets": [
+      "iiPrint",
+      "iiPrintTests"
+    ],
+    "cache": {
+      "BUILD_TESTING": "ON",
+      "BUILD_SHARED_LIBS": "OFF",
+      "IIPRINT_BUILD_PYTHON": "OFF",
+      "IIPRINT_BUILD_EXAMPLE": "OFF",
+      "CMAKE_OSX_DEPLOYMENT_TARGET": "12.0"
+    }
+  },
+  "kits": [
+    {
+      "id": "macos-arm64",
+      "platform": "macos",
+      "generator": "Ninja",
+      "architecture": "arm64",
+      "prefixes": [
+        "/Volumes/Workspace/SDK/iiSDKCore/build/canvas-consumer-core-stage"
+      ]
+    }
+  ],
+  "configuration": "Release",
+  "jobs": 1,
+  "parallelKits": 1,
+  "timeoutSeconds": 3600,
+  "projectBuildDirectory": false
+}

@@ -1,0 +1,243 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:a1a71d205e6ef739df80f4fde5b7146ba20c85578b9ec2e01e5b02b583ca48f7",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiTimelineRender",
+    "name": "iiTimelineRender",
+    "root": "SDK/iiTimelineRender",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "README.md",
+    "sha256": "34d1ccce5e60682c5b4e0ad3077b71d57b04cfb59ad9f0f76b70e176358b7dc6",
+    "bytes": 2172,
+    "line_count": 19,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "iiTimelineRender",
+    "role": "overview",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiTimelineRender\n",
+      "level": 1,
+      "title": "iiTimelineRender",
+      "id": "b000001"
+    },
+    {
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n",
+      "id": "b000002"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "A C++23 SDK for render work, revision-aware frame caching, cancellation, invalidation, and derived-output lifetime. The application supplies the document, its revision and change ranges, an actual renderer, and a derived-output store. The SDK neither implements the iiSharedCanvas timeline model nor reads, writes, or deletes source files. [The specification](docs/Specification.md) defines the range, reuse, cancellation, and ownership contracts.\n",
+      "id": "b000003"
+    },
+    {
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n",
+      "id": "b000004"
+    },
+    {
+      "kind": "heading",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "## C++\n",
+      "level": 2,
+      "title": "C++",
+      "id": "b000005"
+    },
+    {
+      "kind": "blank",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "\n",
+      "id": "b000006"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 7,
+      "end_line": 7,
+      "raw": "`#include <iiTimelineRender>` exposes `Cache`, `RenderRequest`, `plan`, `complete`, `cancel`, `invalidate`, and `clear`. The plan enumerates missing frames and reusable derived tokens. An external renderer produces the missing frames; `complete` validates and atomically registers their tokens. After `cancel`, replace both the cache and plan with the returned values, forward the cancellation to the renderer, and dispose of only the returned derived tokens.\n",
+      "id": "b000007"
+    },
+    {
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n",
+      "id": "b000008"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 9,
+      "end_line": 9,
+      "raw": "`find_package(iiTimelineRender CONFIG REQUIRED)` provides `iiTimelineRender::iiTimelineRender` and `iiTimelineRender_use(target)`. The separate [iiSharedCanvas consumer](example/SharedCanvas/src/main.cpp) shows a work-area render and rerender of only changed frames. It combines the modules at application level.\n",
+      "id": "b000009"
+    },
+    {
+      "kind": "blank",
+      "start_line": 10,
+      "end_line": 10,
+      "raw": "\n",
+      "id": "b000010"
+    },
+    {
+      "kind": "heading",
+      "start_line": 11,
+      "end_line": 11,
+      "raw": "## Python\n",
+      "level": 2,
+      "title": "Python",
+      "id": "b000011"
+    },
+    {
+      "kind": "blank",
+      "start_line": 12,
+      "end_line": 12,
+      "raw": "\n",
+      "id": "b000012"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 13,
+      "end_line": 13,
+      "raw": "Add `lib/iiTimelineRender/python` beneath the installation prefix to `PYTHONPATH`. The native module exposes the same value types and operations. Applications own job ordering, cache persistence, output storage, and backend cancellation.\n",
+      "id": "b000013"
+    },
+    {
+      "kind": "blank",
+      "start_line": 14,
+      "end_line": 14,
+      "raw": "\n",
+      "id": "b000014"
+    },
+    {
+      "kind": "heading",
+      "start_line": 15,
+      "end_line": 15,
+      "raw": "## Build\n",
+      "level": 2,
+      "title": "Build",
+      "id": "b000015"
+    },
+    {
+      "kind": "blank",
+      "start_line": 16,
+      "end_line": 16,
+      "raw": "\n",
+      "id": "b000016"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 17,
+      "end_line": 17,
+      "raw": "Use iiSDKBuilder in library mode with `--project-build-directory --platform host`; build outputs stay in `build/`. The project uses iiSDKCore Contracts. `IITIMELINERENDER_BUILD_PYTHON` controls the Python extension and defaults on for host builds; `IITIMELINERENDER_BUILD_EXAMPLE` enables the example; `BUILD_TESTING` and `BUILD_SHARED_LIBS` are standard CMake options. Run `ctest --test-dir build --output-on-failure`. `install.sh` installs to `~/.local/SDK/iiTimelineRender` unless `IISDK_INSTALL_PREFIX` is set.\n",
+      "id": "b000017"
+    },
+    {
+      "kind": "blank",
+      "start_line": 18,
+      "end_line": 18,
+      "raw": "\n",
+      "id": "b000018"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 19,
+      "end_line": 19,
+      "raw": "Run `python3 -B tools/sync_docs.py` after editing Markdown, and `python3 -B tools/sync_docs.py --check` to verify all indexed JSON projections.\n",
+      "id": "b000019"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiTimelineRender",
+      "anchor": "iitimelinerender",
+      "start_line": 1
+    },
+    {
+      "block_id": "b000005",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "C++",
+      "anchor": "c",
+      "start_line": 5
+    },
+    {
+      "block_id": "b000011",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "Python",
+      "anchor": "python",
+      "start_line": 11
+    },
+    {
+      "block_id": "b000015",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "Build",
+      "anchor": "build",
+      "start_line": 15
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000007",
+        "line": 7,
+        "text": "`#include <iiTimelineRender>` exposes `Cache`, `RenderRequest`, `plan`, `complete`, `cancel`, `invalidate`, and `clear`. The plan enumerates missing frames and reusable derived tokens. An external renderer produces the missing frames; `complete` validates and atomically registers their tokens. After `cancel`, replace both the cache and plan with the returned values, forward the cancellation to the renderer, and dispose of only the returned derived tokens.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000009",
+        "line": 9,
+        "text": "`find_package(iiTimelineRender CONFIG REQUIRED)` provides `iiTimelineRender::iiTimelineRender` and `iiTimelineRender_use(target)`. The separate [iiSharedCanvas consumer](example/SharedCanvas/src/main.cpp) shows a work-area render and rerender of only changed frames. It combines the modules at application level.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000003",
+        "label": "The specification",
+        "target": "docs/Specification.md",
+        "kind": "relative",
+        "line": 3
+      },
+      {
+        "block_id": "b000009",
+        "label": "iiSharedCanvas consumer",
+        "target": "example/SharedCanvas/src/main.cpp",
+        "kind": "relative",
+        "line": 9
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "format": "iisacc.agent-document-index",
+  "schema_version": 1,
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiSpeechRecognition",
+    "name": "iiSpeechRecognition",
+    "root": "SDK/iiSpeechRecognition",
+    "kind": "sdk"
+  },
+  "documentation_root": "docs",
+  "agent_schema": "docs/agent-document.schema.json",
+  "documents": [
+    {
+      "document_id": "urn:iisacc:document:39cd6d55019dc970b8c153621e8527fac8bc52396db99e062066451d6e9402b7",
+      "source": "AGENT.md",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "source_sha256": "6e1a8260e4fceecc7fecd558cf0f1036c10af69024278ccb5d87158543ffec40",
+      "role": "instructions"
+    },
+    {
+      "document_id": "urn:iisacc:document:bb4f2ea3288fbe6e44ed6a131ee4da111820f49885dec74b6bd6b963434889b3",
+      "source": "README.md",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "source_sha256": "61d8ef567ae10d46beeccd554359718695c9979d410ab37b107d7961ab0601f7",
+      "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:3318bc056c3b140a18805f2ce1b5f33bbc33f9b6a9abbac1cb32e19d7450f57a",
+      "source": "docs/Specification.md",
+      "agent_json": "docs/Specification.agent.json",
+      "source_sha256": "cf9fcbd21e9722d2775b3027604f9678577f9096cddd9dd55dba484910cffafa",
+      "role": "specification"
+    }
+  ],
+  "layout": {
+    "human_entry": "README.md",
+    "agent_entry": "AGENT.md",
+    "human_format": "markdown",
+    "agent_format": "structured_json",
+    "source_authority": "markdown"
+  },
+  "provenance": {
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}
