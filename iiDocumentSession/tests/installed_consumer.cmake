@@ -1,10 +1,15 @@
 # Exercise installed headers, exported target, convenience macro, and Python loader.
 set(stage "${MODULE_BUILD}/test-install")
+if(WIN32)
+    get_filename_component(core_prefix "${CORE_PACKAGE}/../../.." ABSOLUTE)
+    set(ENV{PATH} "${stage}/bin;${core_prefix}/bin;$ENV{PATH}")
+endif()
 execute_process(COMMAND "${CMAKE_COMMAND}" --install "${MODULE_BUILD}" --config "${CONFIGURATION}" --prefix "${stage}" RESULT_VARIABLE result)
 if(result)
     message(FATAL_ERROR "Staged installation failed: ${result}")
 endif()
-execute_process(COMMAND "${CMAKE_COMMAND}" -S "${MODULE_SOURCE}/tests/consumer" -B "${MODULE_BUILD}/consumer/build" "-DCMAKE_PREFIX_PATH=${stage}" RESULT_VARIABLE result)
+execute_process(COMMAND "${CMAKE_COMMAND}" -G "${GENERATOR}" -S "${MODULE_SOURCE}/tests/consumer" -B "${MODULE_BUILD}/consumer/build"
+    "-DCMAKE_PREFIX_PATH=${stage}" "-DiiSDKCore_DIR=${CORE_PACKAGE}" "-DCMAKE_BUILD_TYPE=${CONFIGURATION}" RESULT_VARIABLE result)
 if(result)
     message(FATAL_ERROR "Installed consumer configuration failed: ${result}")
 endif()

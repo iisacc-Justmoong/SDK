@@ -2,7 +2,7 @@
   "format": "iiDocumentSession.document-projection.v1",
   "role": "instructions",
   "source": {
-    "path": "AGENT.md",
+    "path": "AGENTS.md",
     "sha256": "886d5e62eea7a407d9aa5a628be15e99c73b7973ee1417ec06e9f59a011b8767",
     "bytes": 351,
     "line_count": 3,

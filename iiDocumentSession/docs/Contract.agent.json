@@ -3,9 +3,9 @@
   "role": "contract",
   "source": {
     "path": "docs/Contract.md",
-    "sha256": "a72898459302137a09fe93bb2a91d93e143b17545ca26bcc7d199191ae448339",
-    "bytes": 4162,
-    "line_count": 23,
+    "sha256": "cd0faec86ecf1c992448af95d0f2dd9f788a6ae3d253ebd71596af245135f525",
+    "bytes": 4401,
+    "line_count": 25,
     "language": "ko",
     "encoding": "utf-8"
   },
@@ -151,6 +151,16 @@
       "line": 23,
       "kind": "text",
       "raw": "여러 문서의 Close All과 Close Others, 저장 성공·실패·취소, 단계 중 편집, 오래된 토큰, Save a Copy, 변경된 문서의 Revert와 최근·활성 문서 상태를 자동화한다. Python은 동일한 C++ 구현을 호출한다.\n"
+    },
+    {
+      "line": 24,
+      "kind": "blank",
+      "raw": "\n"
+    },
+    {
+      "line": 25,
+      "kind": "text",
+      "raw": "Windows 독립 설치 소비자는 상위 빌드와 동일한 구성 및 iiSDKCore 패키지를 선택하고, 스테이징한 DLL 경로에서 실행한다. 문서 투영은 실제 지침 파일인 AGENTS.md를 기준으로 검증한다.\n"
     }
   ]
 }

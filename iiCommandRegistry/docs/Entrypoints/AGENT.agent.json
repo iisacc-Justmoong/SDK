@@ -2,7 +2,7 @@
   "format": "iiCommandRegistry.document-projection.v1",
   "role": "instructions",
   "source": {
-    "path": "AGENT.md",
+    "path": "AGENTS.md",
     "sha256": "a54b9ac267f33f25623d85d650c3ff28cfc5ced2463d2182ab3e3325ef53021a",
     "bytes": 351,
     "line_count": 3,

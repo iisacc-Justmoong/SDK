@@ -3,9 +3,9 @@
   "role": "contract",
   "source": {
     "path": "docs/Contract.md",
-    "sha256": "adc4293e85b7203c533af838b94fe5790e8ad57118b1c62ffc09444b95daae1e",
-    "bytes": 2704,
-    "line_count": 19,
+    "sha256": "d19d5f97493540ddf7d0666236fe5a169a72814513cd1f91db412b41343f5968",
+    "bytes": 2943,
+    "line_count": 21,
     "language": "ko",
     "encoding": "utf-8"
   },
@@ -126,6 +126,16 @@
       "line": 19,
       "kind": "text",
       "raw": "중복 등록, 조건, 포커스 우선순위와 앱 대체 경로, 단축키 충돌과 해소, 검색, 배치와 명령 제거를 자동화한다. Python은 동일한 C++ 구현을 호출한다. Congregation의 Rulers는 앱 어댑터를 통해 기존 메뉴와 단축키가 같은 ID와 대상 경로를 사용하도록 검증한다.\n"
+    },
+    {
+      "line": 20,
+      "kind": "blank",
+      "raw": "\n"
+    },
+    {
+      "line": 21,
+      "kind": "text",
+      "raw": "Windows 독립 설치 소비자는 상위 빌드와 동일한 구성 및 iiSDKCore 패키지를 선택하고, 스테이징한 DLL 경로에서 실행한다. 문서 투영은 실제 지침 파일인 AGENTS.md를 기준으로 검증한다.\n"
     }
   ]
 }

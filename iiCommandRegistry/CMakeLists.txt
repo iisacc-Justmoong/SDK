@@ -59,6 +59,7 @@ if(BUILD_TESTING)
     endif()
     add_test(NAME iiCommandRegistry.installed_consumer COMMAND ${CMAKE_COMMAND}
         "-DMODULE_SOURCE=${CMAKE_CURRENT_SOURCE_DIR}" "-DMODULE_BUILD=${CMAKE_CURRENT_BINARY_DIR}"
+        "-DCORE_PACKAGE=${iiSDKCore_DIR}" "-DGENERATOR=${CMAKE_GENERATOR}"
         "-DCONFIGURATION=$<CONFIG>" "-DPYTHON_EXECUTABLE=${Python3_EXECUTABLE}" "-DVERIFY_PYTHON=${IICOMMANDREGISTRY_BUILD_PYTHON}"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/installed_consumer.cmake")
     add_test(NAME iiCommandRegistry.documentation COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/src/sync_docs.py --check)

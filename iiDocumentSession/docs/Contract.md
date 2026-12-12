@@ -21,3 +21,5 @@
 ## 검증
 
 여러 문서의 Close All과 Close Others, 저장 성공·실패·취소, 단계 중 편집, 오래된 토큰, Save a Copy, 변경된 문서의 Revert와 최근·활성 문서 상태를 자동화한다. Python은 동일한 C++ 구현을 호출한다.
+
+Windows 독립 설치 소비자는 상위 빌드와 동일한 구성 및 iiSDKCore 패키지를 선택하고, 스테이징한 DLL 경로에서 실행한다. 문서 투영은 실제 지침 파일인 AGENTS.md를 기준으로 검증한다.

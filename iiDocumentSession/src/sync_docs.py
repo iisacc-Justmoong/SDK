@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 DOCUMENTS = (
     ("README.md", "docs/Entrypoints/README.agent.json", "overview", "en"),
-    ("AGENT.md", "docs/Entrypoints/AGENT.agent.json", "instructions", "ko"),
+    ("AGENTS.md", "docs/Entrypoints/AGENT.agent.json", "instructions", "ko"),
     ("docs/Contract.md", "docs/Contract.agent.json", "contract", "ko"),
 )
 
