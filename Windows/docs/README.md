@@ -42,6 +42,12 @@ fluctuations were not established as resolved. These changes have no Windows
 compilation, test, or installation result; project-specific dependencies and
 actual execution remain separate prerequisites.
 
+## Windows 애플리케이션 빌드 진입점
+
+`BuildApplication.py`는 사용자가 초기화한 MSVC x64 환경에서 제품별 Windows iiSDKBuilder manifest를 실행한다. `CMAKE_PREFIX_PATH`의 절대 경로를 대상 키트의 `prefixes`로 전달하고, 빌더가 초기화하는 `PKG_CONFIG_PATH`와 `PKG_CONFIG_LIBDIR`은 명시된 경우 복원한다. `WindowsMsvcPrefix.cmake`를 지정하며, 존재하는 `VCPKG_ROOT` 도구체인은 `x64-windows`로 사용한다. 빌더 실행 파일이 PATH에 없으면 `--builder`에 지정한다. 원본 manifest 옆에 만든 고유 임시 manifest는 실행 종료 후 제거한다.
+
+Workspace 루트에서 Society 또는 Dreamscapes의 `resources/iiSDKBuilder/windows-x64.json`을 인수로 전달한다. 제품별 전제 조건과 알려진 미구현 기능은 각 프로젝트의 `docs/WindowsValidation.md`를 따른다. 이 manifest는 패키지 생성과 앱 실행을 요청하지 않는다. 이 변경에 대한 Windows 빌드와 시험은 수행하지 않았다.
+
 <!-- workspace-docs:document-map:start -->
 ## Human and agent document map
 
@@ -59,3 +65,9 @@ Markdown is the maintained human source. Agent JSON is a structured, source-trac
 - Document: [`docs/Verification-20261024.md`](Verification-20261024.md); Agent JSON: [JSON](Verification-20261024.agent.json)
 - Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)
 <!-- workspace-docs:document-map:end -->
+
+---
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-12T17:40:10+09:00 | iiSDKBuilder 기반 Windows 앱 빌드 진입점과 범위를 기록함.

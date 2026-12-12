@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/README.md",
-    "sha256": "835a22eddc594d66a2727dcb3c9291dd452f034d715190d0b6b74e42e8ef18ea",
-    "bytes": 4186,
-    "line_count": 61,
+    "sha256": "5bb171f96ccbdb6d4607cab5832bb4906b01da0e9825ae16bfc20013999f1799",
+    "bytes": 5366,
+    "line_count": 73,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -125,46 +125,90 @@
       "raw": "\n"
     },
     {
-      "id": "b000015",
-      "kind": "html",
+      "kind": "heading",
       "start_line": 45,
       "end_line": 45,
-      "raw": "<!-- workspace-docs:document-map:start -->\n"
+      "raw": "## Windows 애플리케이션 빌드 진입점\n",
+      "level": 2,
+      "title": "Windows 애플리케이션 빌드 진입점",
+      "id": "b000015"
     },
     {
       "id": "b000016",
-      "kind": "heading",
+      "kind": "blank",
       "start_line": 46,
       "end_line": 46,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 47,
+      "end_line": 47,
+      "raw": "`BuildApplication.py`는 사용자가 초기화한 MSVC x64 환경에서 제품별 Windows iiSDKBuilder manifest를 실행한다. `CMAKE_PREFIX_PATH`의 절대 경로를 대상 키트의 `prefixes`로 전달하고, 빌더가 초기화하는 `PKG_CONFIG_PATH`와 `PKG_CONFIG_LIBDIR`은 명시된 경우 복원한다. `WindowsMsvcPrefix.cmake`를 지정하며, 존재하는 `VCPKG_ROOT` 도구체인은 `x64-windows`로 사용한다. 빌더 실행 파일이 PATH에 없으면 `--builder`에 지정한다. 원본 manifest 옆에 만든 고유 임시 manifest는 실행 종료 후 제거한다.\n",
+      "id": "b000017"
+    },
+    {
+      "id": "b000018",
+      "kind": "blank",
+      "start_line": 48,
+      "end_line": 48,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 49,
+      "end_line": 49,
+      "raw": "Workspace 루트에서 Society 또는 Dreamscapes의 `resources/iiSDKBuilder/windows-x64.json`을 인수로 전달한다. 제품별 전제 조건과 알려진 미구현 기능은 각 프로젝트의 `docs/WindowsValidation.md`를 따른다. 이 manifest는 패키지 생성과 앱 실행을 요청하지 않는다. 이 변경에 대한 Windows 빌드와 시험은 수행하지 않았다.\n",
+      "id": "b000019"
+    },
+    {
+      "id": "b000020",
+      "kind": "blank",
+      "start_line": 50,
+      "end_line": 50,
+      "raw": "\n"
+    },
+    {
+      "id": "b000021",
+      "kind": "html",
+      "start_line": 51,
+      "end_line": 51,
+      "raw": "<!-- workspace-docs:document-map:start -->\n"
+    },
+    {
+      "id": "b000022",
+      "kind": "heading",
+      "start_line": 52,
+      "end_line": 52,
       "raw": "## Human and agent document map\n",
       "level": 2,
       "title": "Human and agent document map"
     },
     {
-      "id": "b000017",
+      "id": "b000023",
       "kind": "blank",
-      "start_line": 47,
-      "end_line": 47,
+      "start_line": 53,
+      "end_line": 53,
       "raw": "\n"
     },
     {
-      "id": "b000018",
+      "id": "b000024",
       "kind": "paragraph",
-      "start_line": 48,
-      "end_line": 48,
+      "start_line": 54,
+      "end_line": 54,
       "raw": "Markdown is the maintained human source. Agent JSON is a structured, source-traceable projection.\n"
     },
     {
-      "id": "b000019",
+      "id": "b000025",
       "kind": "blank",
-      "start_line": 49,
-      "end_line": 49,
+      "start_line": 55,
+      "end_line": 55,
       "raw": "\n"
     },
     {
-      "id": "b000020",
-      "start_line": 50,
-      "end_line": 60,
+      "id": "b000026",
+      "start_line": 56,
+      "end_line": 66,
       "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)\n- Document: [`Publication-20261025.md`](../Publication-20261025.md); Agent JSON: [JSON](Entrypoints/Publication-20261025.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)\n- Document: [`Verification-20261020.md`](../Verification-20261020.md); Agent JSON: [JSON](Entrypoints/Verification-20261020.agent.json)\n- Document: [`Verification-20261024.md`](../Verification-20261024.md); Agent JSON: [JSON](Entrypoints/Verification-20261024.agent.json)\n- Document: [`docs/GPU.md`](GPU.md); Agent JSON: [JSON](GPU.agent.json)\n- Document: [`docs/Publication-20261025.md`](Publication-20261025.md); Agent JSON: [JSON](Publication-20261025.agent.json)\n- Document: [`docs/RuntimeRetirement.md`](RuntimeRetirement.md); Agent JSON: [JSON](RuntimeRetirement.agent.json)\n- Document: [`docs/Verification-20261020.md`](Verification-20261020.md); Agent JSON: [JSON](Verification-20261020.agent.json)\n- Document: [`docs/Verification-20261024.md`](Verification-20261024.md); Agent JSON: [JSON](Verification-20261024.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n",
       "kind": "list",
       "items": [
@@ -226,11 +270,62 @@
       ]
     },
     {
-      "id": "b000021",
+      "id": "b000027",
       "kind": "html",
-      "start_line": 61,
-      "end_line": 61,
+      "start_line": 67,
+      "end_line": 67,
       "raw": "<!-- workspace-docs:document-map:end -->\n"
+    },
+    {
+      "id": "b000028",
+      "kind": "blank",
+      "start_line": 68,
+      "end_line": 68,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 69,
+      "end_line": 69,
+      "raw": "---\n",
+      "id": "b000029"
+    },
+    {
+      "id": "b000030",
+      "kind": "blank",
+      "start_line": 70,
+      "end_line": 70,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 71,
+      "end_line": 71,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000031"
+    },
+    {
+      "id": "b000032",
+      "kind": "blank",
+      "start_line": 72,
+      "end_line": 72,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 73,
+      "end_line": 73,
+      "raw": "- 변경: Codex | 2026-12-12T17:40:10+09:00 | iiSDKBuilder 기반 Windows 앱 빌드 진입점과 범위를 기록함.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-12T17:40:10+09:00 | iiSDKBuilder 기반 Windows 앱 빌드 진입점과 범위를 기록함.",
+          "checked": null
+        }
+      ],
+      "id": "b000033"
     }
   ],
   "outline": [
@@ -251,12 +346,28 @@
       "start_line": 3
     },
     {
-      "block_id": "b000016",
+      "block_id": "b000015",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "Windows 애플리케이션 빌드 진입점",
+      "anchor": "windows-애플리케이션-빌드-진입점",
+      "start_line": 45
+    },
+    {
+      "block_id": "b000022",
       "parent_id": "b000001",
       "level": 2,
       "title": "Human and agent document map",
       "anchor": "human-and-agent-document-map",
-      "start_line": 46
+      "start_line": 52
+    },
+    {
+      "block_id": "b000031",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 71
     }
   ],
   "indexes": {
@@ -274,163 +385,170 @@
         "text": "LVUI and iiGUI. These entries record dependencies already required by their",
         "basis": "lexical_match",
         "context": "paragraph"
+      },
+      {
+        "block_id": "b000019",
+        "line": 49,
+        "text": "Workspace 루트에서 Society 또는 Dreamscapes의 `resources/iiSDKBuilder/windows-x64.json`을 인수로 전달한다. 제품별 전제 조건과 알려진 미구현 기능은 각 프로젝트의 `docs/WindowsValidation.md`를 따른다. 이 manifest는 패키지 생성과 앱 실행을 요청하지 않는다. 이 변경에 대한 Windows 빌드와 시험은 수행하지 않았다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
       }
     ],
     "commands": [],
     "links": [
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "`AGENT.md`",
         "target": "../AGENT.md",
         "kind": "relative",
-        "line": 50
+        "line": 56
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "JSON",
         "target": "Entrypoints/AGENT.agent.json",
         "kind": "relative",
-        "line": 50
+        "line": 56
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "`Publication-20261025.md`",
         "target": "../Publication-20261025.md",
         "kind": "relative",
-        "line": 51
+        "line": 57
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "JSON",
         "target": "Entrypoints/Publication-20261025.agent.json",
         "kind": "relative",
-        "line": 51
+        "line": 57
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "`README.md`",
         "target": "../README.md",
         "kind": "relative",
-        "line": 52
+        "line": 58
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "JSON",
         "target": "Entrypoints/README.agent.json",
         "kind": "relative",
-        "line": 52
+        "line": 58
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "`Verification-20261020.md`",
         "target": "../Verification-20261020.md",
         "kind": "relative",
-        "line": 53
+        "line": 59
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "JSON",
         "target": "Entrypoints/Verification-20261020.agent.json",
         "kind": "relative",
-        "line": 53
+        "line": 59
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "`Verification-20261024.md`",
         "target": "../Verification-20261024.md",
         "kind": "relative",
-        "line": 54
+        "line": 60
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "JSON",
         "target": "Entrypoints/Verification-20261024.agent.json",
         "kind": "relative",
-        "line": 54
+        "line": 60
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "`docs/GPU.md`",
         "target": "GPU.md",
         "kind": "relative",
-        "line": 55
+        "line": 61
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "JSON",
         "target": "GPU.agent.json",
         "kind": "relative",
-        "line": 55
+        "line": 61
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "`docs/Publication-20261025.md`",
         "target": "Publication-20261025.md",
         "kind": "relative",
-        "line": 56
+        "line": 62
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "JSON",
         "target": "Publication-20261025.agent.json",
         "kind": "relative",
-        "line": 56
+        "line": 62
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "`docs/RuntimeRetirement.md`",
         "target": "RuntimeRetirement.md",
         "kind": "relative",
-        "line": 57
+        "line": 63
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "JSON",
         "target": "RuntimeRetirement.agent.json",
         "kind": "relative",
-        "line": 57
+        "line": 63
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "`docs/Verification-20261020.md`",
         "target": "Verification-20261020.md",
         "kind": "relative",
-        "line": 58
+        "line": 64
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "JSON",
         "target": "Verification-20261020.agent.json",
         "kind": "relative",
-        "line": 58
+        "line": 64
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "`docs/Verification-20261024.md`",
         "target": "Verification-20261024.md",
         "kind": "relative",
-        "line": 59
+        "line": 65
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "JSON",
         "target": "Verification-20261024.agent.json",
         "kind": "relative",
-        "line": 59
+        "line": 65
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "`docs/documentation-structure.md`",
         "target": "documentation-structure.md",
         "kind": "relative",
-        "line": 60
+        "line": 66
       },
       {
-        "block_id": "b000020",
+        "block_id": "b000026",
         "label": "JSON",
         "target": "documentation-structure.agent.json",
         "kind": "relative",
-        "line": 60
+        "line": 66
       }
     ],
     "tables": []
