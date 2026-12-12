@@ -11,7 +11,7 @@ endif()
 execute_process(COMMAND "${CMAKE_COMMAND}" -E env --unset=CMAKE_PREFIX_PATH --unset=CMAKE_INCLUDE_PATH
     --unset=CMAKE_LIBRARY_PATH --unset=LIBRARY_PATH --unset=DYLD_LIBRARY_PATH --unset=DYLD_FALLBACK_LIBRARY_PATH
     -- "${CMAKE_COMMAND}" -S "${SOURCE_ROOT}/tests/consumer" -B "${consumer_build}" -G "${GENERATOR}"
-    "-DCMAKE_PREFIX_PATH=${stage}" "-DCMAKE_CXX_COMPILER=${CXX_COMPILER}" "-DCMAKE_BUILD_TYPE=${CONFIGURATION}"
+    "-DCMAKE_PREFIX_PATH=${stage}" "-DiiSDKCore_DIR=${CORE_PACKAGE}" "-DCMAKE_CXX_COMPILER=${CXX_COMPILER}" "-DCMAKE_BUILD_TYPE=${CONFIGURATION}"
     RESULT_VARIABLE result OUTPUT_VARIABLE output ERROR_VARIABLE errors)
 if(NOT result EQUAL 0)
     message(FATAL_ERROR "Installed C++ consumer configure failed: ${output}${errors}")
@@ -22,7 +22,8 @@ if(NOT result EQUAL 0)
     message(FATAL_ERROR "Installed C++ consumer build failed: ${output}${errors}")
 endif()
 if(WIN32)
-    set(ENV{PATH} "${stage}/bin;$ENV{PATH}")
+    get_filename_component(core_prefix "${CORE_PACKAGE}/../../.." ABSOLUTE)
+    set(ENV{PATH} "${stage}/bin;${core_prefix}/bin;$ENV{PATH}")
 endif()
 execute_process(COMMAND "${CMAKE_COMMAND}" -E env --unset=DYLD_LIBRARY_PATH --unset=DYLD_FALLBACK_LIBRARY_PATH
     --unset=DYLD_FRAMEWORK_PATH --unset=LD_LIBRARY_PATH -- "${CTEST}" --test-dir "${consumer_build}"
@@ -33,7 +34,7 @@ endif()
 if(PYTHON_ENABLED)
     execute_process(COMMAND "${CMAKE_COMMAND}" -E env --unset=DYLD_LIBRARY_PATH --unset=DYLD_FALLBACK_LIBRARY_PATH
         --unset=DYLD_FRAMEWORK_PATH --unset=LD_LIBRARY_PATH "PYTHONPATH=${stage}/${LIBDIR}/${MODULE_NAME}/python"
-        "PYTHONDONTWRITEBYTECODE=1" -- "${PYTHON_EXECUTABLE}" -B "${SOURCE_ROOT}/tests/PythonTest.py"
+        "PYTHONDONTWRITEBYTECODE=1" "IISDK_EXPECT_SHARED=${SHARED_LIBRARY}" -- "${PYTHON_EXECUTABLE}" -B "${SOURCE_ROOT}/tests/PythonTest.py"
         RESULT_VARIABLE result OUTPUT_VARIABLE output ERROR_VARIABLE errors)
     if(NOT result EQUAL 0)
         message(FATAL_ERROR "Installed Python consumer failed: ${output}${errors}")

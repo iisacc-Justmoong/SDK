@@ -28,6 +28,9 @@ if(IIPRESETMANAGER_BUILD_PYTHON)
     find_package(pybind11 3 CONFIG REQUIRED)
     pybind11_add_module(iiPresetManagerPython MODULE src/PythonPresetManager.cpp)
     set_target_properties(iiPresetManagerPython PROPERTIES OUTPUT_NAME iiPresetManager)
+    if(WIN32)
+        set_target_properties(iiPresetManagerPython PROPERTIES ARCHIVE_OUTPUT_NAME iiPresetManagerPython PDB_NAME iiPresetManagerPython)
+    endif()
     target_compile_features(iiPresetManagerPython PRIVATE cxx_std_23)
     target_link_libraries(iiPresetManagerPython PRIVATE iiPresetManager::iiPresetManager)
     if(APPLE)
@@ -48,7 +51,7 @@ if(BUILD_TESTING)
     add_test(NAME iiPresetManager.contract COMMAND iiPresetManagerTests)
     if(IIPRESETMANAGER_BUILD_PYTHON)
         add_test(NAME iiPresetManager.python COMMAND ${CMAKE_COMMAND} -E env
-            "PYTHONDONTWRITEBYTECODE=1" ${Python3_EXECUTABLE}
+            "PYTHONDONTWRITEBYTECODE=1" "IISDK_EXPECT_SHARED=$<BOOL:${BUILD_SHARED_LIBS}>" ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/tests/PresetManagerPythonTests.py $<TARGET_FILE_DIR:iiPresetManagerPython>)
     endif()
 endif()

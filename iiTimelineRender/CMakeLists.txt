@@ -24,9 +24,11 @@ option(IITIMELINERENDER_BUILD_EXAMPLE "Build example consumer" OFF)
 set(_core_hints)
 if(NOT CMAKE_CROSSCOMPILING)
     if(DEFINED ENV{HOME} AND NOT "$ENV{HOME}" STREQUAL "")
-        list(APPEND _core_hints "$ENV{HOME}/.local/SDK/iiSDKCore")
+        file(TO_CMAKE_PATH "$ENV{HOME}" _core_home)
+        list(APPEND _core_hints "${_core_home}/.local/SDK/iiSDKCore")
     elseif(DEFINED ENV{USERPROFILE} AND NOT "$ENV{USERPROFILE}" STREQUAL "")
-        list(APPEND _core_hints "$ENV{USERPROFILE}/.local/SDK/iiSDKCore")
+        file(TO_CMAKE_PATH "$ENV{USERPROFILE}" _core_home)
+        list(APPEND _core_hints "${_core_home}/.local/SDK/iiSDKCore")
     endif()
 endif()
 find_package(iiSDKCore CONFIG REQUIRED COMPONENTS Contracts HINTS ${_core_hints})
@@ -75,6 +77,9 @@ if(IITIMELINERENDER_BUILD_PYTHON)
     target_include_directories(iiTimelineRenderPython PRIVATE third_party/pybind11/include)
     target_link_libraries(iiTimelineRenderPython PRIVATE iiTimelineRender::iiTimelineRender)
     set_target_properties(iiTimelineRenderPython PROPERTIES OUTPUT_NAME iiTimelineRender)
+    if(WIN32)
+        set_target_properties(iiTimelineRenderPython PROPERTIES ARCHIVE_OUTPUT_NAME iiTimelineRenderPython PDB_NAME iiTimelineRenderPython)
+    endif()
     if(APPLE)
         set_target_properties(iiTimelineRenderPython PROPERTIES INSTALL_RPATH "@loader_path/../..")
     elseif(UNIX)
@@ -93,6 +98,12 @@ if(IITIMELINERENDER_BUILD_EXAMPLE)
 endif()
 if(BUILD_TESTING)
     find_package(Python3 COMPONENTS Interpreter REQUIRED)
+    if(WIN32)
+        add_test(NAME iiTimelineRender.windows_core_hint COMMAND "${CMAKE_COMMAND}"
+            "-DSOURCE_ROOT=${CMAKE_CURRENT_SOURCE_DIR}" "-DBUILD_ROOT=${CMAKE_CURRENT_BINARY_DIR}"
+            "-DGENERATOR=${CMAKE_GENERATOR}" "-DCORE_PACKAGE=${iiSDKCore_DIR}"
+            "-DTOOLCHAIN=${CMAKE_TOOLCHAIN_FILE}" -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/WindowsCoreHint.cmake")
+    endif()
     add_test(NAME iiTimelineRender.docs COMMAND "${Python3_EXECUTABLE}" -B
         "${CMAKE_CURRENT_SOURCE_DIR}/tools/sync_docs.py" --check)
     add_executable(iiTimelineRenderTest tests/TimelineRenderTest.cpp)
@@ -102,12 +113,14 @@ if(BUILD_TESTING)
         "-DBUILD_ROOT=${CMAKE_CURRENT_BINARY_DIR}" "-DSOURCE_ROOT=${CMAKE_CURRENT_SOURCE_DIR}"
         "-DMODULE_NAME=iiTimelineRender" "-DCONFIGURATION=$<CONFIG>" "-DGENERATOR=${CMAKE_GENERATOR}"
         "-DCXX_COMPILER=${CMAKE_CXX_COMPILER}" "-DCTEST=${CMAKE_CTEST_COMMAND}"
+        "-DCORE_PACKAGE=${iiSDKCore_DIR}"
         "-DPYTHON_ENABLED=${IITIMELINERENDER_BUILD_PYTHON}" "-DPYTHON_EXECUTABLE=${Python3_EXECUTABLE}"
+        "-DSHARED_LIBRARY=$<BOOL:${BUILD_SHARED_LIBS}>"
         "-DLIBDIR=${CMAKE_INSTALL_LIBDIR}" -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/InstallConsumers.cmake")
     set_tests_properties(iiTimelineRender.installed_consumers PROPERTIES TIMEOUT 180)
     if(IITIMELINERENDER_BUILD_PYTHON)
         add_test(NAME iiTimelineRender.python COMMAND "${CMAKE_COMMAND}" -E env
-            "PYTHONPATH=$<TARGET_FILE_DIR:iiTimelineRenderPython>" "PYTHONDONTWRITEBYTECODE=1"
+            "PYTHONPATH=$<TARGET_FILE_DIR:iiTimelineRenderPython>" "PYTHONDONTWRITEBYTECODE=1" "IISDK_EXPECT_SHARED=$<BOOL:${BUILD_SHARED_LIBS}>"
             "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/PythonTest.py")
     endif()
 endif()

@@ -1,6 +1,14 @@
+import os
 import sys
 sys.path.insert(0, sys.argv[1])
 import iiPrint as printing
+
+if sys.platform == "win32" and os.environ.get("IISDK_EXPECT_SHARED") == "1":
+    import ctypes
+    from pathlib import Path
+    native = Path(printing.__file__).with_name("iiPrint.dll")
+    assert native.is_file()
+    ctypes.WinDLL(str(native))
 
 paper = printing.Size()
 paper.width, paper.height = 210, 297

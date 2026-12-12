@@ -28,6 +28,9 @@ if(IIPRINT_BUILD_PYTHON)
     find_package(pybind11 3 CONFIG REQUIRED)
     pybind11_add_module(iiPrintPython MODULE src/PythonPrint.cpp)
     set_target_properties(iiPrintPython PROPERTIES OUTPUT_NAME iiPrint)
+    if(WIN32)
+        set_target_properties(iiPrintPython PROPERTIES ARCHIVE_OUTPUT_NAME iiPrintPython PDB_NAME iiPrintPython)
+    endif()
     target_compile_features(iiPrintPython PRIVATE cxx_std_23)
     target_link_libraries(iiPrintPython PRIVATE iiPrint::iiPrint)
     if(APPLE)
@@ -48,7 +51,7 @@ if(BUILD_TESTING)
     add_test(NAME iiPrint.contract COMMAND iiPrintTests)
     if(IIPRINT_BUILD_PYTHON)
         add_test(NAME iiPrint.python COMMAND ${CMAKE_COMMAND} -E env
-            "PYTHONDONTWRITEBYTECODE=1" ${Python3_EXECUTABLE}
+            "PYTHONDONTWRITEBYTECODE=1" "IISDK_EXPECT_SHARED=$<BOOL:${BUILD_SHARED_LIBS}>" ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/tests/PrintPythonTests.py $<TARGET_FILE_DIR:iiPrintPython>)
     endif()
 endif()

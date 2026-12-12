@@ -1,6 +1,15 @@
 import math
 import iiAudioProcessing as audio
 
+import os
+import sys
+if sys.platform == "win32" and os.environ.get("IISDK_EXPECT_SHARED") == "1":
+    import ctypes
+    from pathlib import Path
+    native = Path(audio.__file__).with_name("iiAudioProcessing.dll")
+    assert native.is_file()
+    ctypes.WinDLL(str(native))
+
 clip = audio.Clip()
 clip.samples = [1.0, 1.0, 1.0]
 clip.gain = 0.5

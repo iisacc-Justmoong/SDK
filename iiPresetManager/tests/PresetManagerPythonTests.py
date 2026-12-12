@@ -1,6 +1,14 @@
+import os
 import sys
 sys.path.insert(0, sys.argv[1])
 import iiPresetManager as presets
+
+if sys.platform == "win32" and os.environ.get("IISDK_EXPECT_SHARED") == "1":
+    import ctypes
+    from pathlib import Path
+    native = Path(presets.__file__).with_name("iiPresetManager.dll")
+    assert native.is_file()
+    ctypes.WinDLL(str(native))
 
 request = presets.DefineRequest()
 request.id, request.name, request.category, request.payload_ref = "p1", "Grid", "Pattern", "data:v1"

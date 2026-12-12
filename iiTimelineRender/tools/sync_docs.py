@@ -138,12 +138,12 @@ def main():
     name = root.name
     identity = {"id": "urn:iisacc:project:SDK%2F" + name, "name": name,
                 "root": "SDK/" + name, "kind": "sdk"}
-    entries = [("AGENT.md", "docs/Entrypoints/AGENT.agent.json", "instructions", "ko"),
+    entries = [("AGENTS.md", "docs/Entrypoints/AGENT.agent.json", "instructions", "ko"),
                ("README.md", "docs/Entrypoints/README.agent.json", "overview", "en"),
                ("docs/Specification.md", "docs/Specification.agent.json", "specification", "ko")]
     index = {"format": "iisacc.agent-document-index", "schema_version": 1, "project": identity,
              "documentation_root": "docs", "agent_schema": "docs/agent-document.schema.json",
-             "documents": [], "layout": {"human_entry": "README.md", "agent_entry": "AGENT.md",
+             "documents": [], "layout": {"human_entry": "README.md", "agent_entry": "AGENTS.md",
              "human_format": "markdown", "agent_format": "structured_json", "source_authority": "markdown"},
              "provenance": PROVENANCE}
     updates = []

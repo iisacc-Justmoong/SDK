@@ -1,5 +1,14 @@
 import iiTimelineRender as timeline
 
+import os
+import sys
+if sys.platform == "win32" and os.environ.get("IISDK_EXPECT_SHARED") == "1":
+    import ctypes
+    from pathlib import Path
+    native = Path(timeline.__file__).with_name("iiTimelineRender.dll")
+    assert native.is_file()
+    ctypes.WinDLL(str(native))
+
 request = timeline.RenderRequest()
 request.job, request.document, request.revision, request.profile = "j1", "doc", "r1", "p"
 request.range = timeline.FrameRange(0, 3)

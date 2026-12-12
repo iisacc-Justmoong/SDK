@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/Specification.md",
-    "sha256": "28562066cc85b3151623838836f444875cf975a772759dbc4da71058587cf1ce",
-    "bytes": 3924,
-    "line_count": 29,
+    "sha256": "2f63c5c75e453e087dafb025fe530c4cabc0f6017f8410bb78edbcd56849be6a",
+    "bytes": 4221,
+    "line_count": 33,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -237,9 +237,23 @@
     {
       "kind": "paragraph",
       "start_line": 29,
-      "end_line": 29,
-      "raw": "호스트의 공유·정적 빌드에서 리비전 재사용, 변경 프레임 재생성, 취소·늦은 결과·세대 충돌, 파생물 참조 삭제와 C++·Python 설치 소비자를 자동 검증했다. Windows와 WebAssembly 교차 컴파일러 검사는 핵심 구현의 구문만 확인한다.\n",
+      "end_line": 31,
+      "raw": "Windows 구성에서는 사용자 디렉터리의 역슬래시를 CMake 경로로 변환하고,\n현재 도구체인과 SDK 경로를 이용한 독립 구성 검사로 이를 확인한다.\nPython 확장과 네이티브 DLL의 링크 산출물을 분리하고 두 파일의 로드를 검사한다.\n",
       "id": "b000029"
+    },
+    {
+      "kind": "blank",
+      "start_line": 32,
+      "end_line": 32,
+      "raw": "\n",
+      "id": "b000030"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 33,
+      "end_line": 33,
+      "raw": "호스트의 공유·정적 빌드에서 리비전 재사용, 변경 프레임 재생성, 취소·늦은 결과·세대 충돌, 파생물 참조 삭제와 C++·Python 설치 소비자를 자동 검증했다. Windows와 WebAssembly 교차 컴파일러 검사는 핵심 구현의 구문만 확인한다.\n",
+      "id": "b000031"
     }
   ],
   "outline": [
