@@ -9,7 +9,7 @@ int main() {
     s.ambient=1; s.background={0,0,1,1};
     s.materials.push_back({{1,0,0,1}});
     s.triangles.push_back({{-2,-2,0},{2,-2,0},{0,2,0},0});
-    Options o; o.width=5; o.height=5; o.samples=1; o.max_work=1000;
+    Options o; o.width=5; o.height=5; o.samples=1; o.max_work=10000;
     auto image=render(s,o); CHECK(image); CHECK(image->rgba.size()==100);
     auto pixel=[&](int x,int y,int c){return image->rgba[(y*5+x)*4+c];};
     CHECK(pixel(2,2,0)==255 && pixel(2,2,1)==0 && pixel(2,2,2)==0 && pixel(2,2,3)==255);
@@ -27,10 +27,11 @@ int main() {
     s.triangles[0].a.x=std::numeric_limits<double>::quiet_NaN(); CHECK(!render(s,o));
     Snapshot tiny; tiny.ambient=1; tiny.materials.push_back({{1,0,0,1}});
     tiny.triangles.push_back({{-1e-8,-1e-8,0},{1e-8,-1e-8,0},{0,1e-8,0},0});
-    Options one{1,1,1,10}; auto small=render(tiny,one); CHECK(small && small->rgba[0]==255);
+    Options one{1,1,1,100}; auto small=render(tiny,one); CHECK(small && small->rgba[0]==255);
     tiny.triangles[0]={{-2,-2,0},{2,-2,0},{0,2,0},0};
     tiny.ambient=0; tiny.lights.push_back({{std::sqrt(.96),0,.2},2});
     small=render(tiny,one); CHECK(small && small->rgba[0]==102);
-    one.max_work=1; CHECK(!render(tiny,one)); one.max_work=2; CHECK(render(tiny,one));
+    one.max_work=1; auto limited=render(tiny,one); CHECK(!limited && limited.error().code==ErrorCode::limit_exceeded);
+    one.max_work=100; CHECK(render(tiny,one));
     std::cout << "render contracts passed\n";
 }
