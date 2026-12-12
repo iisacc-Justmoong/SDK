@@ -56,7 +56,7 @@
       "document_id": "urn:iisacc:document:72a42addd9d9e081c50c8945a3a3a669af4f1ec7e2ab1f0879d7d03146036f67",
       "source": "docs/Verification.md",
       "agent_json": "docs/Verification.agent.json",
-      "source_sha256": "d26193a8b4aefd805d7df79e8bfb37c41a000df78b69005652f75946a4e5e766",
+      "source_sha256": "0c3d56701024523f953d3cf62dbfd3945e640101701ab625904982a032ba8e78",
       "role": "evidence"
     },
     {

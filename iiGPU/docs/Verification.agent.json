@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/Verification.md",
-    "sha256": "d26193a8b4aefd805d7df79e8bfb37c41a000df78b69005652f75946a4e5e766",
-    "bytes": 12342,
-    "line_count": 180,
+    "sha256": "0c3d56701024523f953d3cf62dbfd3945e640101701ab625904982a032ba8e78",
+    "bytes": 12559,
+    "line_count": 183,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -130,10 +130,10 @@
     },
     {
       "id": "b000015",
+      "kind": "list",
       "start_line": 32,
       "end_line": 37,
       "raw": "- 플랫폼: macOS; 구현 경로: Metal, 선택적 Vulkan/MoltenVK; 현재 검증 범위: Apple GPU의 네이티브 전송·정수 커널·동기화 실행\n- 플랫폼: iOS; 구현 경로: Metal; 현재 검증 범위: Apple SDK 교차 컴파일 대상이며 실기기 실행은 별도 검증\n- 플랫폼: Windows; 구현 경로: Vulkan 1.1; 현재 검증 범위: 같은 C++23 소스·공개 API, 실기기 실행 미검증\n- 플랫폼: Linux; 구현 경로: Vulkan 1.1; 현재 검증 범위: 같은 C++23 소스·공개 API, 실기기 실행 미검증\n- 플랫폼: Android; 구현 경로: Vulkan 1.1; 현재 검증 범위: NDK 교차 컴파일 대상, 이번 모듈의 실기기 실행 미검증\n- 플랫폼: Web/WASM; 구현 경로: 없음; 현재 검증 범위: 장치 생성은 unsupported, WebGPU 지원을 선언하지 않음\n",
-      "kind": "list",
       "items": [
         {
           "marker": "-",
@@ -383,10 +383,10 @@
     },
     {
       "id": "b000045",
+      "kind": "list",
       "start_line": 108,
       "end_line": 118,
       "raw": "- 구성: iiGPU 정적 + Core 연결; 통과: 15; skip: 0; 실패: 0\n- 구성: iiGPU 공유; 통과: 14; skip: 0; 실패: 0\n- 구성: iiGPU ASan + UBSan; 통과: 14; skip: 0; 실패: 0\n- 구성: 백엔드 비활성 구성; 통과: 3; skip: 12; 실패: 0\n- 구성: iiDecision Metal·Vulkan 구성; 통과: 32; skip: 12; 실패: 0\n- 구성: iiDecision CPU 전용 구성; 통과: 28; skip: 16; 실패: 0\n- 구성: iiGPU 설치 소비자; 통과: 3; skip: 0; 실패: 0\n- 구성: Core 연결 설치 소비자; 통과: 1; skip: 0; 실패: 0\n- 구성: 다른 경로로 옮긴 공유 iiGPU 소비자; 통과: 3; skip: 0; 실패: 0\n- 구성: 정적 iiDecision 설치 소비자; 통과: 3; skip: 0; 실패: 0\n- 구성: 공유 iiDecision 설치 소비자; 통과: 3; skip: 0; 실패: 0\n",
-      "kind": "list",
       "items": [
         {
           "marker": "-",
@@ -646,6 +646,29 @@
       "start_line": 175,
       "end_line": 180,
       "raw": "macOS arm64에서 모듈 전체 빌드와 장치 없이 실행하는 13개 검사가 통과했다.\n가짜 WebGPU 완료는 세 네이티브 Future의 역순 신호, 기한 만료 후 재대기,\n동일 Future의 동시 대기, 명시적 `poll`을 검사한다. 완료 관측 시험은 기존\nAPI가 타이머를 등록하지 않고 오류를 반환하는지와 명시적 반복 요청만 동작하는지\n검사한다. 실제 GPU 작업, GUI 앱 실행, 시스템 설치 및 다른 운영체제 실행은\n이번 검증에 포함하지 않았다.\n"
+    },
+    {
+      "id": "b000074",
+      "kind": "heading",
+      "start_line": 181,
+      "end_line": 181,
+      "raw": "# Windows 테스트 이름 충돌\n",
+      "level": 1,
+      "title": "Windows 테스트 이름 충돌"
+    },
+    {
+      "id": "b000075",
+      "kind": "blank",
+      "start_line": 182,
+      "end_line": 182,
+      "raw": "\n"
+    },
+    {
+      "id": "b000076",
+      "kind": "paragraph",
+      "start_line": 183,
+      "end_line": 183,
+      "raw": "GPU 동시 제출 테스트는 Windows SDK의 `Concurrency` 이름과 충돌하지 않는 내부 함수명을 사용한다. 공개 테스트 이름과 검증 동작은 유지한다.\n"
     }
   ],
   "outline": [
@@ -736,6 +759,14 @@
       "title": "명시적 폴링과 이벤트 대기 (2026-11-06)",
       "anchor": "명시적-폴링과-이벤트-대기-2026-11-06",
       "start_line": 173
+    },
+    {
+      "block_id": "b000074",
+      "parent_id": null,
+      "level": 1,
+      "title": "Windows 테스트 이름 충돌",
+      "anchor": "windows-테스트-이름-충돌",
+      "start_line": 181
     }
   ],
   "indexes": {

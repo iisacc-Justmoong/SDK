@@ -172,7 +172,7 @@ void lifecycle(Backend api) {
     check(values.front()==0x12345678&&values.back()==0x12345678,"last submission handle safely waits");
     check(d.stats().completed==3,"completed accounting");
 }
-void concurrency(Backend api) {
+void queue_concurrency(Backend api) {
     auto d=make(api); auto p=take(d.compute_pipeline(example::transform()));
     std::vector<std::future<void>> jobs;
     for(int i=0;i<4;++i) jobs.push_back(std::async(std::launch::async,[d,p] {
@@ -211,7 +211,7 @@ int main(int argc,char** argv) {
         if(name=="contracts") contracts(api); else if(name=="transfers") transfers(api); else if(name=="bridge") bridge(api);
         else if(name=="bridge_cross") {if(!bridge_cross(api)){std::cout<<"SKIP other backend unavailable\n";return 77;}}
         else if(name=="dispatch") dispatch(api); else if(name=="lifecycle") lifecycle(api);
-        else if(name=="concurrency") concurrency(api); else if(name=="interop") interop(api); else return 2;
+        else if(name=="concurrency") queue_concurrency(api); else if(name=="interop") interop(api); else return 2;
         std::cout<<"EXECUTED "<<backend_name(api)<<" device="<<probe->adapter().name<<" hardware=true case="<<name<<'\n';
     } catch(const std::exception& e) { std::cerr<<e.what()<<'\n'; return 1; }
 }
