@@ -1,5 +1,7 @@
 # iiPBRMaterial
 
+The CMake package exports the common iiSDKCore Contracts dependency.
+
 iiPBRMaterial is an independent, Qt-free C++23 material module. It parses
 molecular formulas, resolves explicitly identified and sourced physical
 material records, samples metallic-roughness PBR textures, and maps categorical
@@ -55,3 +57,10 @@ and the composition-only validation contract.
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+---
+수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.

@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "d08288383d147eec22069511be6a6323adb3f03c4c53633e082a3b42ee0dba35",
-    "bytes": 8682,
-    "line_count": 156,
+    "sha256": "74ae781eb2ef0a30a1faa0dd1486bcf2716ac970ca666fb01c4368f57a34ffc0",
+    "bytes": 8958,
+    "line_count": 163,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -39,11 +39,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000003",
       "kind": "paragraph",
       "start_line": 3,
       "end_line": 33,
-      "raw": "iiGPU is a Qt-free C++23 GPU command and compute foundation for iiSDK. It owns\nnative adapters, queues, shared/device buffers, reusable compute pipelines,\ncommand recording, explicit memory dependencies and observable completion.\nMetal serves Apple platforms; Vulkan serves native desktop and Android targets.\nDevice buffer budgets can be adjusted at runtime, and bounded staged transfers\ncan copy or move buffer contents between device instances and backends. The\ndesktop C ABI and Python wrapper provide the same resource controls.\n`ii::gpu::Session` retains validated device-specific dispatch configurations.\nPrepare a pipeline and bindings once, then use the returned token to record\nsubsequent dispatches with new constants without revalidating those fixed inputs.\nSessions are bounded, explicit, and independent of iiSDKCore; recorded or\nsubmitted work retains the resources it needs after a session closes.\n`ii::gpu::ComputeManager` partitions independent array elements across selected\nphysical GPU devices and returns ordered host results. Applications provide\nmatching Metal and Vulkan shaders; it does not translate arbitrary CPU code or\nsilently fall back to the CPU. The desktop C ABI and Python wrapper expose the\nsame managed compute path. See [the compute manager contract](docs/ComputeManager.md).\nThe optional `iiGPU::Runtime` component provides a bounded, persistent\n`DeviceThread` for GPU command preparation and submission, separate from CPU\nworker pools. Applications explicitly post GPU work to it and can attach its\nlifetime to an independently linked iiSDKCore Runtime. Direct calls to `Device`\ncontinue to execute on the caller's thread.\nThe component also provides a bounded completion service\nthat waits for native GPU completion without periodic polling. Its fixed worker\npool is independent of the application's CPU workers. It also retains the\ncaller-supplied scheduler observer for existing consumers. An application can\npost completion to an iiSDKCore EventLoop or another executor without making\niiGPU depend on either implementation.\nThe base API lives under `src/`, with platform backends in `src/Backends/`,\ncompletion observation in `src/Runtime/`, and WebGPU in `src/WebGPUComponent/`. Existing\n`<iiGPU/...>` and `<iiWebGPU/...>` public include names remain unchanged.\n"
+      "raw": "iiGPU is a Qt-free C++23 GPU command and compute foundation for iiSDK. It owns\nnative adapters, queues, shared/device buffers, reusable compute pipelines,\ncommand recording, explicit memory dependencies and observable completion.\nMetal serves Apple platforms; Vulkan serves native desktop and Android targets.\nDevice buffer budgets can be adjusted at runtime, and bounded staged transfers\ncan copy or move buffer contents between device instances and backends. The\ndesktop C ABI and Python wrapper provide the same resource controls.\n`ii::gpu::Session` retains validated device-specific dispatch configurations.\nPrepare a pipeline and bindings once, then use the returned token to record\nsubsequent dispatches with new constants without revalidating those fixed inputs.\nSessions are bounded, explicit, and independent of the iiSDKCore runtime; recorded or\nsubmitted work retains the resources it needs after a session closes.\n`ii::gpu::ComputeManager` partitions independent array elements across selected\nphysical GPU devices and returns ordered host results. Applications provide\nmatching Metal and Vulkan shaders; it does not translate arbitrary CPU code or\nsilently fall back to the CPU. The desktop C ABI and Python wrapper expose the\nsame managed compute path. See [the compute manager contract](docs/ComputeManager.md).\nThe optional `iiGPU::Runtime` component provides a bounded, persistent\n`DeviceThread` for GPU command preparation and submission, separate from CPU\nworker pools. Applications explicitly post GPU work to it and can attach its\nlifetime to an independently linked iiSDKCore Runtime. Direct calls to `Device`\ncontinue to execute on the caller's thread.\nThe component also provides a bounded completion service\nthat waits for native GPU completion without periodic polling. Its fixed worker\npool is independent of the application's CPU workers. It also retains the\ncaller-supplied scheduler observer for existing consumers. An application can\npost completion to an iiSDKCore EventLoop or another executor without making\niiGPU depend on either runtime implementation.\nThe base API lives under `src/`, with platform backends in `src/Backends/`,\ncompletion observation in `src/Runtime/`, and WebGPU in `src/WebGPUComponent/`. Existing\n`<iiGPU/...>` and `<iiWebGPU/...>` public include names remain unchanged.\n",
+      "id": "b000003"
     },
     {
       "id": "b000004",
@@ -67,11 +67,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000007",
       "kind": "paragraph",
       "start_line": 47,
       "end_line": 51,
-      "raw": "The base library does not depend on iiGUI, iiDecision, iiSDKCore or an interpreter.\niiDecision uses it for exact integer evidence filtering. Graphics widgets,\npresentation, model runtimes and probability calculations remain in their own\nmodules. `native_access` permits platform extensions through borrowed native\nhandles with a strictly bounded lifetime.\n"
+      "raw": "The base library uses iiSDKCore Contracts but does not depend on iiGUI, iiDecision, the Core runtime or an interpreter.\niiDecision uses it for exact integer evidence filtering. Graphics widgets,\npresentation, model runtimes and probability calculations remain in their own\nmodules. `native_access` permits platform extensions through borrowed native\nhandles with a strictly bounded lifetime.\n",
+      "id": "b000007"
     },
     {
       "id": "b000008",
@@ -347,6 +347,64 @@
       "start_line": 156,
       "end_line": 156,
       "raw": "<!-- workspace-docs:readme:end -->\n"
+    },
+    {
+      "id": "b000042",
+      "kind": "blank",
+      "start_line": 157,
+      "end_line": 157,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 158,
+      "end_line": 158,
+      "raw": "---\n",
+      "id": "b000043"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 159,
+      "end_line": 159,
+      "raw": "수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리\n",
+      "id": "b000044"
+    },
+    {
+      "id": "b000045",
+      "kind": "blank",
+      "start_line": 160,
+      "end_line": 160,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 161,
+      "end_line": 161,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000046"
+    },
+    {
+      "id": "b000047",
+      "kind": "blank",
+      "start_line": 162,
+      "end_line": 162,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 163,
+      "end_line": 163,
+      "raw": "- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.",
+          "checked": null
+        }
+      ],
+      "id": "b000048"
     }
   ],
   "outline": [
@@ -381,10 +439,32 @@
       "title": "Documentation entry points",
       "anchor": "documentation-entry-points",
       "start_line": 150
+    },
+    {
+      "block_id": "b000046",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 161
     }
   ],
   "indexes": {
     "directive_candidates": [
+      {
+        "block_id": "b000013",
+        "line": 71,
+        "text": "`-DBUILD_TESTING=OFF` for a library-only build. Examples are opt-in via",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000015",
+        "line": 78,
+        "text": "relocation without running a hardware GPU, pass `--compile-only` to",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
       {
         "block_id": "b000027",
         "line": 119,
@@ -487,7 +567,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

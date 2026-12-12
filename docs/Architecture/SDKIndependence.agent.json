@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/Architecture/SDKIndependence.md",
-    "sha256": "ff08db109e02eda84a325be66575d9d95ffee2c1b3fb89f283f983333b0e9f8b",
-    "bytes": 12447,
-    "line_count": 157,
+    "sha256": "1883e17e758f7942a3dec73a6206b9dddfc715cc3455150aadfe6631579becda",
+    "bytes": 12929,
+    "line_count": 164,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -55,11 +55,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000005",
       "kind": "paragraph",
       "start_line": 5,
       "end_line": 9,
-      "raw": "iiSDK의 각 모듈은 다른 SDK의 공개 헤더, 타입, 라이브러리, CMake 패키지나\n설치 순서를 요구하지 않아야 한다. 모듈마다 자기 계약과 수명을 소유하며,\n애플리케이션이 필요한 모듈들을 각각 찾고 연결해 인터페이스·콜백·값을\n변환한다. 일반 CMake 기능과 운영체제·표준 라이브러리·허용된 외부 의존성은\n이 규칙의 SDK 간 연결에 해당하지 않는다.\n"
+      "raw": "iiSDK의 각 모듈은 공통 iiSDKCore 계약을 기반으로 하되 다른 SDK의 공개 헤더, 타입, 라이브러리, CMake 패키지나\n설치 순서를 요구하지 않아야 한다. iiSDKCore보다 하위인 모듈은 공통 기반 요구에서 제외한다. 모듈마다 자기 계약과 수명을 소유하며,\n애플리케이션이 필요한 모듈들을 각각 찾고 연결해 인터페이스·콜백·값을\n변환한다. 일반 CMake 기능과 운영체제·표준 라이브러리·허용된 외부 의존성은\n이 규칙의 SDK 간 연결에 해당하지 않는다.\n",
+      "id": "b000005"
     },
     {
       "id": "b000006",
@@ -69,11 +69,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000007",
       "kind": "paragraph",
       "start_line": 11,
       "end_line": 18,
-      "raw": "전환은 진행 중이다. iiGPU 완료 관측은 호출자 스케줄러를 받고 iiGraphicAdjust\n처리는 호출자의 이미지 데이터를 받는다. iiAudioGen 라이브러리는 PCM을 반환하며\nWAV 생성 도구는 독립 소비자로 iiFileProvider를 조합한다. iiDecision의 GPU\n증거 백엔드는 앱에서 iiGPU와 조합한다. iiXml의 경로 읽기는 호출자가\n제공하는 함수로 전환했고, 별도 소비자가 iiFileProvider를 조합한다. 기존 iiGeneralDocument\n등에는 아직 직접 참조가 남아 있다. 전체 SDK의 전환을 완료했다는 의미는\n아니다. 이미 배포된 Core 특정 완료 관측 ABI를 사용하던 앱은 iiGPU와 애플리케이션을\n다시 빌드하고 Core도 앱에서 직접 링크해야 한다.\n"
+      "raw": "독립성 감사는 공통 iiSDKCore 참조도 사실로 보고하므로 그 결과를 예외 없는 위반으로 해석하지 않는다. 전환은 진행 중이다. iiGPU 완료 관측은 호출자 스케줄러를 받고 iiGraphicAdjust\n처리는 호출자의 이미지 데이터를 받는다. iiAudioGen 라이브러리는 PCM을 반환하며\nWAV 생성 도구는 독립 소비자로 iiFileProvider를 조합한다. iiDecision의 GPU\n증거 백엔드는 앱에서 iiGPU와 조합한다. iiXml의 경로 읽기는 호출자가\n제공하는 함수로 전환했고, 별도 소비자가 iiFileProvider를 조합한다. 기존 iiGeneralDocument\n등에는 아직 직접 참조가 남아 있다. 전체 SDK의 전환을 완료했다는 의미는\n아니다. 이미 배포된 Core 특정 완료 관측 ABI를 사용하던 앱은 iiGPU와 애플리케이션을\n다시 빌드하고 Core도 앱에서 직접 링크해야 한다.\n",
+      "id": "b000007"
     },
     {
       "id": "b000008",
@@ -438,6 +438,64 @@
       "start_line": 153,
       "end_line": 157,
       "raw": "각 변경은 모듈의 공개 헤더와 내보낸 패키지, 다른 SDK가 없는 빌드, 자동 계약\n테스트, 별도로 구성한 조합 소비자를 확인한다. 실제 애플리케이션 실행은 별도\n요청이 있을 때만 수행하며 빌드·단위 검사와 구분해 기록한다.\nWindows 전체 검증은 독립 SDK 검사 후 해당 소비자 조합과 기존에 옮겨진 검사\n이름을 확인하고, 누락되거나 실패한 조합이 있으면 전체 통과로 기록하지 않는다.\n"
+    },
+    {
+      "id": "b000048",
+      "kind": "blank",
+      "start_line": 158,
+      "end_line": 158,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 159,
+      "end_line": 159,
+      "raw": "---\n",
+      "id": "b000049"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 160,
+      "end_line": 160,
+      "raw": "수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리\n",
+      "id": "b000050"
+    },
+    {
+      "id": "b000051",
+      "kind": "blank",
+      "start_line": 161,
+      "end_line": 161,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 162,
+      "end_line": 162,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000052"
+    },
+    {
+      "id": "b000053",
+      "kind": "blank",
+      "start_line": 163,
+      "end_line": 163,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 164,
+      "end_line": 164,
+      "raw": "- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.",
+          "checked": null
+        }
+      ],
+      "id": "b000054"
     }
   ],
   "outline": [
@@ -472,6 +530,14 @@
       "title": "반복 점검",
       "anchor": "반복-점검",
       "start_line": 86
+    },
+    {
+      "block_id": "b000052",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 162
     }
   ],
   "indexes": {
@@ -480,6 +546,13 @@
         "block_id": "b000005",
         "line": 9,
         "text": "이 규칙의 SDK 간 연결에 해당하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000007",
+        "line": 11,
+        "text": "독립성 감사는 공통 iiSDKCore 참조도 사실로 보고하므로 그 결과를 예외 없는 위반으로 해석하지 않는다. 전환은 진행 중이다. iiGPU 완료 관측은 호출자 스케줄러를 받고 iiGraphicAdjust",
         "basis": "lexical_match",
         "context": "paragraph"
       },
@@ -568,6 +641,13 @@
         "context": "paragraph"
       },
       {
+        "block_id": "b000031",
+        "line": 84,
+        "text": "계약을 확인한다. 기존 변경과 설치본·작동 중인 사용자 데이터는 보존한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
         "block_id": "b000035",
         "line": 92,
         "text": "갱신해야 한다. iiGPU, iiGraphicAdjust, iiAudioGen, iiDecision, iiFileProvider,",
@@ -614,7 +694,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

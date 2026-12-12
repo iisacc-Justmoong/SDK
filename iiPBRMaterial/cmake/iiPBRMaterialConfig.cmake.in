@@ -1,6 +1,8 @@
 @PACKAGE_INIT@
+set(iiPBRMaterial_SPDX_LICENSE "Apache-2.0")
+include(CMakeFindDependencyMacro)
+find_dependency(iiSDKCore 0.20 CONFIG COMPONENTS Contracts)
 if(@IIPBR_WITH_MATERIALX@ AND NOT @BUILD_SHARED_LIBS@)
-    include(CMakeFindDependencyMacro)
     find_dependency(MaterialX 1.39.5 EXACT CONFIG)
 endif()
 if(EMSCRIPTEN AND @BUILD_SHARED_LIBS@)

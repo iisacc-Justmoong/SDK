@@ -1,6 +1,6 @@
 # iiCompression 작업 지침
 
-C++23 표준 값으로 메모리 압축 경계를 유지한다. Qt와 다른 iiSDK를 직접 찾거나
+C++23 표준 값으로 메모리 압축 경계를 유지한다. 공통 iiSDKCore Contracts를 사용하며 Qt와 그 외 iiSDK는 직접 찾거나
 링크하지 않는다. zlib는 gzip 구현에만 사용하고 앱이 파일 I/O와 SDK 조합을 맡는다.
 gzip의 헤더와 소스는 함께 `src/`에 둔다. 빌드 시 생성되는 전달 헤더와 설치된
 공개 헤더는 기존 `<iiCompression/Gzip.h>` 경로를 유지한다. 빌드·테스트·설치 검증은 `build/`
@@ -24,3 +24,10 @@ Workspace에서 이 프로젝트의 문서를 갱신하는 명령은 다음과 �
 python3 ../../Engineering/WorkspaceDocumentation/App/workspace_docs.py --workspace ../.. sync --project SDK/iiCompression
 ```
 <!-- workspace-docs:agent:end -->
+
+---
+수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.

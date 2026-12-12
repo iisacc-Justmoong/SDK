@@ -1,8 +1,8 @@
 # iiCompression
 
 iiCompression provides bounded, in-memory gzip operations for C++23
-applications. It has no Qt or other iiSDK dependency; its implementation uses
-zlib. Applications can compose it with independent format and storage SDKs.
+applications. It uses iiSDKCore Contracts and zlib without depending on Qt or
+other SDK modules. Applications can compose it with independent format and storage SDKs.
 See [the gzip contract](docs/Gzip.md) and [dependency notice](NOTICE.md).
 
 ```sh
@@ -22,6 +22,15 @@ explicit `CMAKE_INSTALL_PREFIX`, including when invoked through `install.sh`.
 The gzip interface and implementation live together directly under `src/`;
 CMake generates a build-only forwarding header to preserve the public include.
 
+## License
+
+SPDX-License-Identifier: Apache-2.0
+
+This module is part of the iiSDK tree and is licensed under the
+[Apache License, Version 2.0](LICENSE). The copyright notice is
+`Copyright (c) 2026 iisacc`. [NOTICE.md](NOTICE.md) records that notice and
+the separate zlib license of the external zlib dependency.
+
 <!-- workspace-docs:readme:start -->
 ## Documentation entry points
 
@@ -30,3 +39,10 @@ CMake generates a build-only forwarding header to preserve the public include.
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+---
+수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.

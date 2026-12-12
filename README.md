@@ -209,9 +209,16 @@ compatible patch releases, while rejecting retired package names and targets.
 
 SPDX-License-Identifier: Apache-2.0
 
-The original code and documentation in this repository are licensed under the
-[Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model
-weights retain their respective licenses.
+The SDK tree in this repository is licensed under the
+[Apache License, Version 2.0](LICENSE) (SPDX `Apache-2.0`).
+The copyright notice is `Copyright (c) 2026 iisacc`. Attribution for this
+distribution is in [NOTICE](NOTICE). The Korean statement of the same policy
+is [docs/License.md](docs/License.md).
+
+Each product is governed by its own license documentation.
+
+Third-party and vendored code, libraries, fonts, tools, and model weights
+keep their original licenses.
 
 <!-- workspace-docs:readme:start -->
 ## Documentation entry points
@@ -290,3 +297,10 @@ weights retain their respective licenses.
 [`iiSystemHardware`](iiSystemHardware/README.md) provides explicit native driver
 discovery, device-control sessions, firmware and register access. It is
 independent of the device-multimedia module and the Core runtime.
+
+---
+수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.

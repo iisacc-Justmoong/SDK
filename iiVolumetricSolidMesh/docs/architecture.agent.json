@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/architecture.md",
-    "sha256": "e739135e81caa0d4a5d665500bcbb7b12d589ebf22de3f40d479150f2a694c74",
-    "bytes": 10952,
-    "line_count": 141,
+    "sha256": "ff7d26455d79f4d94704dc489b9dd0ee65cb59b56c54b9a7bfdce126c4431e98",
+    "bytes": 11237,
+    "line_count": 148,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -113,11 +113,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000013",
       "kind": "paragraph",
       "start_line": 25,
       "end_line": 28,
-      "raw": "좌표와 치수는 미터, 부피는 세제곱미터, 밀도는 kg/m³, 질량은 kg,\n응력·탄성률은 Pa, 시간은 초이다. `referenceMassProperties()`의 관성\n텐서는 질량중심 기준 kg·m²이다. C++ API에 다른 iiSDK 타입은 없으며,\nQt와 다른 iiSDK 모듈에 링크하지 않는다.\n"
+      "raw": "좌표와 치수는 미터, 부피는 세제곱미터, 밀도는 kg/m³, 질량은 kg,\n응력·탄성률은 Pa, 시간은 초이다. `referenceMassProperties()`의 관성\n텐서는 질량중심 기준 kg·m²이다. C++ API에 다른 iiSDK 타입은 없으며,\nCMake 패키지는 공통 iiSDKCore Contracts를 사용하며 Qt와 다른 iiSDK 모듈에는 링크하지 않는다.\n",
+      "id": "b000013"
     },
     {
       "id": "b000014",
@@ -336,6 +336,64 @@
       "start_line": 137,
       "end_line": 141,
       "raw": "자동 테스트는 외부 메셔 계약, 상자 표면 방향, 체적과 해석적 관성, 다른\n소재가 접한 면, 입자 셀·위치와 해상도별 질량, 소재 변경 시 질량 재계산과\n기존 상태의 수명, 파생 스냅샷과 솔버 오류의\n원자적 반영, 유효하지 않은 형상·물성·제한을 확인한다. macOS의 빌드 및\n테스트 결과는 다른 운영체제의 빌드나 실제 FEM/MPM 해석을 증명하지 않는다.\n"
+    },
+    {
+      "id": "b000044",
+      "kind": "blank",
+      "start_line": 142,
+      "end_line": 142,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 143,
+      "end_line": 143,
+      "raw": "---\n",
+      "id": "b000045"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 144,
+      "end_line": 144,
+      "raw": "수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리\n",
+      "id": "b000046"
+    },
+    {
+      "id": "b000047",
+      "kind": "blank",
+      "start_line": 145,
+      "end_line": 145,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 146,
+      "end_line": 146,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000048"
+    },
+    {
+      "id": "b000049",
+      "kind": "blank",
+      "start_line": 147,
+      "end_line": 147,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 148,
+      "end_line": 148,
+      "raw": "- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.",
+          "checked": null
+        }
+      ],
+      "id": "b000050"
     }
   ],
   "outline": [
@@ -394,6 +452,14 @@
       "title": "사용과 검증",
       "anchor": "사용과-검증",
       "start_line": 131
+    },
+    {
+      "block_id": "b000048",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 146
     }
   ],
   "indexes": {
@@ -422,7 +488,7 @@
       {
         "block_id": "b000013",
         "line": 28,
-        "text": "Qt와 다른 iiSDK 모듈에 링크하지 않는다.",
+        "text": "CMake 패키지는 공통 iiSDKCore Contracts를 사용하며 Qt와 다른 iiSDK 모듈에는 링크하지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
@@ -437,6 +503,13 @@
         "block_id": "b000015",
         "line": 33,
         "text": "사면체 메시가 아니므로 체적 분할기를 따로 연결해야 한다. 객체는 파일을",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000019",
+        "line": 45,
+        "text": "`densitySource`와 선택적 기준 온도·압력으로 적용 근거를 보존한다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
@@ -511,6 +584,13 @@
         "context": "paragraph"
       },
       {
+        "block_id": "b000035",
+        "line": 115,
+        "text": "새 스냅샷은 새 시뮬레이션 상태를 사용해야 하며 이전 상태는 원본에 계속",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
         "block_id": "b000037",
         "line": 125,
         "text": "입자 체적은 거부한다. 기존 CAD·체적 메시·입자는 변경하지 않는다.",
@@ -559,7 +639,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

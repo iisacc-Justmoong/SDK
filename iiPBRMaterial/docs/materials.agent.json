@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/materials.md",
-    "sha256": "d20f44257e4a547cccc1094016ad23423e7184f9692c55136004cf98529cfb6e",
-    "bytes": 19355,
-    "line_count": 265,
+    "sha256": "6ea7ffd13545217354dc73e92141f206ad41f531edee888cd9ac7afe26a77596",
+    "bytes": 19643,
+    "line_count": 272,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -55,11 +55,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000005",
       "kind": "paragraph",
       "start_line": 5,
       "end_line": 9,
-      "raw": "`iiPBRMaterial`은 물리 소재 레코드와 표면 PBR 표현을 보유한다. 밀도는\nkg/m³, 온도는 K, 압력·탄성률·항복 응력은 Pa이다. 공식과 물성의 원본 ID,\n밀도 출처 및 알려진 기준 조건을 보존한다. 밀도는 수식이나 색에서 추측하지\n않고 검증 가능한 레코드에서 가져온다. Qt, 파일 시스템 및 다른 iiSDK 모듈에\n의존하지 않으며 앱이 저장·파일 제공, 디코더와 다른 SDK를 따로 조합한다.\n"
+      "raw": "`iiPBRMaterial`은 물리 소재 레코드와 표면 PBR 표현을 보유한다. 밀도는\nkg/m³, 온도는 K, 압력·탄성률·항복 응력은 Pa이다. 공식과 물성의 원본 ID,\n밀도 출처 및 알려진 기준 조건을 보존한다. 밀도는 수식이나 색에서 추측하지\n않고 검증 가능한 레코드에서 가져온다. CMake 패키지는 공통 iiSDKCore Contracts에 의존하지만 Qt, 파일 시스템 및 다른 iiSDK 모듈에는\n의존하지 않으며 앱이 저장·파일 제공, 디코더와 다른 SDK를 따로 조합한다.\n",
+      "id": "b000005"
     },
     {
       "id": "b000006",
@@ -586,6 +586,64 @@
       "start_line": 264,
       "end_line": 265,
       "raw": "현재 검증은 macOS에서 수행했다. 다른 플랫폼의 빌드와 기기 실행, 실제\n소재 식별 모델 및 공학 해석 검증은 별도 범위이다.\n"
+    },
+    {
+      "id": "b000078",
+      "kind": "blank",
+      "start_line": 266,
+      "end_line": 266,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 267,
+      "end_line": 267,
+      "raw": "---\n",
+      "id": "b000079"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 268,
+      "end_line": 268,
+      "raw": "수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리\n",
+      "id": "b000080"
+    },
+    {
+      "id": "b000081",
+      "kind": "blank",
+      "start_line": 269,
+      "end_line": 269,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 270,
+      "end_line": 270,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000082"
+    },
+    {
+      "id": "b000083",
+      "kind": "blank",
+      "start_line": 271,
+      "end_line": 271,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 272,
+      "end_line": 272,
+      "raw": "- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.",
+          "checked": null
+        }
+      ],
+      "id": "b000084"
     }
   ],
   "outline": [
@@ -668,10 +726,25 @@
       "title": "검증과 설치 소비자",
       "anchor": "검증과-설치-소비자",
       "start_line": 250
+    },
+    {
+      "block_id": "b000082",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 270
     }
   ],
   "indexes": {
     "directive_candidates": [
+      {
+        "block_id": "b000005",
+        "line": 7,
+        "text": "밀도 출처 및 알려진 기준 조건을 보존한다. 밀도는 수식이나 색에서 추측하지",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
       {
         "block_id": "b000007",
         "line": 12,
@@ -739,6 +812,13 @@
         "block_id": "b000037",
         "line": 109,
         "text": "밀도가 그 온도에서 측정됐다고 간주하지 않는다. 밀도 변경이 없으면 기존",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000037",
+        "line": 110,
+        "text": "레코드의 기준 조건을 보존한다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
@@ -917,7 +997,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

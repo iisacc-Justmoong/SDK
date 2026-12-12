@@ -1,9 +1,11 @@
 cmake_minimum_required(VERSION 3.31)
 project(iiGPU VERSION 0.1.0 LANGUAGES CXX)
+set(iiGPU_SPDX_LICENSE "Apache-2.0")
 include(./cmake/ModuleImports.cmake)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 include(CTest)
+find_package(iiSDKCore 0.20 CONFIG REQUIRED COMPONENTS Contracts)
 option(BUILD_SHARED_LIBS "Build shared libraries" ON)
 if(EMSCRIPTEN AND BUILD_SHARED_LIBS)
     set_property(GLOBAL PROPERTY TARGET_SUPPORTS_SHARED_LIBS TRUE)
@@ -83,7 +85,7 @@ if(EMSCRIPTEN)
         target_link_options(iiGPU PUBLIC -pthread)
     endif()
 endif()
-target_link_libraries(iiGPU PRIVATE Threads::Threads)
+target_link_libraries(iiGPU PUBLIC iiSDKCore::Contracts PRIVATE Threads::Threads)
 target_include_directories(iiGPU PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
     $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
@@ -138,7 +140,7 @@ if(NOT IIGPU_WEBGPU STREQUAL "OFF")
             $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
             $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
             $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
-        target_link_libraries(iiGPUWebGPU PUBLIC dawn::webgpu_dawn)
+        target_link_libraries(iiGPUWebGPU PUBLIC dawn::webgpu_dawn iiSDKCore::Contracts)
         set_target_properties(iiGPUWebGPU PROPERTIES EXPORT_NAME WebGPU CXX_EXTENSIONS OFF
             POSITION_INDEPENDENT_CODE ON WINDOWS_EXPORT_ALL_SYMBOLS ON)
         if(MSVC)
@@ -244,7 +246,7 @@ if(BUILD_TESTING)
         target_link_libraries(iiGPUWindowsHeaderMacros PRIVATE iiGPU::iiGPU)
     endif()
     add_test(NAME iiGPU.production_defaults COMMAND "${CMAKE_COMMAND}"
-        "-DSOURCE_ROOT=${CMAKE_CURRENT_SOURCE_DIR}" "-DBINARY_ROOT=${CMAKE_CURRENT_BINARY_DIR}"
+        "-DSOURCE_ROOT=${CMAKE_CURRENT_SOURCE_DIR}" "-DBINARY_ROOT=${CMAKE_CURRENT_BINARY_DIR}" "-DCORE_PACKAGE_DIR=${iiSDKCore_DIR}"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/production_defaults.cmake")
     add_test(NAME iiGPU.source_layout COMMAND "${CMAKE_COMMAND}"
         "-DSOURCE_ROOT=${CMAKE_CURRENT_SOURCE_DIR}" -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/source_layout.cmake")

@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "AGENT.md",
-    "sha256": "f6f4f0fbbc31a5f7d83ab02282a305175461c709b8f837b45a982dce4f925954",
-    "bytes": 5244,
-    "line_count": 71,
+    "sha256": "3d79d6180dbc6fb0b98cedfb92739d9d7f64730c790b768c5e5d553ab20156cd",
+    "bytes": 6111,
+    "line_count": 86,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -69,11 +69,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000007",
       "kind": "paragraph",
       "start_line": 7,
       "end_line": 11,
-      "raw": "SDK 모듈은 다른 SDK 모듈을 찾거나 링크하거나 그 공개 타입에 의존하지 않는다.\n앱이 각 SDK를 별도로 소비하고 인터페이스·콜백으로 결합한다. 파일 생성의\n책임은 iiFileProvider에 남기고, 다른 SDK가 직접 의존하지 않도록 앱이 공급하는\n저장 인터페이스로 연결한다. CTest·GNUInstallDirs 같은 일반 CMake 기능은 허용한다.\n전환 중인 실제 참조와 점검의 한계는 [SDKIndependence.md](docs/Architecture/SDKIndependence.md)를 따른다.\n"
+      "raw": "SDK 모듈은 공통 iiSDKCore 계약을 기반으로 하며, 다른 SDK 모듈은 직접 찾거나 링크하거나 그 공개 타입에 의존하지 않는다. iiSDKCore보다 하위인 모듈은 공통 기반 요구에서 제외한다.\n앱이 각 SDK를 별도로 소비하고 인터페이스·콜백으로 결합한다. 파일 생성의\n책임은 iiFileProvider에 남기고, 다른 SDK가 직접 의존하지 않도록 앱이 공급하는\n저장 인터페이스로 연결한다. CTest·GNUInstallDirs 같은 일반 CMake 기능은 허용한다.\n전환 중인 실제 참조와 점검의 한계는 [SDKIndependence.md](docs/Architecture/SDKIndependence.md)를 따른다.\n",
+      "id": "b000007"
     },
     {
       "id": "b000008",
@@ -83,13 +83,13 @@
       "raw": "\n"
     },
     {
-      "id": "b000009",
       "kind": "heading",
       "start_line": 13,
       "end_line": 13,
       "raw": "## 모듈 구성과 개발 표준\n",
       "level": 2,
-      "title": "모듈 구성과 개발 표준"
+      "title": "모듈 구성과 개발 표준",
+      "id": "b000009"
     },
     {
       "id": "b000010",
@@ -99,11 +99,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000011",
       "kind": "paragraph",
       "start_line": 15,
       "end_line": 17,
-      "raw": "iiSDK의 최우선 과제는 단일 코드베이스로 모든 크로스 플랫폼 애플리케이션을\n네이티브로 구축하는 것이며, 장기적으로 Qt 의존성을 제거한다. 전환 현황과 점검\n범위는 [QtIndependence.md](docs/Migrations/QtIndependence.md)를 따른다.\n"
+      "raw": "iiSDK의 최우선 과제는 단일 코드베이스로 모든 크로스 플랫폼 애플리케이션을\n네이티브로 구축하는 것이며, 장기적으로 Qt 의존성을 제거한다. 전환 현황과 점검\n범위는 [QtIndependence.md](docs/Migrations/QtIndependence.md)를 따른다.\n",
+      "id": "b000011"
     },
     {
       "id": "b000012",
@@ -113,11 +113,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000013",
       "kind": "paragraph",
       "start_line": 19,
       "end_line": 21,
-      "raw": "각 모듈은 `src/`, `example/`, `docs/`, `tests/`, `cmake/`, `resources/`,\n`README.md`, `AGENT.md`, `LICENSE`, `.gitignore`, `install.sh` 또는 `install.py`,\n`CMakeLists.txt`를 갖춘다. 헤더 배치는 [HeaderLayout.md](docs/Architecture/HeaderLayout.md)를 따른다.\n"
+      "raw": "각 모듈은 `src/`, `example/`, `docs/`, `tests/`, `cmake/`, `resources/`,\n`README.md`, `AGENT.md`, `LICENSE`, `.gitignore`, `install.sh` 또는 `install.py`,\n`CMakeLists.txt`를 갖춘다. 헤더 배치는 [HeaderLayout.md](docs/Architecture/HeaderLayout.md)를 따른다.\n",
+      "id": "b000013"
     },
     {
       "id": "b000014",
@@ -127,11 +127,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000015",
       "kind": "paragraph",
       "start_line": 23,
       "end_line": 25,
-      "raw": "각 모듈은 앱에서 사용하는 API, 다른 모듈과 병행하기 위한 인터페이스와 Python API를\n제공한다. 여기서 병행은 앱이 독립 인터페이스를 조합하는 방식이며 SDK 간 직접 의존을\n허용하지 않는다. 일반 의존 방향 규칙보다 SDK 간 독립성이 더 엄격하므로 이를 우선한다.\n"
+      "raw": "각 모듈은 앱에서 사용하는 API, 다른 모듈과 병행하기 위한 인터페이스와 Python API를\n제공한다. 여기서 병행은 앱이 독립 인터페이스를 조합하는 방식이며 SDK 간 직접 의존을\n허용하지 않는다. 일반 의존 방향 규칙보다 SDK 간 독립성이 더 엄격하므로 이를 우선한다.\n",
+      "id": "b000015"
     },
     {
       "id": "b000016",
@@ -141,11 +141,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000017",
       "kind": "paragraph",
       "start_line": 27,
       "end_line": 29,
-      "raw": "GUI를 그리는 모듈은 LVUI로 iiGUI 네이티브 위젯을 그린다. `LVRS/`는 레거시이며 새 뷰에\n사용하지 않는다. 기술 스택, TDD 순서, 설계 원칙과 디자인 규칙은 상위\n[Workspace 지침](../AGENT.md)과 [개발·디자인 표준](../Docs/Company/iisacc_dev_standard_2026-11-18.md)을 따른다.\n"
+      "raw": "GUI를 그리는 모듈은 LVUI로 iiGUI 네이티브 위젯을 그린다. `LVRS/`는 레거시이며 새 뷰에\n사용하지 않는다. 기술 스택, TDD 순서, 설계 원칙과 디자인 규칙은 상위\n[Workspace 지침](../AGENT.md)과 [개발·디자인 표준](../Docs/Company/iisacc_dev_standard_2026-11-18.md)을 따른다.\n",
+      "id": "b000017"
     },
     {
       "id": "b000018",
@@ -171,11 +171,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000021",
       "kind": "paragraph",
       "start_line": 33,
       "end_line": 40,
-      "raw": "iiSDK와 이를 사용하는 모든 앱은 이벤트와 쿼리로 반응한다. 전체 상태 로딩과\n뷰 구성은 데이터 범위의 초기화에서 수행한다. 이후에는 변경된 자원·필드와\n리비전을 수명에 묶인 이벤트로 전달하고 필요한 범위만 갱신한다. 이벤트가\n누락되면 해당 자원의 리비전부터 복구하고, 원본 연결이 교체되면 새 수명으로 초기화한다.\n명시적으로 요청한 폴링, 실제 기한·만료·재시도, 프로토콜 heartbeat와\n활성 애니메이션·게임의 프레임 주기는 각각의 계약에 따라 허용한다. 모듈 간 직접\n의존성을 추가하지 않으며 독립 인터페이스를 앱이 조합한다. 현재 구현과 명세의\n점검 근거와 미해결 범위는 [반응형 런타임 감사](docs/Audits/ReactiveRuntimeAudit.md)를 따른다.\n"
+      "raw": "iiSDK와 이를 사용하는 모든 앱은 이벤트와 쿼리로 반응한다. 전체 상태 로딩과\n뷰 구성은 데이터 범위의 초기화에서 수행한다. 이후에는 변경된 자원·필드와\n리비전을 수명에 묶인 이벤트로 전달하고 필요한 범위만 갱신한다. 이벤트가\n누락되면 해당 자원의 리비전부터 복구하고, 원본 연결이 교체되면 새 수명으로 초기화한다.\n명시적으로 요청한 폴링, 실제 기한·만료·재시도, 프로토콜 heartbeat와\n활성 애니메이션·게임의 프레임 주기는 각각의 계약에 따라 허용한다. 모듈 간 직접\n의존성을 추가하지 않으며 독립 인터페이스를 앱이 조합한다. 현재 구현과 명세의\n점검 근거와 미해결 범위는 [반응형 런타임 감사](docs/Audits/ReactiveRuntimeAudit.md)를 따른다.\n",
+      "id": "b000021"
     },
     {
       "id": "b000022",
@@ -244,32 +244,90 @@
     },
     {
       "id": "b000031",
-      "kind": "html",
+      "kind": "heading",
       "start_line": 55,
       "end_line": 55,
-      "raw": "<!-- workspace-docs:agent:start -->\n"
+      "raw": "## 라이선스\n",
+      "level": 2,
+      "title": "라이선스"
     },
     {
       "id": "b000032",
-      "kind": "heading",
+      "kind": "blank",
       "start_line": 56,
       "end_line": 56,
+      "raw": "\n"
+    },
+    {
+      "id": "b000033",
+      "kind": "paragraph",
+      "start_line": 57,
+      "end_line": 57,
+      "raw": "이 저장소의 SDK 트리는 Apache License 2.0이다. 자사 모듈, 문서, 도구, 테스트가 포함된다. 저작권 표시는 `Copyright (c) 2026 iisacc`이고 고지는 루트 `NOTICE`에 있다. 사람용 한국어 설명은 [docs/License.md](docs/License.md)이다.\n"
+    },
+    {
+      "id": "b000034",
+      "kind": "blank",
+      "start_line": 58,
+      "end_line": 58,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 59,
+      "end_line": 59,
+      "raw": "제품의 라이선스는 해당 제품의 라이선스 문서에 따른다.\n",
+      "id": "b000035"
+    },
+    {
+      "id": "b000036",
+      "kind": "blank",
+      "start_line": 60,
+      "end_line": 60,
+      "raw": "\n"
+    },
+    {
+      "id": "b000037",
+      "kind": "paragraph",
+      "start_line": 61,
+      "end_line": 61,
+      "raw": "제3자와 벤더 코드는 원래 라이선스를 유지한다. 문서 재편 중에도 그 라이선스와 외부 원본은 보존한다.\n"
+    },
+    {
+      "id": "b000038",
+      "kind": "blank",
+      "start_line": 62,
+      "end_line": 62,
+      "raw": "\n"
+    },
+    {
+      "id": "b000039",
+      "kind": "html",
+      "start_line": 63,
+      "end_line": 63,
+      "raw": "<!-- workspace-docs:agent:start -->\n"
+    },
+    {
+      "id": "b000040",
+      "kind": "heading",
+      "start_line": 64,
+      "end_line": 64,
       "raw": "## 문서 구조와 에이전트 탐색\n",
       "level": 2,
       "title": "문서 구조와 에이전트 탐색"
     },
     {
-      "id": "b000033",
+      "id": "b000041",
       "kind": "blank",
-      "start_line": 57,
-      "end_line": 57,
+      "start_line": 65,
+      "end_line": 65,
       "raw": "\n"
     },
     {
-      "id": "b000034",
+      "id": "b000042",
       "kind": "list",
-      "start_line": 58,
-      "end_line": 64,
+      "start_line": 66,
+      "end_line": 72,
       "raw": "- 프로젝트 루트의 `README.md`는 사람용 영문 진입 문서이며 `AGENT.md`는 에이전트 진입점이다.\n- 하위 인간용 Markdown과 구조화된 agent JSON을 함께 유지한다. Markdown이 원본이며 JSON은 원문 해시와 줄 범위를 가진 파생 문서이다.\n- 먼저 [docs/agent-index.json](docs/agent-index.json)에서 관련 문서와 JSON 투영을 찾는다. 원문 SHA-256이 다르면 현재 Markdown을 읽고 투영을 갱신한다.\n- JSON의 규칙 후보는 검색용 어휘 일치 결과이다. 과거 기록·예제·실패 상태를 현재 지시나 검증 완료로 자동 해석하지 않는다.\n- 기존 프로젝트별 규칙, 동결된 증거, 라이선스, 외부 원본, 사용자 데이터와 다른 작업의 변경을 보존한다.\n- 이 문서 재편 지침은 과거 작업의 기능 구현·배포를 자동 재개하라는 요청이 아니다. 현재 사용자의 작업 범위를 우선한다.\n- 문서를 수정하면 JSON 쌍·색인을 함께 갱신하고 검증한다. 기존 소스 변경에 대한 빌드·테스트 규칙은 계속 따른다.\n",
       "items": [
         {
@@ -310,42 +368,100 @@
       ]
     },
     {
-      "id": "b000035",
+      "id": "b000043",
       "kind": "blank",
-      "start_line": 65,
-      "end_line": 65,
+      "start_line": 73,
+      "end_line": 73,
       "raw": "\n"
     },
     {
-      "id": "b000036",
+      "id": "b000044",
       "kind": "paragraph",
-      "start_line": 66,
-      "end_line": 66,
+      "start_line": 74,
+      "end_line": 74,
       "raw": "Workspace에서 이 프로젝트의 문서를 갱신하는 명령은 다음과 같다.\n"
     },
     {
-      "id": "b000037",
+      "id": "b000045",
       "kind": "blank",
-      "start_line": 67,
-      "end_line": 67,
+      "start_line": 75,
+      "end_line": 75,
       "raw": "\n"
     },
     {
-      "id": "b000038",
+      "id": "b000046",
       "kind": "fenced_code",
-      "start_line": 68,
-      "end_line": 70,
+      "start_line": 76,
+      "end_line": 78,
       "raw": "```sh\npython3 ../Engineering/WorkspaceDocumentation/App/workspace_docs.py --workspace .. sync --project SDK\n```\n",
       "language": "sh",
       "code": "python3 ../Engineering/WorkspaceDocumentation/App/workspace_docs.py --workspace .. sync --project SDK\n",
       "closed": true
     },
     {
-      "id": "b000039",
+      "id": "b000047",
       "kind": "html",
-      "start_line": 71,
-      "end_line": 71,
+      "start_line": 79,
+      "end_line": 79,
       "raw": "<!-- workspace-docs:agent:end -->\n"
+    },
+    {
+      "id": "b000048",
+      "kind": "blank",
+      "start_line": 80,
+      "end_line": 80,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 81,
+      "end_line": 81,
+      "raw": "---\n",
+      "id": "b000049"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 82,
+      "end_line": 82,
+      "raw": "수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리\n",
+      "id": "b000050"
+    },
+    {
+      "id": "b000051",
+      "kind": "blank",
+      "start_line": 83,
+      "end_line": 83,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 84,
+      "end_line": 84,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000052"
+    },
+    {
+      "id": "b000053",
+      "kind": "blank",
+      "start_line": 85,
+      "end_line": 85,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 86,
+      "end_line": 86,
+      "raw": "- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.",
+          "checked": null
+        }
+      ],
+      "id": "b000054"
     }
   ],
   "outline": [
@@ -390,12 +506,28 @@
       "start_line": 45
     },
     {
-      "block_id": "b000032",
+      "block_id": "b000031",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "라이선스",
+      "anchor": "라이선스",
+      "start_line": 55
+    },
+    {
+      "block_id": "b000040",
       "parent_id": "b000001",
       "level": 2,
       "title": "문서 구조와 에이전트 탐색",
       "anchor": "문서-구조와-에이전트-탐색",
-      "start_line": 56
+      "start_line": 64
+    },
+    {
+      "block_id": "b000052",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 84
     }
   ],
   "indexes": {
@@ -410,7 +542,7 @@
       {
         "block_id": "b000007",
         "line": 7,
-        "text": "SDK 모듈은 다른 SDK 모듈을 찾거나 링크하거나 그 공개 타입에 의존하지 않는다.",
+        "text": "SDK 모듈은 공통 iiSDKCore 계약을 기반으로 하며, 다른 SDK 모듈은 직접 찾거나 링크하거나 그 공개 타입에 의존하지 않는다. iiSDKCore보다 하위인 모듈은 공통 기반 요구에서 제외한다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
@@ -450,16 +582,37 @@
         "context": "paragraph"
       },
       {
-        "block_id": "b000034",
+        "block_id": "b000037",
         "line": 61,
+        "text": "제3자와 벤더 코드는 원래 라이선스를 유지한다. 문서 재편 중에도 그 라이선스와 외부 원본은 보존한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000042",
+        "line": 69,
         "text": "- JSON의 규칙 후보는 검색용 어휘 일치 결과이다. 과거 기록·예제·실패 상태를 현재 지시나 검증 완료로 자동 해석하지 않는다.",
+        "basis": "lexical_match",
+        "context": "list"
+      },
+      {
+        "block_id": "b000042",
+        "line": 70,
+        "text": "- 기존 프로젝트별 규칙, 동결된 증거, 라이선스, 외부 원본, 사용자 데이터와 다른 작업의 변경을 보존한다.",
+        "basis": "lexical_match",
+        "context": "list"
+      },
+      {
+        "block_id": "b000042",
+        "line": 72,
+        "text": "- 문서를 수정하면 JSON 쌍·색인을 함께 갱신하고 검증한다. 기존 소스 변경에 대한 빌드·테스트 규칙은 계속 따른다.",
         "basis": "lexical_match",
         "context": "list"
       }
     ],
     "commands": [
       {
-        "block_id": "b000038",
+        "block_id": "b000046",
         "language": "sh",
         "code": "python3 ../Engineering/WorkspaceDocumentation/App/workspace_docs.py --workspace .. sync --project SDK\n"
       }
@@ -508,17 +661,24 @@
         "line": 40
       },
       {
-        "block_id": "b000034",
+        "block_id": "b000033",
+        "label": "docs/License.md",
+        "target": "docs/License.md",
+        "kind": "relative",
+        "line": 57
+      },
+      {
+        "block_id": "b000042",
         "label": "docs/agent-index.json",
         "target": "docs/agent-index.json",
         "kind": "relative",
-        "line": 60
+        "line": 68
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

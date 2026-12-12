@@ -25,7 +25,7 @@ FEM과 입자 솔버는 교체 가능한 인터페이스만 제공한다. FEM/MP
 좌표와 치수는 미터, 부피는 세제곱미터, 밀도는 kg/m³, 질량은 kg,
 응력·탄성률은 Pa, 시간은 초이다. `referenceMassProperties()`의 관성
 텐서는 질량중심 기준 kg·m²이다. C++ API에 다른 iiSDK 타입은 없으며,
-Qt와 다른 iiSDK 모듈에 링크하지 않는다.
+CMake 패키지는 공통 iiSDKCore Contracts를 사용하며 Qt와 다른 iiSDK 모듈에는 링크하지 않는다.
 
 예를 들어 앱은 iiVisualCodec의 CAD 형상을 보유한 `CadDesign` 래퍼와 별도의
 체적 메시 생성기를 만들 수 있다. iiVisualCodec CAD의 밀리미터 좌표는 앱의
@@ -139,3 +139,10 @@ Cauchy 응력을 가진 독립 상태를 만든다. `makeNodalState()`는 기준
 기존 상태의 수명, 파생 스냅샷과 솔버 오류의
 원자적 반영, 유효하지 않은 형상·물성·제한을 확인한다. macOS의 빌드 및
 테스트 결과는 다른 운영체제의 빌드나 실제 FEM/MPM 해석을 증명하지 않는다.
+
+---
+수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.

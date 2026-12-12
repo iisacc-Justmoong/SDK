@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "AGENT.md",
-    "sha256": "3cc7ad0e36b9cfbdd86d647af70e90aabbab970b7702952dfeccd0fbc00332e7",
-    "bytes": 3232,
-    "line_count": 31,
+    "sha256": "a888888132eb21d32baecdb3c48e4642946c43d19b614933ef9bdda32ea443be",
+    "bytes": 3489,
+    "line_count": 38,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -39,11 +39,10 @@
       "raw": "\n"
     },
     {
-      "id": "b000003",
       "kind": "list",
       "start_line": 3,
       "end_line": 13,
-      "raw": "- C++23의 공개 API를 사용한다. 헤더와 구현은 src/ 및 책임별 하위 디렉터리에 함께 둔다.\n- iiGPU는 GPU 장치·버퍼·컴퓨트 파이프라인·명령·동기화를 소유한다. 위젯, 윈도, 모델, 확률 계산은 상위 모듈이 소유한다.\n- WebGPU는 선택적 iiGPU::WebGPU 구성요소이며, 기존 iiWebGPU 공개 이름은 호환 대상으로 유지한다. Dawn은 resources/dawn 또는 명시된 대상별 패키지에서 가져온다.\n- iiGPU의 모든 구성요소는 다른 SDK 모듈을 참조하지 않는다. 선택적 iiGPU::Runtime은 호출자가 제공한 스케줄러로 완료를 관측한다. 애플리케이션이 Core EventLoop 등과 조합하고 필요한 라이브러리를 직접 링크한다.\n- Dawn 준비 코드는 저장 계약을 인자로 받는다. Workspace 소비자 유틸리티가 iiFileProvider를 공급하며 리소스를 생성한다.\n- 공개 API에는 Qt 및 Metal·Vulkan의 헤더나 타입을 노출하지 않는다. 네이티브 접근 콜백은 빌린 핸들의 수명과 동기화를 호출자에게 명시한다.\n- CPU·소프트웨어 GPU를 하드웨어 실행으로 표시하지 않는다. 미지원 기능, 장치 손실, 예산 초과는 오류로 돌려준다.\n- 실제 GPU 제출 이후의 취소나 선점을 보장하지 않는다. 마지막 제출 핸들의 파괴는 GPU 자원 안전성을 위해 완료를 기다린다.\n- 빌드와 검증 산출물은 build/ 안에 둔다. 사용자 앱의 창을 테스트 도중 반복 실행하지 않는다.\n- 소스 변경 시 tests/와 docs/를 함께 갱신하고 빌드·테스트한다. README.md는 영어, docs/는 한국어로 작성한다.\n- docs/agent-index.json과 Markdown에서 파생한 JSON을 함께 유지한다.\n",
+      "raw": "- C++23의 공개 API를 사용한다. 헤더와 구현은 src/ 및 책임별 하위 디렉터리에 함께 둔다.\n- iiGPU는 GPU 장치·버퍼·컴퓨트 파이프라인·명령·동기화를 소유한다. 위젯, 윈도, 모델, 확률 계산은 상위 모듈이 소유한다.\n- WebGPU는 선택적 iiGPU::WebGPU 구성요소이며, 기존 iiWebGPU 공개 이름은 호환 대상으로 유지한다. Dawn은 resources/dawn 또는 명시된 대상별 패키지에서 가져온다.\n- iiGPU의 구성요소는 공통 iiSDKCore Contracts를 사용하고 그 외 SDK 모듈은 참조하지 않는다. 선택적 iiGPU::Runtime은 호출자가 제공한 스케줄러로 완료를 관측한다. 애플리케이션이 Core EventLoop 등과 조합하고 필요한 라이브러리를 직접 링크한다.\n- Dawn 준비 코드는 저장 계약을 인자로 받는다. Workspace 소비자 유틸리티가 iiFileProvider를 공급하며 리소스를 생성한다.\n- 공개 API에는 Qt 및 Metal·Vulkan의 헤더나 타입을 노출하지 않는다. 네이티브 접근 콜백은 빌린 핸들의 수명과 동기화를 호출자에게 명시한다.\n- CPU·소프트웨어 GPU를 하드웨어 실행으로 표시하지 않는다. 미지원 기능, 장치 손실, 예산 초과는 오류로 돌려준다.\n- 실제 GPU 제출 이후의 취소나 선점을 보장하지 않는다. 마지막 제출 핸들의 파괴는 GPU 자원 안전성을 위해 완료를 기다린다.\n- 빌드와 검증 산출물은 build/ 안에 둔다. 사용자 앱의 창을 테스트 도중 반복 실행하지 않는다.\n- 소스 변경 시 tests/와 docs/를 함께 갱신하고 빌드·테스트한다. README.md는 영어, docs/는 한국어로 작성한다.\n- docs/agent-index.json과 Markdown에서 파생한 JSON을 함께 유지한다.\n",
       "items": [
         {
           "marker": "-",
@@ -62,7 +61,7 @@
         },
         {
           "marker": "-",
-          "text": "iiGPU의 모든 구성요소는 다른 SDK 모듈을 참조하지 않는다. 선택적 iiGPU::Runtime은 호출자가 제공한 스케줄러로 완료를 관측한다. 애플리케이션이 Core EventLoop 등과 조합하고 필요한 라이브러리를 직접 링크한다.",
+          "text": "iiGPU의 구성요소는 공통 iiSDKCore Contracts를 사용하고 그 외 SDK 모듈은 참조하지 않는다. 선택적 iiGPU::Runtime은 호출자가 제공한 스케줄러로 완료를 관측한다. 애플리케이션이 Core EventLoop 등과 조합하고 필요한 라이브러리를 직접 링크한다.",
           "checked": null
         },
         {
@@ -100,7 +99,8 @@
           "text": "docs/agent-index.json과 Markdown에서 파생한 JSON을 함께 유지한다.",
           "checked": null
         }
-      ]
+      ],
+      "id": "b000003"
     },
     {
       "id": "b000004",
@@ -213,6 +213,64 @@
       "start_line": 31,
       "end_line": 31,
       "raw": "<!-- workspace-docs:agent:end -->\n"
+    },
+    {
+      "id": "b000014",
+      "kind": "blank",
+      "start_line": 32,
+      "end_line": 32,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 33,
+      "end_line": 33,
+      "raw": "---\n",
+      "id": "b000015"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 34,
+      "end_line": 34,
+      "raw": "수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리\n",
+      "id": "b000016"
+    },
+    {
+      "id": "b000017",
+      "kind": "blank",
+      "start_line": 35,
+      "end_line": 35,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 36,
+      "end_line": 36,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000018"
+    },
+    {
+      "id": "b000019",
+      "kind": "blank",
+      "start_line": 37,
+      "end_line": 37,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 38,
+      "end_line": 38,
+      "raw": "- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.",
+          "checked": null
+        }
+      ],
+      "id": "b000020"
     }
   ],
   "outline": [
@@ -231,6 +289,14 @@
       "title": "문서 구조와 에이전트 탐색",
       "anchor": "문서-구조와-에이전트-탐색",
       "start_line": 16
+    },
+    {
+      "block_id": "b000018",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 36
     }
   ],
   "indexes": {
@@ -238,7 +304,7 @@
       {
         "block_id": "b000003",
         "line": 6,
-        "text": "- iiGPU의 모든 구성요소는 다른 SDK 모듈을 참조하지 않는다. 선택적 iiGPU::Runtime은 호출자가 제공한 스케줄러로 완료를 관측한다. 애플리케이션이 Core EventLoop 등과 조합하고 필요한 라이브러리를 직접 링크한다.",
+        "text": "- iiGPU의 구성요소는 공통 iiSDKCore Contracts를 사용하고 그 외 SDK 모듈은 참조하지 않는다. 선택적 iiGPU::Runtime은 호출자가 제공한 스케줄러로 완료를 관측한다. 애플리케이션이 Core EventLoop 등과 조합하고 필요한 라이브러리를 직접 링크한다.",
         "basis": "lexical_match",
         "context": "list"
       },
@@ -276,6 +342,20 @@
         "text": "- JSON의 규칙 후보는 검색용 어휘 일치 결과이다. 과거 기록·예제·실패 상태를 현재 지시나 검증 완료로 자동 해석하지 않는다.",
         "basis": "lexical_match",
         "context": "list"
+      },
+      {
+        "block_id": "b000008",
+        "line": 22,
+        "text": "- 기존 프로젝트별 규칙, 동결된 증거, 라이선스, 외부 원본, 사용자 데이터와 다른 작업의 변경을 보존한다.",
+        "basis": "lexical_match",
+        "context": "list"
+      },
+      {
+        "block_id": "b000008",
+        "line": 24,
+        "text": "- 문서를 수정하면 JSON 쌍·색인을 함께 갱신하고 검증한다. 기존 소스 변경에 대한 빌드·테스트 규칙은 계속 따른다.",
+        "basis": "lexical_match",
+        "context": "list"
       }
     ],
     "commands": [
@@ -297,7 +377,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

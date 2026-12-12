@@ -14,14 +14,14 @@
       "document_id": "urn:iisacc:document:15dc1fd75ef8a4dc9df8b91ba25ae8327a8b57a306a545eea1cb081cd1da05e1",
       "source": "AGENT.md",
       "agent_json": "docs/Entrypoints/AGENT.agent.json",
-      "source_sha256": "3cc7ad0e36b9cfbdd86d647af70e90aabbab970b7702952dfeccd0fbc00332e7",
+      "source_sha256": "a888888132eb21d32baecdb3c48e4642946c43d19b614933ef9bdda32ea443be",
       "role": "instructions"
     },
     {
       "document_id": "urn:iisacc:document:043106b2ae142cf05818726e839d9f961d32bd06b81bddf6dd56951e2e7b444c",
       "source": "README.md",
       "agent_json": "docs/Entrypoints/README.agent.json",
-      "source_sha256": "d08288383d147eec22069511be6a6323adb3f03c4c53633e082a3b42ee0dba35",
+      "source_sha256": "74ae781eb2ef0a30a1faa0dd1486bcf2716ac970ca666fb01c4368f57a34ffc0",
       "role": "overview"
     },
     {
@@ -35,7 +35,7 @@
       "document_id": "urn:iisacc:document:c348ccadfae56def69ba4d6dd4c5a4f3344b1a74bb5a52bbb2e9373eefb70f21",
       "source": "docs/Contracts.md",
       "agent_json": "docs/Contracts.agent.json",
-      "source_sha256": "5ad06f3ba0ef493bdc4aacf94c1097bfeded47fe82c95c108650f8efe4e56556",
+      "source_sha256": "98217e005653c409b91fa2030410f5516b6ac8b62b1decb21893d4254f127a42",
       "role": "reference"
     },
     {
@@ -89,7 +89,7 @@
     "source_authority": "markdown"
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

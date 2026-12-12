@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "5a7453ba9468b29e9544be435f7fb83783d35259c4c96a95a57f3215b433a7f3",
-    "bytes": 1391,
-    "line_count": 32,
+    "sha256": "e033991bfa978d9ec4873976dad5eb716ee4ea652e03984386f397a752cc3112",
+    "bytes": 1937,
+    "line_count": 48,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -39,11 +39,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000003",
       "kind": "paragraph",
       "start_line": 3,
       "end_line": 6,
-      "raw": "iiCompression provides bounded, in-memory gzip operations for C++23\napplications. It has no Qt or other iiSDK dependency; its implementation uses\nzlib. Applications can compose it with independent format and storage SDKs.\nSee [the gzip contract](docs/Gzip.md) and [dependency notice](NOTICE.md).\n"
+      "raw": "iiCompression provides bounded, in-memory gzip operations for C++23\napplications. It uses iiSDKCore Contracts and zlib without depending on Qt or\nother SDK modules. Applications can compose it with independent format and storage SDKs.\nSee [the gzip contract](docs/Gzip.md) and [dependency notice](NOTICE.md).\n",
+      "id": "b000003"
     },
     {
       "id": "b000004",
@@ -99,32 +99,76 @@
     },
     {
       "id": "b000011",
-      "kind": "html",
+      "kind": "heading",
       "start_line": 25,
       "end_line": 25,
-      "raw": "<!-- workspace-docs:readme:start -->\n"
+      "raw": "## License\n",
+      "level": 2,
+      "title": "License"
     },
     {
       "id": "b000012",
-      "kind": "heading",
+      "kind": "blank",
       "start_line": 26,
       "end_line": 26,
+      "raw": "\n"
+    },
+    {
+      "id": "b000013",
+      "kind": "paragraph",
+      "start_line": 27,
+      "end_line": 27,
+      "raw": "SPDX-License-Identifier: Apache-2.0\n"
+    },
+    {
+      "id": "b000014",
+      "kind": "blank",
+      "start_line": 28,
+      "end_line": 28,
+      "raw": "\n"
+    },
+    {
+      "id": "b000015",
+      "kind": "paragraph",
+      "start_line": 29,
+      "end_line": 32,
+      "raw": "This module is part of the iiSDK tree and is licensed under the\n[Apache License, Version 2.0](LICENSE). The copyright notice is\n`Copyright (c) 2026 iisacc`. [NOTICE.md](NOTICE.md) records that notice and\nthe separate zlib license of the external zlib dependency.\n"
+    },
+    {
+      "id": "b000016",
+      "kind": "blank",
+      "start_line": 33,
+      "end_line": 33,
+      "raw": "\n"
+    },
+    {
+      "id": "b000017",
+      "kind": "html",
+      "start_line": 34,
+      "end_line": 34,
+      "raw": "<!-- workspace-docs:readme:start -->\n"
+    },
+    {
+      "id": "b000018",
+      "kind": "heading",
+      "start_line": 35,
+      "end_line": 35,
       "raw": "## Documentation entry points\n",
       "level": 2,
       "title": "Documentation entry points"
     },
     {
-      "id": "b000013",
+      "id": "b000019",
       "kind": "blank",
-      "start_line": 27,
-      "end_line": 27,
+      "start_line": 36,
+      "end_line": 36,
       "raw": "\n"
     },
     {
-      "id": "b000014",
+      "id": "b000020",
       "kind": "list",
-      "start_line": 28,
-      "end_line": 31,
+      "start_line": 37,
+      "end_line": 40,
       "raw": "- Human overview: this English `README.md`.\n- Agent instructions: [AGENT.md](AGENT.md).\n- Human documentation: [documentation index](docs/README.md).\n- Structured agent documentation: [agent index](docs/agent-index.json).\n",
       "items": [
         {
@@ -150,11 +194,69 @@
       ]
     },
     {
-      "id": "b000015",
+      "id": "b000021",
       "kind": "html",
-      "start_line": 32,
-      "end_line": 32,
+      "start_line": 41,
+      "end_line": 41,
       "raw": "<!-- workspace-docs:readme:end -->\n"
+    },
+    {
+      "id": "b000022",
+      "kind": "blank",
+      "start_line": 42,
+      "end_line": 42,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 43,
+      "end_line": 43,
+      "raw": "---\n",
+      "id": "b000023"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 44,
+      "end_line": 44,
+      "raw": "수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리\n",
+      "id": "b000024"
+    },
+    {
+      "id": "b000025",
+      "kind": "blank",
+      "start_line": 45,
+      "end_line": 45,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 46,
+      "end_line": 46,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000026"
+    },
+    {
+      "id": "b000027",
+      "kind": "blank",
+      "start_line": 47,
+      "end_line": 47,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 48,
+      "end_line": 48,
+      "raw": "- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.",
+          "checked": null
+        }
+      ],
+      "id": "b000028"
     }
   ],
   "outline": [
@@ -167,16 +269,47 @@
       "start_line": 1
     },
     {
-      "block_id": "b000012",
+      "block_id": "b000011",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "License",
+      "anchor": "license",
+      "start_line": 25
+    },
+    {
+      "block_id": "b000018",
       "parent_id": "b000001",
       "level": 2,
       "title": "Documentation entry points",
       "anchor": "documentation-entry-points",
-      "start_line": 26
+      "start_line": 35
+    },
+    {
+      "block_id": "b000026",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 46
     }
   ],
   "indexes": {
-    "directive_candidates": [],
+    "directive_candidates": [
+      {
+        "block_id": "b000007",
+        "line": 14,
+        "text": "The default build includes the library and its tests. To build only the library,",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000009",
+        "line": 23,
+        "text": "CMake generates a build-only forwarding header to preserve the public include.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
     "commands": [
       {
         "block_id": "b000005",
@@ -200,31 +333,45 @@
         "line": 6
       },
       {
-        "block_id": "b000014",
-        "label": "AGENT.md",
-        "target": "AGENT.md",
-        "kind": "relative",
-        "line": 29
-      },
-      {
-        "block_id": "b000014",
-        "label": "documentation index",
-        "target": "docs/README.md",
+        "block_id": "b000015",
+        "label": "Apache License, Version 2.0",
+        "target": "LICENSE",
         "kind": "relative",
         "line": 30
       },
       {
-        "block_id": "b000014",
+        "block_id": "b000015",
+        "label": "NOTICE.md",
+        "target": "NOTICE.md",
+        "kind": "relative",
+        "line": 31
+      },
+      {
+        "block_id": "b000020",
+        "label": "AGENT.md",
+        "target": "AGENT.md",
+        "kind": "relative",
+        "line": 38
+      },
+      {
+        "block_id": "b000020",
+        "label": "documentation index",
+        "target": "docs/README.md",
+        "kind": "relative",
+        "line": 39
+      },
+      {
+        "block_id": "b000020",
         "label": "agent index",
         "target": "docs/agent-index.json",
         "kind": "relative",
-        "line": 31
+        "line": 40
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

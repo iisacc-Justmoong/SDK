@@ -14,14 +14,14 @@
       "document_id": "urn:iisacc:document:0a302e73dd9662a33bdd033b365373b1e4425d93ebed9b3a24f5d9d70bd0ea38",
       "source": "AGENT.md",
       "agent_json": "docs/Entrypoints/AGENT.agent.json",
-      "source_sha256": "209e258c52ca3784636698f15d57d4980a003f1de49d8644ac74cfdb90386837",
+      "source_sha256": "828b332538d9245b2f13c96692910ca749a8c30437a5102f800c7fe63e5aa286",
       "role": "instructions"
     },
     {
       "document_id": "urn:iisacc:document:14f34db27f3bc808a38cd2841fa43bc0593bbcdb1c92a275f15646373799d069",
       "source": "README.md",
       "agent_json": "docs/Entrypoints/README.agent.json",
-      "source_sha256": "9f2331e15ba318f9fc00bfd927ed7b71d158bac73379309c47a7f6409f26062e",
+      "source_sha256": "679766b31a9e958cbb143eb66c29b34775c3e857e80b3188a75bd6238435a5f4",
       "role": "overview"
     },
     {
@@ -49,7 +49,7 @@
       "document_id": "urn:iisacc:document:aea5af89dc25468b76dc06b9aad9c104bebb504ea1518109ed58aacd54151773",
       "source": "docs/materials.md",
       "agent_json": "docs/materials.agent.json",
-      "source_sha256": "d20f44257e4a547cccc1094016ad23423e7184f9692c55136004cf98529cfb6e",
+      "source_sha256": "6ea7ffd13545217354dc73e92141f206ad41f531edee888cd9ac7afe26a77596",
       "role": "guide"
     },
     {
@@ -68,8 +68,8 @@
     "source_authority": "markdown"
   },
   "provenance": {
-    "generator": "workspace-docs",
-    "version": "1.0.0-manual-projection-2026-11-26",
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true
   }

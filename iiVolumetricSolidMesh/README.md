@@ -1,5 +1,7 @@
 # iiVolumetricSolidMesh
 
+The CMake package exports the common iiSDKCore Contracts dependency.
+
 iiVolumetricSolidMesh is a Qt-free C++23 SDK for a hybrid 3D object: an
 immutable CAD design snapshot, a derived tetrahedral volume and triangle
 surface, and material particles representing non-overlapping tetrahedral cells. Applications can inspect the
@@ -8,7 +10,7 @@ modifying the CAD source.
 
 The first native authoring and meshing path is a dimensioned box. Custom CAD
 kernels and tetrahedral meshers are attached through independent interfaces;
-no other iiSDK module is a dependency. Materials and their spatial regions
+the CMake package uses iiSDKCore Contracts and no other iiSDK module. Materials and their spatial regions
 are separate. Reference mass, center of mass, and centroidal inertia are
 integrated over the piecewise-uniform tetrahedra, while particle inertia is
 reported separately as a point-mass approximation. A material-only snapshot
@@ -39,3 +41,10 @@ boundaries, and the integration example.
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+---
+수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.

@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "dc7c206e2cb0864cf9c0589f0b60b4e8c64a0e60ee4b6acfa501560559c97f00",
-    "bytes": 20710,
-    "line_count": 292,
+    "sha256": "707ea51cb28bbe7893d72f836db070039dbbaa88dfe36df3204931dc4cdbc29f",
+    "bytes": 21195,
+    "line_count": 306,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -81,11 +81,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000009",
       "kind": "paragraph",
       "start_line": 13,
       "end_line": 19,
-      "raw": "[`iiGPU`](iiGPU/README.md) provides Qt-free C++23 native GPU buffers, compute\npipelines, command lists, explicit barriers and observable submission completion.\nMetal and Vulkan share this contract; the optional `iiGPU::Runtime` target\nobserves completion using a scheduler supplied by the application. Applications\nmay compose it with iiSDKCore's EventLoop. Applications compose iiDecision's\nGPU evidence adapter with iiGPU independently. See\n[the GPU ownership boundary](docs/Architecture/GPU.md).\n"
+      "raw": "[`iiGPU`](iiGPU/README.md) provides Qt-free C++23 native GPU buffers, compute\npipelines, command lists, explicit barriers and observable submission completion.\nMetal and Vulkan share this contract; the optional `iiGPU::Runtime` target\nobserves completion using a scheduler supplied by the application. Applications\nmay compose it with iiSDKCore's EventLoop. Applications compose iiDecision's\nGPU evidence adapter with iiGPU independently. See\n[the GPU ownership boundary](docs/Architecture/GPU.md).\n",
+      "id": "b000009"
     },
     {
       "id": "b000010",
@@ -193,11 +193,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000025",
       "kind": "paragraph",
       "start_line": 54,
       "end_line": 60,
-      "raw": "SDK modules are being migrated to independently built packages. Applications\ncompose them through caller-owned interfaces and link each selected module\ndirectly; the transition and remaining dependency audit are documented in\n[SDK independence](docs/Architecture/SDKIndependence.md).\nSeparate authored `include/` trees are prohibited; public include names and\ninstalled package layouts remain compatible. See [the source layout contract](docs/Architecture/HeaderLayout.md)\nand run `python3 -B tests/test_source_header_layout.py` from this directory.\n"
+      "raw": "SDK modules are being migrated to independently built packages. Applications\ncompose them through caller-owned interfaces and link each selected module\ndirectly; the transition and remaining dependency audit are documented in\n[SDK independence](docs/Architecture/SDKIndependence.md).\nSeparate authored `include/` trees are prohibited; public include names and\ninstalled package layouts remain compatible. See [the source layout contract](docs/Architecture/HeaderLayout.md)\nand run `python3 -B tests/test_source_header_layout.py` from this directory.\n",
+      "id": "b000025"
     },
     {
       "id": "b000026",
@@ -333,11 +333,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000045",
       "kind": "paragraph",
       "start_line": 126,
       "end_line": 132,
-      "raw": "[`iiPaintEngine::BrushTools`](iiPaintEngine/README.md) is the C++23 brush authoring layer above\niiPaintEngine. It defines 22 controls and their tool availability, whole-gesture\nsize taper, bounded post correction, generated bristle tips and final pixel tiles.\nThe lower engine and canvas document keep their streaming/pixel contracts. It is\nan optional component in the iiPaintEngine repository; the legacy iiBrushTools\npackage name remains available as a compatibility alias.\nSee [the authoring boundary and delivery contract](docs/Guides/BRUSH_AUTHORING.md).\n"
+      "raw": "[`iiPaintEngine::BrushTools`](iiPaintEngine/README.md) is the C++23 brush authoring layer above\niiPaintEngine. It defines 22 controls and their tool availability, whole-gesture\nsize taper, bounded post correction, generated bristle tips and final pixel tiles.\nThe lower engine and canvas document keep their streaming/pixel contracts. It is\nan optional component in the iiPaintEngine repository; the legacy iiBrushTools\npackage name remains available as a compatibility alias.\nSee [the authoring boundary and delivery contract](docs/Guides/BRUSH_AUTHORING.md).\n",
+      "id": "b000045"
     },
     {
       "id": "b000046",
@@ -347,11 +347,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000047",
       "kind": "paragraph",
       "start_line": 134,
       "end_line": 135,
-      "raw": "The [module consolidation guide](docs/Architecture/ModuleConsolidation.md) records component\nownership, compatibility aliases, remaining overlap and validation boundaries.\n"
+      "raw": "The [module consolidation guide](docs/Architecture/ModuleConsolidation.md) records component\nownership, compatibility aliases, remaining overlap and validation boundaries.\n",
+      "id": "b000047"
     },
     {
       "id": "b000048",
@@ -681,44 +681,72 @@
       "id": "b000092",
       "kind": "paragraph",
       "start_line": 212,
-      "end_line": 214,
-      "raw": "The original code and documentation in this repository are licensed under the\n[Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model\nweights retain their respective licenses.\n"
+      "end_line": 216,
+      "raw": "The SDK tree in this repository is licensed under the\n[Apache License, Version 2.0](LICENSE) (SPDX `Apache-2.0`).\nThe copyright notice is `Copyright (c) 2026 iisacc`. Attribution for this\ndistribution is in [NOTICE](NOTICE). The Korean statement of the same policy\nis [docs/License.md](docs/License.md).\n"
     },
     {
       "id": "b000093",
       "kind": "blank",
-      "start_line": 215,
-      "end_line": 215,
+      "start_line": 217,
+      "end_line": 217,
       "raw": "\n"
     },
     {
-      "id": "b000094",
-      "kind": "html",
-      "start_line": 216,
-      "end_line": 216,
-      "raw": "<!-- workspace-docs:readme:start -->\n"
+      "kind": "paragraph",
+      "start_line": 218,
+      "end_line": 218,
+      "raw": "Each product is governed by its own license documentation.\n",
+      "id": "b000094"
     },
     {
       "id": "b000095",
+      "kind": "blank",
+      "start_line": 219,
+      "end_line": 219,
+      "raw": "\n"
+    },
+    {
+      "id": "b000096",
+      "kind": "paragraph",
+      "start_line": 220,
+      "end_line": 221,
+      "raw": "Third-party and vendored code, libraries, fonts, tools, and model weights\nkeep their original licenses.\n"
+    },
+    {
+      "id": "b000097",
+      "kind": "blank",
+      "start_line": 222,
+      "end_line": 222,
+      "raw": "\n"
+    },
+    {
+      "id": "b000098",
+      "kind": "html",
+      "start_line": 223,
+      "end_line": 223,
+      "raw": "<!-- workspace-docs:readme:start -->\n"
+    },
+    {
+      "id": "b000099",
       "kind": "heading",
-      "start_line": 217,
-      "end_line": 217,
+      "start_line": 224,
+      "end_line": 224,
       "raw": "## Documentation entry points\n",
       "level": 2,
       "title": "Documentation entry points"
     },
     {
-      "id": "b000096",
+      "id": "b000100",
       "kind": "blank",
-      "start_line": 218,
-      "end_line": 218,
+      "start_line": 225,
+      "end_line": 225,
       "raw": "\n"
     },
     {
-      "id": "b000097",
+      "id": "b000101",
       "kind": "list",
-      "start_line": 219,
-      "end_line": 222,
+      "start_line": 226,
+      "end_line": 229,
       "raw": "- Human overview: this English `README.md`.\n- Agent instructions: [AGENT.md](AGENT.md).\n- Human documentation: [documentation index](docs/README.md).\n- Structured agent documentation: [agent index](docs/agent-index.json).\n",
       "items": [
         {
@@ -744,32 +772,32 @@
       ]
     },
     {
-      "id": "b000098",
+      "id": "b000102",
       "kind": "blank",
-      "start_line": 223,
-      "end_line": 223,
+      "start_line": 230,
+      "end_line": 230,
       "raw": "\n"
     },
     {
-      "id": "b000099",
+      "id": "b000103",
       "kind": "heading",
-      "start_line": 224,
-      "end_line": 224,
+      "start_line": 231,
+      "end_line": 231,
       "raw": "### Child projects\n",
       "level": 3,
       "title": "Child projects"
     },
     {
-      "id": "b000100",
+      "id": "b000104",
       "kind": "blank",
-      "start_line": 225,
-      "end_line": 225,
+      "start_line": 232,
+      "end_line": 232,
       "raw": "\n"
     },
     {
       "kind": "list",
-      "start_line": 226,
-      "end_line": 287,
+      "start_line": 233,
+      "end_line": 294,
       "raw": "- [`SDK/Flamewall`](Flamewall/README.md)\n- [`SDK/.Deprecated/LVRS`](.Deprecated/LVRS/README.md)\n- [`SDK/.Deprecated/LVRS-Svelte`](.Deprecated/LVRS-Svelte/README.md)\n- [`SDK/LVUI`](LVUI/README.md)\n- [`SDK/Silentlocked`](Silentlocked/README.md)\n- [`SDK/Windows`](Windows/README.md)\n- [`SDK/ii3DGen`](ii3DGen/README.md)\n- [`SDK/ii3DPrinting`](ii3DPrinting/README.md)\n- [`SDK/ii3DRender`](ii3DRender/README.md)\n- [`SDK/ii3DScene`](ii3DScene/README.md)\n- [`SDK/iiAccountManager`](iiAccountManager/README.md)\n- [`SDK/iiActorObject`](iiActorObject/README.md)\n- [`SDK/iiAudioGen`](iiAudioGen/README.md)\n- [`SDK/iiAudioProcessing`](iiAudioProcessing/README.md)\n- [`SDK/iiAutomation`](iiAutomation/README.md)\n- [`SDK/iiCSMIDI`](iiCSMIDI/README.md)\n- [`SDK/iiCalendarIntegration`](iiCalendarIntegration/README.md)\n- [`SDK/iiCameraIntegration`](iiCameraIntegration/README.md)\n- [`SDK/iiColorManager`](iiColorManager/README.md)\n- [`SDK/iiCommandRegistry`](iiCommandRegistry/README.md)\n- [`SDK/iiCompression`](iiCompression/README.md)\n- [`SDK/iiComputerHistory`](iiComputerHistory/README.md)\n- [`SDK/iiComputerUse`](iiComputerUse/README.md)\n- [`SDK/iiDecision`](iiDecision/README.md)\n- [`SDK/iiDeviceMultimedia`](iiDeviceMultimedia/README.md)\n- [`SDK/iiDocumentSession`](iiDocumentSession/README.md)\n- [`SDK/iiDocumentVariables`](iiDocumentVariables/README.md)\n- [`SDK/iiFileProvider`](iiFileProvider/README.md)\n- [`SDK/iiGPU`](iiGPU/README.md)\n- [`SDK/iiGUI`](iiGUI/README.md)\n- [`SDK/iiGeneralDocument`](iiGeneralDocument/README.md)\n- [`SDK/iiGlobalSearch`](iiGlobalSearch/README.md)\n- [`SDK/iiGraphicAdjust`](iiGraphicAdjust/README.md)\n- [`SDK/iiJson`](iiJson/README.md)\n- [`SDK/iiLicenseManager`](iiLicenseManager/README.md)\n- [`SDK/iiLocalDiffusion`](iiLocalDiffusion/README.md)\n- [`SDK/iiLocalLLM`](iiLocalLLM/README.md)\n- [`SDK/iiMultimodalAgent`](iiMultimodalAgent/README.md)\n- [`SDK/iiNetwork`](iiNetwork/README.md)\n- [`SDK/iiPBRMaterial`](iiPBRMaterial/README.md)\n- [`SDK/iiPaintEngine`](iiPaintEngine/README.md)\n- [`SDK/iiPhotoLibrary`](iiPhotoLibrary/README.md)\n- [`SDK/iiPresetManager`](iiPresetManager/README.md)\n- [`SDK/iiPrint`](iiPrint/README.md)\n- [`SDK/iiSDKBuilder`](iiSDKBuilder/README.md)\n- [`SDK/iiSDKCore`](iiSDKCore/README.md)\n- [`SDK/iiSharedCanvas`](iiSharedCanvas/README.md)\n- [`SDK/iiSocialIntegration`](iiSocialIntegration/README.md)\n- [`SDK/iiSocietyContainer`](iiSocietyContainer/README.md)\n- [`SDK/iiSocietyHelper`](iiSocietyHelper/README.md)\n- [`SDK/iiSpeechRecognition`](iiSpeechRecognition/README.md)\n- [`SDK/iiTextServices`](iiTextServices/README.md)\n- [`SDK/iiTimelineRender`](iiTimelineRender/README.md)\n- [`SDK/iiUpdateManager`](iiUpdateManager/README.md)\n- [`SDK/iiVirtualizer`](iiVirtualizer/README.md)\n- [`SDK/iiVisualCodec`](iiVisualCodec/README.md)\n- [`SDK/iiVoiceOver`](iiVoiceOver/README.md)\n- [`SDK/iiVolumetricSolidMesh`](iiVolumetricSolidMesh/README.md)\n- [`SDK/iiWebServer`](iiWebServer/README.md)\n- [`SDK/iiWhatsNew`](iiWhatsNew/README.md)\n- [`SDK/iiXml`](iiXml/README.md)\n- [`SDK/iiProjectManager`](iiProjectManager/README.md)\n",
       "items": [
         {
@@ -1083,28 +1111,86 @@
           "checked": null
         }
       ],
-      "id": "b000101"
+      "id": "b000105"
     },
     {
-      "id": "b000102",
+      "id": "b000106",
       "kind": "html",
-      "start_line": 288,
-      "end_line": 288,
+      "start_line": 295,
+      "end_line": 295,
       "raw": "<!-- workspace-docs:readme:end -->\n"
     },
     {
-      "id": "b000103",
+      "id": "b000107",
       "kind": "blank",
-      "start_line": 289,
-      "end_line": 289,
+      "start_line": 296,
+      "end_line": 296,
       "raw": "\n"
     },
     {
-      "id": "b000104",
+      "id": "b000108",
       "kind": "paragraph",
-      "start_line": 290,
-      "end_line": 292,
+      "start_line": 297,
+      "end_line": 299,
       "raw": "[`iiSystemHardware`](iiSystemHardware/README.md) provides explicit native driver\ndiscovery, device-control sessions, firmware and register access. It is\nindependent of the device-multimedia module and the Core runtime.\n"
+    },
+    {
+      "id": "b000109",
+      "kind": "blank",
+      "start_line": 300,
+      "end_line": 300,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 301,
+      "end_line": 301,
+      "raw": "---\n",
+      "id": "b000110"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 302,
+      "end_line": 302,
+      "raw": "수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리\n",
+      "id": "b000111"
+    },
+    {
+      "id": "b000112",
+      "kind": "blank",
+      "start_line": 303,
+      "end_line": 303,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 304,
+      "end_line": 304,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000113"
+    },
+    {
+      "id": "b000114",
+      "kind": "blank",
+      "start_line": 305,
+      "end_line": 305,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 306,
+      "end_line": 306,
+      "raw": "- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.",
+          "checked": null
+        }
+      ],
+      "id": "b000115"
     }
   ],
   "outline": [
@@ -1157,20 +1243,28 @@
       "start_line": 208
     },
     {
-      "block_id": "b000095",
+      "block_id": "b000099",
       "parent_id": "b000003",
       "level": 2,
       "title": "Documentation entry points",
       "anchor": "documentation-entry-points",
-      "start_line": 217
+      "start_line": 224
     },
     {
-      "block_id": "b000099",
-      "parent_id": "b000095",
+      "block_id": "b000103",
+      "parent_id": "b000099",
       "level": 3,
       "title": "Child projects",
       "anchor": "child-projects",
-      "start_line": 224
+      "start_line": 231
+    },
+    {
+      "block_id": "b000113",
+      "parent_id": "b000003",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 304
     }
   ],
   "indexes": {
@@ -1492,472 +1586,486 @@
       },
       {
         "block_id": "b000092",
-        "label": "Apache License 2.0",
+        "label": "Apache License, Version 2.0",
         "target": "LICENSE",
         "kind": "relative",
         "line": 213
       },
       {
-        "block_id": "b000097",
+        "block_id": "b000092",
+        "label": "NOTICE",
+        "target": "NOTICE",
+        "kind": "relative",
+        "line": 215
+      },
+      {
+        "block_id": "b000092",
+        "label": "docs/License.md",
+        "target": "docs/License.md",
+        "kind": "relative",
+        "line": 216
+      },
+      {
+        "block_id": "b000101",
         "label": "AGENT.md",
         "target": "AGENT.md",
-        "kind": "relative",
-        "line": 220
-      },
-      {
-        "block_id": "b000097",
-        "label": "documentation index",
-        "target": "docs/README.md",
-        "kind": "relative",
-        "line": 221
-      },
-      {
-        "block_id": "b000097",
-        "label": "agent index",
-        "target": "docs/agent-index.json",
-        "kind": "relative",
-        "line": 222
-      },
-      {
-        "block_id": "b000101",
-        "label": "`SDK/Flamewall`",
-        "target": "Flamewall/README.md",
-        "kind": "relative",
-        "line": 226
-      },
-      {
-        "block_id": "b000101",
-        "label": "`SDK/.Deprecated/LVRS`",
-        "target": ".Deprecated/LVRS/README.md",
         "kind": "relative",
         "line": 227
       },
       {
         "block_id": "b000101",
-        "label": "`SDK/.Deprecated/LVRS-Svelte`",
-        "target": ".Deprecated/LVRS-Svelte/README.md",
+        "label": "documentation index",
+        "target": "docs/README.md",
         "kind": "relative",
         "line": 228
       },
       {
         "block_id": "b000101",
-        "label": "`SDK/LVUI`",
-        "target": "LVUI/README.md",
+        "label": "agent index",
+        "target": "docs/agent-index.json",
         "kind": "relative",
         "line": 229
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/Silentlocked`",
-        "target": "Silentlocked/README.md",
-        "kind": "relative",
-        "line": 230
-      },
-      {
-        "block_id": "b000101",
-        "label": "`SDK/Windows`",
-        "target": "Windows/README.md",
-        "kind": "relative",
-        "line": 231
-      },
-      {
-        "block_id": "b000101",
-        "label": "`SDK/ii3DGen`",
-        "target": "ii3DGen/README.md",
-        "kind": "relative",
-        "line": 232
-      },
-      {
-        "block_id": "b000101",
-        "label": "`SDK/ii3DPrinting`",
-        "target": "ii3DPrinting/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/Flamewall`",
+        "target": "Flamewall/README.md",
         "kind": "relative",
         "line": 233
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/ii3DRender`",
-        "target": "ii3DRender/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/.Deprecated/LVRS`",
+        "target": ".Deprecated/LVRS/README.md",
         "kind": "relative",
         "line": 234
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/ii3DScene`",
-        "target": "ii3DScene/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/.Deprecated/LVRS-Svelte`",
+        "target": ".Deprecated/LVRS-Svelte/README.md",
         "kind": "relative",
         "line": 235
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiAccountManager`",
-        "target": "iiAccountManager/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/LVUI`",
+        "target": "LVUI/README.md",
         "kind": "relative",
         "line": 236
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiActorObject`",
-        "target": "iiActorObject/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/Silentlocked`",
+        "target": "Silentlocked/README.md",
         "kind": "relative",
         "line": 237
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiAudioGen`",
-        "target": "iiAudioGen/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/Windows`",
+        "target": "Windows/README.md",
         "kind": "relative",
         "line": 238
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiAudioProcessing`",
-        "target": "iiAudioProcessing/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/ii3DGen`",
+        "target": "ii3DGen/README.md",
         "kind": "relative",
         "line": 239
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiAutomation`",
-        "target": "iiAutomation/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/ii3DPrinting`",
+        "target": "ii3DPrinting/README.md",
         "kind": "relative",
         "line": 240
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiCSMIDI`",
-        "target": "iiCSMIDI/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/ii3DRender`",
+        "target": "ii3DRender/README.md",
         "kind": "relative",
         "line": 241
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiCalendarIntegration`",
-        "target": "iiCalendarIntegration/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/ii3DScene`",
+        "target": "ii3DScene/README.md",
         "kind": "relative",
         "line": 242
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiCameraIntegration`",
-        "target": "iiCameraIntegration/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiAccountManager`",
+        "target": "iiAccountManager/README.md",
         "kind": "relative",
         "line": 243
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiColorManager`",
-        "target": "iiColorManager/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiActorObject`",
+        "target": "iiActorObject/README.md",
         "kind": "relative",
         "line": 244
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiCommandRegistry`",
-        "target": "iiCommandRegistry/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiAudioGen`",
+        "target": "iiAudioGen/README.md",
         "kind": "relative",
         "line": 245
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiCompression`",
-        "target": "iiCompression/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiAudioProcessing`",
+        "target": "iiAudioProcessing/README.md",
         "kind": "relative",
         "line": 246
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiComputerHistory`",
-        "target": "iiComputerHistory/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiAutomation`",
+        "target": "iiAutomation/README.md",
         "kind": "relative",
         "line": 247
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiComputerUse`",
-        "target": "iiComputerUse/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiCSMIDI`",
+        "target": "iiCSMIDI/README.md",
         "kind": "relative",
         "line": 248
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiDecision`",
-        "target": "iiDecision/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiCalendarIntegration`",
+        "target": "iiCalendarIntegration/README.md",
         "kind": "relative",
         "line": 249
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiDeviceMultimedia`",
-        "target": "iiDeviceMultimedia/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiCameraIntegration`",
+        "target": "iiCameraIntegration/README.md",
         "kind": "relative",
         "line": 250
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiDocumentSession`",
-        "target": "iiDocumentSession/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiColorManager`",
+        "target": "iiColorManager/README.md",
         "kind": "relative",
         "line": 251
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiDocumentVariables`",
-        "target": "iiDocumentVariables/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiCommandRegistry`",
+        "target": "iiCommandRegistry/README.md",
         "kind": "relative",
         "line": 252
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiFileProvider`",
-        "target": "iiFileProvider/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiCompression`",
+        "target": "iiCompression/README.md",
         "kind": "relative",
         "line": 253
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiGPU`",
-        "target": "iiGPU/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiComputerHistory`",
+        "target": "iiComputerHistory/README.md",
         "kind": "relative",
         "line": 254
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiGUI`",
-        "target": "iiGUI/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiComputerUse`",
+        "target": "iiComputerUse/README.md",
         "kind": "relative",
         "line": 255
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiGeneralDocument`",
-        "target": "iiGeneralDocument/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiDecision`",
+        "target": "iiDecision/README.md",
         "kind": "relative",
         "line": 256
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiGlobalSearch`",
-        "target": "iiGlobalSearch/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiDeviceMultimedia`",
+        "target": "iiDeviceMultimedia/README.md",
         "kind": "relative",
         "line": 257
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiGraphicAdjust`",
-        "target": "iiGraphicAdjust/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiDocumentSession`",
+        "target": "iiDocumentSession/README.md",
         "kind": "relative",
         "line": 258
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiJson`",
-        "target": "iiJson/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiDocumentVariables`",
+        "target": "iiDocumentVariables/README.md",
         "kind": "relative",
         "line": 259
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiLicenseManager`",
-        "target": "iiLicenseManager/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiFileProvider`",
+        "target": "iiFileProvider/README.md",
         "kind": "relative",
         "line": 260
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiLocalDiffusion`",
-        "target": "iiLocalDiffusion/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiGPU`",
+        "target": "iiGPU/README.md",
         "kind": "relative",
         "line": 261
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiLocalLLM`",
-        "target": "iiLocalLLM/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiGUI`",
+        "target": "iiGUI/README.md",
         "kind": "relative",
         "line": 262
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiMultimodalAgent`",
-        "target": "iiMultimodalAgent/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiGeneralDocument`",
+        "target": "iiGeneralDocument/README.md",
         "kind": "relative",
         "line": 263
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiNetwork`",
-        "target": "iiNetwork/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiGlobalSearch`",
+        "target": "iiGlobalSearch/README.md",
         "kind": "relative",
         "line": 264
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiPBRMaterial`",
-        "target": "iiPBRMaterial/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiGraphicAdjust`",
+        "target": "iiGraphicAdjust/README.md",
         "kind": "relative",
         "line": 265
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiPaintEngine`",
-        "target": "iiPaintEngine/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiJson`",
+        "target": "iiJson/README.md",
         "kind": "relative",
         "line": 266
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiPhotoLibrary`",
-        "target": "iiPhotoLibrary/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiLicenseManager`",
+        "target": "iiLicenseManager/README.md",
         "kind": "relative",
         "line": 267
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiPresetManager`",
-        "target": "iiPresetManager/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiLocalDiffusion`",
+        "target": "iiLocalDiffusion/README.md",
         "kind": "relative",
         "line": 268
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiPrint`",
-        "target": "iiPrint/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiLocalLLM`",
+        "target": "iiLocalLLM/README.md",
         "kind": "relative",
         "line": 269
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiSDKBuilder`",
-        "target": "iiSDKBuilder/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiMultimodalAgent`",
+        "target": "iiMultimodalAgent/README.md",
         "kind": "relative",
         "line": 270
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiSDKCore`",
-        "target": "iiSDKCore/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiNetwork`",
+        "target": "iiNetwork/README.md",
         "kind": "relative",
         "line": 271
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiSharedCanvas`",
-        "target": "iiSharedCanvas/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiPBRMaterial`",
+        "target": "iiPBRMaterial/README.md",
         "kind": "relative",
         "line": 272
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiSocialIntegration`",
-        "target": "iiSocialIntegration/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiPaintEngine`",
+        "target": "iiPaintEngine/README.md",
         "kind": "relative",
         "line": 273
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiSocietyContainer`",
-        "target": "iiSocietyContainer/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiPhotoLibrary`",
+        "target": "iiPhotoLibrary/README.md",
         "kind": "relative",
         "line": 274
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiSocietyHelper`",
-        "target": "iiSocietyHelper/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiPresetManager`",
+        "target": "iiPresetManager/README.md",
         "kind": "relative",
         "line": 275
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiSpeechRecognition`",
-        "target": "iiSpeechRecognition/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiPrint`",
+        "target": "iiPrint/README.md",
         "kind": "relative",
         "line": 276
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiTextServices`",
-        "target": "iiTextServices/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiSDKBuilder`",
+        "target": "iiSDKBuilder/README.md",
         "kind": "relative",
         "line": 277
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiTimelineRender`",
-        "target": "iiTimelineRender/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiSDKCore`",
+        "target": "iiSDKCore/README.md",
         "kind": "relative",
         "line": 278
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiUpdateManager`",
-        "target": "iiUpdateManager/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiSharedCanvas`",
+        "target": "iiSharedCanvas/README.md",
         "kind": "relative",
         "line": 279
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiVirtualizer`",
-        "target": "iiVirtualizer/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiSocialIntegration`",
+        "target": "iiSocialIntegration/README.md",
         "kind": "relative",
         "line": 280
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiVisualCodec`",
-        "target": "iiVisualCodec/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiSocietyContainer`",
+        "target": "iiSocietyContainer/README.md",
         "kind": "relative",
         "line": 281
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiVoiceOver`",
-        "target": "iiVoiceOver/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiSocietyHelper`",
+        "target": "iiSocietyHelper/README.md",
         "kind": "relative",
         "line": 282
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiVolumetricSolidMesh`",
-        "target": "iiVolumetricSolidMesh/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiSpeechRecognition`",
+        "target": "iiSpeechRecognition/README.md",
         "kind": "relative",
         "line": 283
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiWebServer`",
-        "target": "iiWebServer/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiTextServices`",
+        "target": "iiTextServices/README.md",
         "kind": "relative",
         "line": 284
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiWhatsNew`",
-        "target": "iiWhatsNew/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiTimelineRender`",
+        "target": "iiTimelineRender/README.md",
         "kind": "relative",
         "line": 285
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiXml`",
-        "target": "iiXml/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiUpdateManager`",
+        "target": "iiUpdateManager/README.md",
         "kind": "relative",
         "line": 286
       },
       {
-        "block_id": "b000101",
-        "label": "`SDK/iiProjectManager`",
-        "target": "iiProjectManager/README.md",
+        "block_id": "b000105",
+        "label": "`SDK/iiVirtualizer`",
+        "target": "iiVirtualizer/README.md",
         "kind": "relative",
         "line": 287
       },
       {
-        "block_id": "b000104",
+        "block_id": "b000105",
+        "label": "`SDK/iiVisualCodec`",
+        "target": "iiVisualCodec/README.md",
+        "kind": "relative",
+        "line": 288
+      },
+      {
+        "block_id": "b000105",
+        "label": "`SDK/iiVoiceOver`",
+        "target": "iiVoiceOver/README.md",
+        "kind": "relative",
+        "line": 289
+      },
+      {
+        "block_id": "b000105",
+        "label": "`SDK/iiVolumetricSolidMesh`",
+        "target": "iiVolumetricSolidMesh/README.md",
+        "kind": "relative",
+        "line": 290
+      },
+      {
+        "block_id": "b000105",
+        "label": "`SDK/iiWebServer`",
+        "target": "iiWebServer/README.md",
+        "kind": "relative",
+        "line": 291
+      },
+      {
+        "block_id": "b000105",
+        "label": "`SDK/iiWhatsNew`",
+        "target": "iiWhatsNew/README.md",
+        "kind": "relative",
+        "line": 292
+      },
+      {
+        "block_id": "b000105",
+        "label": "`SDK/iiXml`",
+        "target": "iiXml/README.md",
+        "kind": "relative",
+        "line": 293
+      },
+      {
+        "block_id": "b000105",
+        "label": "`SDK/iiProjectManager`",
+        "target": "iiProjectManager/README.md",
+        "kind": "relative",
+        "line": 294
+      },
+      {
+        "block_id": "b000108",
         "label": "`iiSystemHardware`",
         "target": "iiSystemHardware/README.md",
         "kind": "relative",
-        "line": 290
+        "line": 297
       }
     ],
     "tables": []

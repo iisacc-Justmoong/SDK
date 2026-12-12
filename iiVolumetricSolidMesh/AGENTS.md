@@ -3,7 +3,7 @@
 - CAD 원본, 사면체 메시, 입자 가중치, 시뮬레이션 상태를 분리한다. API와 단위 및 검증 범위는 `docs/architecture.md`를 따른다.
 - 내장 CAD 경로는 파라미터 상자뿐이다. 임의 CAD 테트라화와 FEM/MPM 해석기는 앱이 인터페이스로 공급하며 실제 해석이 구현된 것으로 간주하지 않는다.
 - 외부 테트라 메시의 전역적인 중첩·체적 커버리지는 검사하지 않는다. 입력 제공자가 정합 비중첩 체적을 보장해야 한다.
-- 다른 iiSDK 모듈을 직접 링크하지 않고 앱이 별도로 결합한다. 파일 생성·저장은 앱의 iiFileProvider 경계를 따른다.
+- 공통 iiSDKCore Contracts 외의 iiSDK 모듈은 직접 링크하지 않고 앱이 별도로 결합한다. 파일 생성·저장은 앱의 iiFileProvider 경계를 따른다.
 
 <!-- workspace-docs:agent:start -->
 ## 문서 구조와 에이전트 탐색
@@ -22,3 +22,10 @@ Workspace에서 이 프로젝트의 문서를 갱신하는 명령은 다음과 �
 python3 ../../Engineering/WorkspaceDocumentation/App/workspace_docs.py --workspace ../.. sync --project SDK/iiVolumetricSolidMesh
 ```
 <!-- workspace-docs:agent:end -->
+
+---
+수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.

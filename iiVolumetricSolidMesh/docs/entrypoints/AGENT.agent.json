@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "AGENT.md",
-    "sha256": "040ae4f972f74f8bc1a4864a1383f8ae413a5fe4c7739904c4e95ad37584c6b0",
-    "bytes": 2177,
-    "line_count": 24,
+    "sha256": "67d6f2caf2baa0b77716de2ed6c714bfce9118b1edf33be394ed94022c67f7ce",
+    "bytes": 2424,
+    "line_count": 31,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -39,11 +39,10 @@
       "raw": "\n"
     },
     {
-      "id": "b000003",
       "kind": "list",
       "start_line": 3,
       "end_line": 6,
-      "raw": "- CAD 원본, 사면체 메시, 입자 가중치, 시뮬레이션 상태를 분리한다. API와 단위 및 검증 범위는 `docs/architecture.md`를 따른다.\n- 내장 CAD 경로는 파라미터 상자뿐이다. 임의 CAD 테트라화와 FEM/MPM 해석기는 앱이 인터페이스로 공급하며 실제 해석이 구현된 것으로 간주하지 않는다.\n- 외부 테트라 메시의 전역적인 중첩·체적 커버리지는 검사하지 않는다. 입력 제공자가 정합 비중첩 체적을 보장해야 한다.\n- 다른 iiSDK 모듈을 직접 링크하지 않고 앱이 별도로 결합한다. 파일 생성·저장은 앱의 iiFileProvider 경계를 따른다.\n",
+      "raw": "- CAD 원본, 사면체 메시, 입자 가중치, 시뮬레이션 상태를 분리한다. API와 단위 및 검증 범위는 `docs/architecture.md`를 따른다.\n- 내장 CAD 경로는 파라미터 상자뿐이다. 임의 CAD 테트라화와 FEM/MPM 해석기는 앱이 인터페이스로 공급하며 실제 해석이 구현된 것으로 간주하지 않는다.\n- 외부 테트라 메시의 전역적인 중첩·체적 커버리지는 검사하지 않는다. 입력 제공자가 정합 비중첩 체적을 보장해야 한다.\n- 공통 iiSDKCore Contracts 외의 iiSDK 모듈은 직접 링크하지 않고 앱이 별도로 결합한다. 파일 생성·저장은 앱의 iiFileProvider 경계를 따른다.\n",
       "items": [
         {
           "marker": "-",
@@ -62,10 +61,11 @@
         },
         {
           "marker": "-",
-          "text": "다른 iiSDK 모듈을 직접 링크하지 않고 앱이 별도로 결합한다. 파일 생성·저장은 앱의 iiFileProvider 경계를 따른다.",
+          "text": "공통 iiSDKCore Contracts 외의 iiSDK 모듈은 직접 링크하지 않고 앱이 별도로 결합한다. 파일 생성·저장은 앱의 iiFileProvider 경계를 따른다.",
           "checked": null
         }
-      ]
+      ],
+      "id": "b000003"
     },
     {
       "id": "b000004",
@@ -178,6 +178,64 @@
       "start_line": 24,
       "end_line": 24,
       "raw": "<!-- workspace-docs:agent:end -->\n"
+    },
+    {
+      "id": "b000014",
+      "kind": "blank",
+      "start_line": 25,
+      "end_line": 25,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 26,
+      "end_line": 26,
+      "raw": "---\n",
+      "id": "b000015"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 27,
+      "end_line": 27,
+      "raw": "수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리\n",
+      "id": "b000016"
+    },
+    {
+      "id": "b000017",
+      "kind": "blank",
+      "start_line": 28,
+      "end_line": 28,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 29,
+      "end_line": 29,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000018"
+    },
+    {
+      "id": "b000019",
+      "kind": "blank",
+      "start_line": 30,
+      "end_line": 30,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 31,
+      "end_line": 31,
+      "raw": "- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.",
+          "checked": null
+        }
+      ],
+      "id": "b000020"
     }
   ],
   "outline": [
@@ -196,6 +254,14 @@
       "title": "문서 구조와 에이전트 탐색",
       "anchor": "문서-구조와-에이전트-탐색",
       "start_line": 9
+    },
+    {
+      "block_id": "b000018",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 29
     }
   ],
   "indexes": {
@@ -220,6 +286,20 @@
         "text": "- JSON의 규칙 후보는 검색용 어휘 일치 결과이다. 과거 기록·예제·실패 상태를 현재 지시나 검증 완료로 자동 해석하지 않는다.",
         "basis": "lexical_match",
         "context": "list"
+      },
+      {
+        "block_id": "b000008",
+        "line": 15,
+        "text": "- 기존 프로젝트별 규칙, 동결된 증거, 라이선스, 외부 원본, 사용자 데이터와 다른 작업의 변경을 보존한다.",
+        "basis": "lexical_match",
+        "context": "list"
+      },
+      {
+        "block_id": "b000008",
+        "line": 17,
+        "text": "- 문서를 수정하면 JSON 쌍·색인을 함께 갱신하고 검증한다. 기존 소스 변경에 대한 빌드·테스트 규칙은 계속 따른다.",
+        "basis": "lexical_match",
+        "context": "list"
       }
     ],
     "commands": [
@@ -241,7 +321,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

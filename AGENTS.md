@@ -4,7 +4,7 @@
 
 ## SDK 간 독립성
 
-SDK 모듈은 다른 SDK 모듈을 찾거나 링크하거나 그 공개 타입에 의존하지 않는다.
+SDK 모듈은 공통 iiSDKCore 계약을 기반으로 하며, 다른 SDK 모듈은 직접 찾거나 링크하거나 그 공개 타입에 의존하지 않는다. iiSDKCore보다 하위인 모듈은 공통 기반 요구에서 제외한다.
 앱이 각 SDK를 별도로 소비하고 인터페이스·콜백으로 결합한다. 파일 생성의
 책임은 iiFileProvider에 남기고, 다른 SDK가 직접 의존하지 않도록 앱이 공급하는
 저장 인터페이스로 연결한다. CTest·GNUInstallDirs 같은 일반 CMake 기능은 허용한다.
@@ -52,6 +52,14 @@ ONNX와 ONNX Runtime은 전량 폐기한 기술이다. 제품과 SDK의 빌드, 
 GGUF, safetensors and other supported non-ONNX model formats are permitted.
 Format permission does not imply that every backend supports every architecture.
 
+## 라이선스
+
+이 저장소의 SDK 트리는 Apache License 2.0이다. 자사 모듈, 문서, 도구, 테스트가 포함된다. 저작권 표시는 `Copyright (c) 2026 iisacc`이고 고지는 루트 `NOTICE`에 있다. 사람용 한국어 설명은 [docs/License.md](docs/License.md)이다.
+
+제품의 라이선스는 해당 제품의 라이선스 문서에 따른다.
+
+제3자와 벤더 코드는 원래 라이선스를 유지한다. 문서 재편 중에도 그 라이선스와 외부 원본은 보존한다.
+
 <!-- workspace-docs:agent:start -->
 ## 문서 구조와 에이전트 탐색
 
@@ -69,3 +77,10 @@ Workspace에서 이 프로젝트의 문서를 갱신하는 명령은 다음과 �
 python3 ../Engineering/WorkspaceDocumentation/App/workspace_docs.py --workspace .. sync --project SDK
 ```
 <!-- workspace-docs:agent:end -->
+
+---
+수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.

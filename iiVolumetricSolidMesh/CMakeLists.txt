@@ -1,9 +1,11 @@
 cmake_minimum_required(VERSION 3.23)
 project(iiVolumetricSolidMesh VERSION 0.1.0 LANGUAGES CXX)
+set(iiVolumetricSolidMesh_SPDX_LICENSE "Apache-2.0")
 include(./cmake/ModuleImports.cmake)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 include(CTest)
+find_package(iiSDKCore 0.20 CONFIG REQUIRED COMPONENTS Contracts)
 option(BUILD_SHARED_LIBS "Build SDK libraries as shared libraries" ON)
 if(EMSCRIPTEN AND BUILD_SHARED_LIBS)
   set_property(GLOBAL PROPERTY TARGET_SUPPORTS_SHARED_LIBS TRUE)
@@ -11,6 +13,7 @@ endif()
 
 add_library(iiVolumetricSolidMesh src/VolumetricSolidMesh.cpp src/BoxCad.cpp)
 add_library(iiVolumetricSolidMesh::iiVolumetricSolidMesh ALIAS iiVolumetricSolidMesh)
+target_link_libraries(iiVolumetricSolidMesh PUBLIC iiSDKCore::Contracts)
 target_compile_features(iiVolumetricSolidMesh PUBLIC cxx_std_23)
 target_include_directories(iiVolumetricSolidMesh PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>

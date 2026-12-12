@@ -3,7 +3,7 @@
 - C++23의 공개 API를 사용한다. 헤더와 구현은 src/ 및 책임별 하위 디렉터리에 함께 둔다.
 - iiGPU는 GPU 장치·버퍼·컴퓨트 파이프라인·명령·동기화를 소유한다. 위젯, 윈도, 모델, 확률 계산은 상위 모듈이 소유한다.
 - WebGPU는 선택적 iiGPU::WebGPU 구성요소이며, 기존 iiWebGPU 공개 이름은 호환 대상으로 유지한다. Dawn은 resources/dawn 또는 명시된 대상별 패키지에서 가져온다.
-- iiGPU의 모든 구성요소는 다른 SDK 모듈을 참조하지 않는다. 선택적 iiGPU::Runtime은 호출자가 제공한 스케줄러로 완료를 관측한다. 애플리케이션이 Core EventLoop 등과 조합하고 필요한 라이브러리를 직접 링크한다.
+- iiGPU의 구성요소는 공통 iiSDKCore Contracts를 사용하고 그 외 SDK 모듈은 참조하지 않는다. 선택적 iiGPU::Runtime은 호출자가 제공한 스케줄러로 완료를 관측한다. 애플리케이션이 Core EventLoop 등과 조합하고 필요한 라이브러리를 직접 링크한다.
 - Dawn 준비 코드는 저장 계약을 인자로 받는다. Workspace 소비자 유틸리티가 iiFileProvider를 공급하며 리소스를 생성한다.
 - 공개 API에는 Qt 및 Metal·Vulkan의 헤더나 타입을 노출하지 않는다. 네이티브 접근 콜백은 빌린 핸들의 수명과 동기화를 호출자에게 명시한다.
 - CPU·소프트웨어 GPU를 하드웨어 실행으로 표시하지 않는다. 미지원 기능, 장치 손실, 예산 초과는 오류로 돌려준다.
@@ -29,3 +29,10 @@ Workspace에서 이 프로젝트의 문서를 갱신하는 명령은 다음과 �
 python3 ../../Engineering/WorkspaceDocumentation/App/workspace_docs.py --workspace ../.. sync --project SDK/iiGPU
 ```
 <!-- workspace-docs:agent:end -->
+
+---
+수정: Codex (GPT) · 2026-12-10 01:22 KST · 공통 SDK 계약과 라이선스 서술 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T01:22:00+09:00 | 공통 Core 계약과 문서 정합성 반영.
