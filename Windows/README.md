@@ -4,6 +4,11 @@
 The iiImageCodec module has been renamed to iiVisualCodec, and projects.json uses the new name. Historical verification and publication reports retain the name used on their recorded date. A complete Visual build requires separate LGPL FFmpeg and OpenUSD CMake/pkg-config installations; follow iiVisualCodec/docs/Packaging.md.
 Select the compiler using the absolute `cl.exe` path found in the development shell. After configuration, inspect the actual cache for Release mode, compiler, installation prefix, toolchain and include settings. If CMake resets requested arguments while changing compilers, reconfigure the same `build/` with `--fresh`; stop verification if any mismatch remains.
 
+The development shell selects UTF-8 for its current console so CMake and Ninja
+can track headers emitted by a localized MSVC compiler. This does not change
+the Windows system locale. Configure a fresh build after changing code pages;
+existing Ninja dependency databases cannot establish earlier header tracking.
+
 Build the active SDKs in `projects.json` in dependency order, run every registered execution check, and install into the user SDK prefix. Deprecated and Utility projects are excluded. Directories without source build definitions do not count as successful executions.
 
 The project inventory also includes the independent `iiCompression` and

@@ -10,11 +10,11 @@
   },
   "source": {
     "path": "docs/README.md",
-    "sha256": "5bb171f96ccbdb6d4607cab5832bb4906b01da0e9825ae16bfc20013999f1799",
-    "bytes": 5366,
-    "line_count": 73,
+    "sha256": "4af360842cfe0ed8014cf68a02d2043fe3c0860d45cda2997b5b0012b618eb3e",
+    "bytes": 5764,
+    "line_count": 78,
     "encoding": "utf-8",
-    "language": "en"
+    "language": "ko"
   },
   "document": {
     "title": "Windows Documentation",
@@ -55,11 +55,11 @@
       "raw": "\n"
     },
     {
+      "id": "b000005",
       "kind": "paragraph",
       "start_line": 5,
       "end_line": 14,
-      "raw": "The project inventory includes the independent `ii3DGen` and `iiJob` CMake\nprojects. A user's SDK directory can be absent on a first installation. The\nbuild driver uses the current Python interpreter and retains caller-supplied\nCMake search paths and `Qt6_DIR`. `VCPKG_ROOT` selects the x64 package prefix,\ntoolchain and verification fingerprint; set custom values after sourcing the\ndevelopment-shell helper, which initializes defaults. It forwards `DOKAN_ROOT` only for\niiSocietyContainer when provided; otherwise that project's own discovery and\nerrors apply. Existing test and installation failure conditions are unchanged.\nLVRS and LVRS-Svelte are archived under `SDK/.Deprecated/` and excluded from\nthe active Windows build procedure. Legacy LVRS view checks are opt-in.\n",
-      "id": "b000005"
+      "raw": "The project inventory includes the independent `ii3DGen` and `iiJob` CMake\nprojects. A user's SDK directory can be absent on a first installation. The\nbuild driver uses the current Python interpreter and retains caller-supplied\nCMake search paths and `Qt6_DIR`. `VCPKG_ROOT` selects the x64 package prefix,\ntoolchain and verification fingerprint; set custom values after sourcing the\ndevelopment-shell helper, which initializes defaults. It forwards `DOKAN_ROOT` only for\niiSocietyContainer when provided; otherwise that project's own discovery and\nerrors apply. Existing test and installation failure conditions are unchanged.\nLVRS and LVRS-Svelte are archived under `SDK/.Deprecated/` and excluded from\nthe active Windows build procedure. Legacy LVRS view checks are opt-in.\n"
     },
     {
       "id": "b000006",
@@ -69,148 +69,162 @@
       "raw": "\n"
     },
     {
+      "id": "b000007",
       "kind": "paragraph",
       "start_line": 16,
-      "end_line": 22,
-      "raw": "The default build inventory orders iiJson before iiActorObject and\niiAccountManager, iiJob before iiSocietyContainer, and iiColorManager before\nLVUI and iiGUI. These entries record dependencies already required by their\ncurrent configurations. iiAccountManager and iiPhotoLibrary require iiSDKCore\nfor their presentation components. Optional features can require additional packages.\n`iiSocialPublish` is a compatibility symlink to iiSocialIntegration and is\nbuilt through that canonical project rather than as a duplicate installation.\n",
-      "id": "b000007"
+      "end_line": 19,
+      "raw": "개발 셸은 현재 콘솔에서 UTF-8 코드 페이지를 사용하여 지역화된 MSVC의 헤더\n의존성을 CMake와 Ninja가 같은 인코딩으로 읽게 한다. Windows 시스템 로캘은\n변경하지 않는다. 코드 페이지 변경 전에 구성한 빌드는 새로 구성해야 하며,\n`tests/dev_environment_dependencies.ps1`은 실제 헤더 변경 후 재빌드를 검증한다.\n"
     },
     {
       "id": "b000008",
       "kind": "blank",
-      "start_line": 23,
-      "end_line": 23,
+      "start_line": 20,
+      "end_line": 20,
       "raw": "\n"
     },
     {
       "id": "b000009",
       "kind": "paragraph",
-      "start_line": 24,
-      "end_line": 29,
-      "raw": "The current Society monitoring configuration requires the separately built\niiFileProvider Core I/O adapter. In a complete run, its C++ consumer project\nis configured, built, tested and installed after iiFileProvider and iiSDKCore\nand before iiSocietyHelper. Failure blocks that consumer and its dependents.\nPartial runs that omit the adapter prerequisites continue to use whatever\nadapter installation the selected consumer can discover.\n"
+      "start_line": 21,
+      "end_line": 27,
+      "raw": "The default build inventory orders iiJson before iiActorObject and\niiAccountManager, iiJob before iiSocietyContainer, and iiColorManager before\nLVUI and iiGUI. These entries record dependencies already required by their\ncurrent configurations. iiAccountManager and iiPhotoLibrary require iiSDKCore\nfor their presentation components. Optional features can require additional packages.\n`iiSocialPublish` is a compatibility symlink to iiSocialIntegration and is\nbuilt through that canonical project rather than as a duplicate installation.\n"
     },
     {
       "id": "b000010",
       "kind": "blank",
-      "start_line": 30,
-      "end_line": 30,
+      "start_line": 28,
+      "end_line": 28,
       "raw": "\n"
     },
     {
       "id": "b000011",
       "kind": "paragraph",
-      "start_line": 31,
-      "end_line": 37,
-      "raw": "The ii3DGen test-enabled configuration requires the prepared mlx-swift CPU\nport; select its directory with `II3DGEN_MLX_TEST_SOURCE` before configuring,\nor set the CMake cache path explicitly. The optional inference backend and its\nmodel weights have additional separate requirements. iiSDKBuilder's HLS tests\ndiscover clang from `LLVM_ROOT/bin`, common Windows LLVM installations, the\nVisual Studio toolchain or `PATH`; `IISDK_HLS_CLANG` remains an explicit\noverride. Neither prerequisite is downloaded by the build driver.\n"
+      "start_line": 29,
+      "end_line": 34,
+      "raw": "The current Society monitoring configuration requires the separately built\niiFileProvider Core I/O adapter. In a complete run, its C++ consumer project\nis configured, built, tested and installed after iiFileProvider and iiSDKCore\nand before iiSocietyHelper. Failure blocks that consumer and its dependents.\nPartial runs that omit the adapter prerequisites continue to use whatever\nadapter installation the selected consumer can discover.\n"
     },
     {
       "id": "b000012",
       "kind": "blank",
-      "start_line": 38,
-      "end_line": 38,
+      "start_line": 35,
+      "end_line": 35,
       "raw": "\n"
     },
     {
       "id": "b000013",
       "kind": "paragraph",
-      "start_line": 39,
-      "end_line": 43,
-      "raw": "On 2026-11-03 the isolated iiVirtualizer test host was stopped, so the Windows\nguest build did not start. Previously observed storage stalls and memory\nfluctuations were not established as resolved. These changes have no Windows\ncompilation, test, or installation result; project-specific dependencies and\nactual execution remain separate prerequisites.\n"
+      "start_line": 36,
+      "end_line": 42,
+      "raw": "The ii3DGen test-enabled configuration requires the prepared mlx-swift CPU\nport; select its directory with `II3DGEN_MLX_TEST_SOURCE` before configuring,\nor set the CMake cache path explicitly. The optional inference backend and its\nmodel weights have additional separate requirements. iiSDKBuilder's HLS tests\ndiscover clang from `LLVM_ROOT/bin`, common Windows LLVM installations, the\nVisual Studio toolchain or `PATH`; `IISDK_HLS_CLANG` remains an explicit\noverride. Neither prerequisite is downloaded by the build driver.\n"
     },
     {
       "id": "b000014",
       "kind": "blank",
-      "start_line": 44,
-      "end_line": 44,
+      "start_line": 43,
+      "end_line": 43,
       "raw": "\n"
     },
     {
-      "kind": "heading",
-      "start_line": 45,
-      "end_line": 45,
-      "raw": "## Windows 애플리케이션 빌드 진입점\n",
-      "level": 2,
-      "title": "Windows 애플리케이션 빌드 진입점",
-      "id": "b000015"
+      "id": "b000015",
+      "kind": "paragraph",
+      "start_line": 44,
+      "end_line": 48,
+      "raw": "On 2026-11-03 the isolated iiVirtualizer test host was stopped, so the Windows\nguest build did not start. Previously observed storage stalls and memory\nfluctuations were not established as resolved. These changes have no Windows\ncompilation, test, or installation result; project-specific dependencies and\nactual execution remain separate prerequisites.\n"
     },
     {
       "id": "b000016",
       "kind": "blank",
-      "start_line": 46,
-      "end_line": 46,
+      "start_line": 49,
+      "end_line": 49,
       "raw": "\n"
     },
     {
-      "kind": "paragraph",
-      "start_line": 47,
-      "end_line": 47,
-      "raw": "`BuildApplication.py`는 사용자가 초기화한 MSVC x64 환경에서 제품별 Windows iiSDKBuilder manifest를 실행한다. `CMAKE_PREFIX_PATH`의 절대 경로를 대상 키트의 `prefixes`로 전달하고, 빌더가 초기화하는 `PKG_CONFIG_PATH`와 `PKG_CONFIG_LIBDIR`은 명시된 경우 복원한다. `WindowsMsvcPrefix.cmake`를 지정하며, 존재하는 `VCPKG_ROOT` 도구체인은 `x64-windows`로 사용한다. 빌더 실행 파일이 PATH에 없으면 `--builder`에 지정한다. 원본 manifest 옆에 만든 고유 임시 manifest는 실행 종료 후 제거한다.\n",
-      "id": "b000017"
+      "id": "b000017",
+      "kind": "heading",
+      "start_line": 50,
+      "end_line": 50,
+      "raw": "## Windows 애플리케이션 빌드 진입점\n",
+      "level": 2,
+      "title": "Windows 애플리케이션 빌드 진입점"
     },
     {
       "id": "b000018",
       "kind": "blank",
-      "start_line": 48,
-      "end_line": 48,
+      "start_line": 51,
+      "end_line": 51,
       "raw": "\n"
     },
     {
+      "id": "b000019",
       "kind": "paragraph",
-      "start_line": 49,
-      "end_line": 49,
-      "raw": "Workspace 루트에서 Society 또는 Dreamscapes의 `resources/iiSDKBuilder/windows-x64.json`을 인수로 전달한다. 제품별 전제 조건과 알려진 미구현 기능은 각 프로젝트의 `docs/WindowsValidation.md`를 따른다. 이 manifest는 패키지 생성과 앱 실행을 요청하지 않는다. 이 변경에 대한 Windows 빌드와 시험은 수행하지 않았다.\n",
-      "id": "b000019"
+      "start_line": 52,
+      "end_line": 52,
+      "raw": "`BuildApplication.py`는 사용자가 초기화한 MSVC x64 환경에서 제품별 Windows iiSDKBuilder manifest를 실행한다. `CMAKE_PREFIX_PATH`의 절대 경로를 대상 키트의 `prefixes`로 전달하고, 빌더가 초기화하는 `PKG_CONFIG_PATH`와 `PKG_CONFIG_LIBDIR`은 명시된 경우 복원한다. `WindowsMsvcPrefix.cmake`를 지정하며, 존재하는 `VCPKG_ROOT` 도구체인은 `x64-windows`로 사용한다. 빌더 실행 파일이 PATH에 없으면 `--builder`에 지정한다. 원본 manifest 옆에 만든 고유 임시 manifest는 실행 종료 후 제거한다.\n"
     },
     {
       "id": "b000020",
-      "kind": "blank",
-      "start_line": 50,
-      "end_line": 50,
-      "raw": "\n"
-    },
-    {
-      "id": "b000021",
-      "kind": "html",
-      "start_line": 51,
-      "end_line": 51,
-      "raw": "<!-- workspace-docs:document-map:start -->\n"
-    },
-    {
-      "id": "b000022",
-      "kind": "heading",
-      "start_line": 52,
-      "end_line": 52,
-      "raw": "## Human and agent document map\n",
-      "level": 2,
-      "title": "Human and agent document map"
-    },
-    {
-      "id": "b000023",
       "kind": "blank",
       "start_line": 53,
       "end_line": 53,
       "raw": "\n"
     },
     {
-      "id": "b000024",
+      "id": "b000021",
       "kind": "paragraph",
       "start_line": 54,
       "end_line": 54,
-      "raw": "Markdown is the maintained human source. Agent JSON is a structured, source-traceable projection.\n"
+      "raw": "Workspace 루트에서 Society 또는 Dreamscapes의 `resources/iiSDKBuilder/windows-x64.json`을 인수로 전달한다. 제품별 전제 조건과 알려진 미구현 기능은 각 프로젝트의 `docs/WindowsValidation.md`를 따른다. 이 manifest는 패키지 생성과 앱 실행을 요청하지 않는다. 이 변경에 대한 Windows 빌드와 시험은 수행하지 않았다.\n"
     },
     {
-      "id": "b000025",
+      "id": "b000022",
       "kind": "blank",
       "start_line": 55,
       "end_line": 55,
       "raw": "\n"
     },
     {
-      "id": "b000026",
+      "id": "b000023",
+      "kind": "html",
       "start_line": 56,
-      "end_line": 66,
-      "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)\n- Document: [`Publication-20261025.md`](../Publication-20261025.md); Agent JSON: [JSON](Entrypoints/Publication-20261025.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)\n- Document: [`Verification-20261020.md`](../Verification-20261020.md); Agent JSON: [JSON](Entrypoints/Verification-20261020.agent.json)\n- Document: [`Verification-20261024.md`](../Verification-20261024.md); Agent JSON: [JSON](Entrypoints/Verification-20261024.agent.json)\n- Document: [`docs/GPU.md`](GPU.md); Agent JSON: [JSON](GPU.agent.json)\n- Document: [`docs/Publication-20261025.md`](Publication-20261025.md); Agent JSON: [JSON](Publication-20261025.agent.json)\n- Document: [`docs/RuntimeRetirement.md`](RuntimeRetirement.md); Agent JSON: [JSON](RuntimeRetirement.agent.json)\n- Document: [`docs/Verification-20261020.md`](Verification-20261020.md); Agent JSON: [JSON](Verification-20261020.agent.json)\n- Document: [`docs/Verification-20261024.md`](Verification-20261024.md); Agent JSON: [JSON](Verification-20261024.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n",
+      "end_line": 56,
+      "raw": "<!-- workspace-docs:document-map:start -->\n"
+    },
+    {
+      "id": "b000024",
+      "kind": "heading",
+      "start_line": 57,
+      "end_line": 57,
+      "raw": "## Human and agent document map\n",
+      "level": 2,
+      "title": "Human and agent document map"
+    },
+    {
+      "id": "b000025",
+      "kind": "blank",
+      "start_line": 58,
+      "end_line": 58,
+      "raw": "\n"
+    },
+    {
+      "id": "b000026",
+      "kind": "paragraph",
+      "start_line": 59,
+      "end_line": 59,
+      "raw": "Markdown is the maintained human source. Agent JSON is a structured, source-traceable projection.\n"
+    },
+    {
+      "id": "b000027",
+      "kind": "blank",
+      "start_line": 60,
+      "end_line": 60,
+      "raw": "\n"
+    },
+    {
+      "id": "b000028",
       "kind": "list",
+      "start_line": 61,
+      "end_line": 71,
+      "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)\n- Document: [`Publication-20261025.md`](../Publication-20261025.md); Agent JSON: [JSON](Entrypoints/Publication-20261025.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)\n- Document: [`Verification-20261020.md`](../Verification-20261020.md); Agent JSON: [JSON](Entrypoints/Verification-20261020.agent.json)\n- Document: [`Verification-20261024.md`](../Verification-20261024.md); Agent JSON: [JSON](Entrypoints/Verification-20261024.agent.json)\n- Document: [`docs/GPU.md`](GPU.md); Agent JSON: [JSON](GPU.agent.json)\n- Document: [`docs/Publication-20261025.md`](Publication-20261025.md); Agent JSON: [JSON](Publication-20261025.agent.json)\n- Document: [`docs/RuntimeRetirement.md`](RuntimeRetirement.md); Agent JSON: [JSON](RuntimeRetirement.agent.json)\n- Document: [`docs/Verification-20261020.md`](Verification-20261020.md); Agent JSON: [JSON](Verification-20261020.agent.json)\n- Document: [`docs/Verification-20261024.md`](Verification-20261024.md); Agent JSON: [JSON](Verification-20261024.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n",
       "items": [
         {
           "marker": "-",
@@ -270,53 +284,54 @@
       ]
     },
     {
-      "id": "b000027",
+      "id": "b000029",
       "kind": "html",
-      "start_line": 67,
-      "end_line": 67,
+      "start_line": 72,
+      "end_line": 72,
       "raw": "<!-- workspace-docs:document-map:end -->\n"
-    },
-    {
-      "id": "b000028",
-      "kind": "blank",
-      "start_line": 68,
-      "end_line": 68,
-      "raw": "\n"
-    },
-    {
-      "kind": "thematic_break",
-      "start_line": 69,
-      "end_line": 69,
-      "raw": "---\n",
-      "id": "b000029"
     },
     {
       "id": "b000030",
       "kind": "blank",
-      "start_line": 70,
-      "end_line": 70,
+      "start_line": 73,
+      "end_line": 73,
       "raw": "\n"
     },
     {
-      "kind": "heading",
-      "start_line": 71,
-      "end_line": 71,
-      "raw": "## 작성·변경 기록\n",
-      "level": 2,
-      "title": "작성·변경 기록",
-      "id": "b000031"
+      "id": "b000031",
+      "kind": "thematic_break",
+      "start_line": 74,
+      "end_line": 74,
+      "raw": "---\n"
     },
     {
       "id": "b000032",
       "kind": "blank",
-      "start_line": 72,
-      "end_line": 72,
+      "start_line": 75,
+      "end_line": 75,
       "raw": "\n"
     },
     {
+      "id": "b000033",
+      "kind": "heading",
+      "start_line": 76,
+      "end_line": 76,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록"
+    },
+    {
+      "id": "b000034",
+      "kind": "blank",
+      "start_line": 77,
+      "end_line": 77,
+      "raw": "\n"
+    },
+    {
+      "id": "b000035",
       "kind": "list",
-      "start_line": 73,
-      "end_line": 73,
+      "start_line": 78,
+      "end_line": 78,
       "raw": "- 변경: Codex | 2026-12-12T17:40:10+09:00 | iiSDKBuilder 기반 Windows 앱 빌드 진입점과 범위를 기록함.\n",
       "items": [
         {
@@ -324,8 +339,7 @@
           "text": "변경: Codex | 2026-12-12T17:40:10+09:00 | iiSDKBuilder 기반 Windows 앱 빌드 진입점과 범위를 기록함.",
           "checked": null
         }
-      ],
-      "id": "b000033"
+      ]
     }
   ],
   "outline": [
@@ -346,49 +360,49 @@
       "start_line": 3
     },
     {
-      "block_id": "b000015",
+      "block_id": "b000017",
       "parent_id": "b000001",
       "level": 2,
       "title": "Windows 애플리케이션 빌드 진입점",
       "anchor": "windows-애플리케이션-빌드-진입점",
-      "start_line": 45
+      "start_line": 50
     },
     {
-      "block_id": "b000022",
+      "block_id": "b000024",
       "parent_id": "b000001",
       "level": 2,
       "title": "Human and agent document map",
       "anchor": "human-and-agent-document-map",
-      "start_line": 52
+      "start_line": 57
     },
     {
-      "block_id": "b000031",
+      "block_id": "b000033",
       "parent_id": "b000001",
       "level": 2,
       "title": "작성·변경 기록",
       "anchor": "작성변경-기록",
-      "start_line": 71
+      "start_line": 76
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
-        "block_id": "b000005",
-        "line": 10,
-        "text": "development-shell helper, which initializes defaults. It forwards `DOKAN_ROOT` only for",
+        "block_id": "b000007",
+        "line": 18,
+        "text": "변경하지 않는다. 코드 페이지 변경 전에 구성한 빌드는 새로 구성해야 하며,",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000007",
-        "line": 18,
+        "block_id": "b000009",
+        "line": 23,
         "text": "LVUI and iiGUI. These entries record dependencies already required by their",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000019",
-        "line": 49,
+        "block_id": "b000021",
+        "line": 54,
         "text": "Workspace 루트에서 Society 또는 Dreamscapes의 `resources/iiSDKBuilder/windows-x64.json`을 인수로 전달한다. 제품별 전제 조건과 알려진 미구현 기능은 각 프로젝트의 `docs/WindowsValidation.md`를 따른다. 이 manifest는 패키지 생성과 앱 실행을 요청하지 않는다. 이 변경에 대한 Windows 빌드와 시험은 수행하지 않았다.",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -397,164 +411,164 @@
     "commands": [],
     "links": [
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "`AGENT.md`",
         "target": "../AGENT.md",
         "kind": "relative",
-        "line": 56
+        "line": 61
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "JSON",
         "target": "Entrypoints/AGENT.agent.json",
         "kind": "relative",
-        "line": 56
+        "line": 61
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "`Publication-20261025.md`",
         "target": "../Publication-20261025.md",
         "kind": "relative",
-        "line": 57
+        "line": 62
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "JSON",
         "target": "Entrypoints/Publication-20261025.agent.json",
         "kind": "relative",
-        "line": 57
+        "line": 62
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "`README.md`",
         "target": "../README.md",
         "kind": "relative",
-        "line": 58
+        "line": 63
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "JSON",
         "target": "Entrypoints/README.agent.json",
         "kind": "relative",
-        "line": 58
+        "line": 63
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "`Verification-20261020.md`",
         "target": "../Verification-20261020.md",
         "kind": "relative",
-        "line": 59
+        "line": 64
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "JSON",
         "target": "Entrypoints/Verification-20261020.agent.json",
         "kind": "relative",
-        "line": 59
+        "line": 64
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "`Verification-20261024.md`",
         "target": "../Verification-20261024.md",
         "kind": "relative",
-        "line": 60
+        "line": 65
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "JSON",
         "target": "Entrypoints/Verification-20261024.agent.json",
         "kind": "relative",
-        "line": 60
+        "line": 65
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "`docs/GPU.md`",
         "target": "GPU.md",
         "kind": "relative",
-        "line": 61
+        "line": 66
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "JSON",
         "target": "GPU.agent.json",
         "kind": "relative",
-        "line": 61
+        "line": 66
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "`docs/Publication-20261025.md`",
         "target": "Publication-20261025.md",
         "kind": "relative",
-        "line": 62
+        "line": 67
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "JSON",
         "target": "Publication-20261025.agent.json",
         "kind": "relative",
-        "line": 62
+        "line": 67
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "`docs/RuntimeRetirement.md`",
         "target": "RuntimeRetirement.md",
         "kind": "relative",
-        "line": 63
+        "line": 68
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "JSON",
         "target": "RuntimeRetirement.agent.json",
         "kind": "relative",
-        "line": 63
+        "line": 68
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "`docs/Verification-20261020.md`",
         "target": "Verification-20261020.md",
         "kind": "relative",
-        "line": 64
+        "line": 69
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "JSON",
         "target": "Verification-20261020.agent.json",
         "kind": "relative",
-        "line": 64
+        "line": 69
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "`docs/Verification-20261024.md`",
         "target": "Verification-20261024.md",
         "kind": "relative",
-        "line": 65
+        "line": 70
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "JSON",
         "target": "Verification-20261024.agent.json",
         "kind": "relative",
-        "line": 65
+        "line": 70
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "`docs/documentation-structure.md`",
         "target": "documentation-structure.md",
         "kind": "relative",
-        "line": 66
+        "line": 71
       },
       {
-        "block_id": "b000026",
+        "block_id": "b000028",
         "label": "JSON",
         "target": "documentation-structure.agent.json",
         "kind": "relative",
-        "line": 66
+        "line": 71
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "codex-document-projection",
+    "generator": "workspace-docs",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

@@ -1,4 +1,8 @@
 $ErrorActionPreference = 'Stop'
+# CMake and Ninja must read localized MSVC /showIncludes output using the same
+# encoding. This changes only the current console, not the Windows system locale.
+& (Join-Path $env:SystemRoot 'System32/chcp.com') 65001 > $null
+if ($LASTEXITCODE -ne 0) { throw 'Could not select UTF-8 for this development console.' }
 $workspaceTools = Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'Tools'
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
 $vsPath = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath

@@ -13,6 +13,11 @@ errors apply. Existing test and installation failure conditions are unchanged.
 LVRS and LVRS-Svelte are archived under `SDK/.Deprecated/` and excluded from
 the active Windows build procedure. Legacy LVRS view checks are opt-in.
 
+개발 셸은 현재 콘솔에서 UTF-8 코드 페이지를 사용하여 지역화된 MSVC의 헤더
+의존성을 CMake와 Ninja가 같은 인코딩으로 읽게 한다. Windows 시스템 로캘은
+변경하지 않는다. 코드 페이지 변경 전에 구성한 빌드는 새로 구성해야 하며,
+`tests/dev_environment_dependencies.ps1`은 실제 헤더 변경 후 재빌드를 검증한다.
+
 The default build inventory orders iiJson before iiActorObject and
 iiAccountManager, iiJob before iiSocietyContainer, and iiColorManager before
 LVUI and iiGUI. These entries record dependencies already required by their
